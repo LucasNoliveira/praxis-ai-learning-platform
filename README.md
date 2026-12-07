@@ -40,6 +40,7 @@ Depois é só publicar esse `index.html` no artefato. Os dados não mudam; se a 
 index.html          a página inteira (HTML, CSS e JS)
 docs/dados.md       modelo de dados e regras do algoritmo
 docs/migracoes.md   registro de mudanças na estrutura dos dados
+docs/contexto-para-ia.md  visão completa da plataforma para entregar a uma IA
 backups/            exportações do banco de produção (JSON)
 CHANGELOG.md        o que mudou em cada versão
 BACKLOG.md          ideias e pedidos ainda não feitos
