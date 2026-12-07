@@ -6,7 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 - A plataforma agora se chama **praxis** (do grego *práxis*, a prática), sempre em minúsculas: na barra lateral e no título da página.
-- Logo da praxis na barra lateral (o laço que vira um cubo), redesenhada em SVG para ficar nítida em qualquer tamanho e no tema escuro. Arquivos em `assets/`.
+- Logo da praxis na barra lateral: o "p" desenhado como um ciclo que volta ao começo, nas cores da plataforma. Arquivo em `assets/logo-mark.svg`.
 - Seletor de tema no rodapé da barra lateral, com ícones: Automático (segue o tema do Claude), Claro ou Escuro. A escolha fica salva neste navegador e vale mesmo quando o Claude troca de tema.
 - **Novo visual** ("estúdio calmo"): fundo claro neutro, verde-petróleo para ação, âmbar só para o que está vencendo, títulos em Space Grotesk. Funciona no tema claro e no escuro.
   - Navegação numa **barra lateral** com Hoje, Assuntos, Histórico, Assistente e a lista dos seus assuntos com as revisões de cada um; no celular ela vira uma barra embaixo.

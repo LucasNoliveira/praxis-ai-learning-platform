@@ -42,7 +42,7 @@ docs/dados.md       modelo de dados e regras do algoritmo
 docs/migracoes.md   registro de mudanças na estrutura dos dados
 docs/contexto-para-ia.md  visão completa da plataforma para entregar a uma IA
 backups/            exportações do banco de produção (JSON)
-assets/             logo (imagem original e o símbolo em SVG)
+assets/             logo (símbolo em SVG)
 CHANGELOG.md        o que mudou em cada versão
 BACKLOG.md          ideias e pedidos ainda não feitos
 ENVIRONMENTS.md     ids e links dos artefatos
