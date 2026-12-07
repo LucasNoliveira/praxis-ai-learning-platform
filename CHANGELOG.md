@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 - A plataforma agora se chama **praxis** (do grego *práxis*, a prática), sempre em minúsculas: na barra lateral e no título da página.
+- Logo da praxis na barra lateral (o laço que vira um cubo), redesenhada em SVG para ficar nítida em qualquer tamanho e no tema escuro. Arquivos em `assets/`.
 - **Novo visual** ("estúdio calmo"): fundo claro neutro, verde-petróleo para ação, âmbar só para o que está vencendo, títulos em Space Grotesk. Funciona no tema claro e no escuro.
   - Navegação numa **barra lateral** com Hoje, Assuntos, Histórico, Assistente e a lista dos seus assuntos com as revisões de cada um; no celular ela vira uma barra embaixo.
   - **Hoje** reorganizado: cartão "Sessão de hoje" com o progresso do dia e um botão para começar, fila do dia com prazos, previsão de revisões dos próximos 7 dias e progresso por assunto.
