@@ -137,6 +137,14 @@ details.h pre{background:var(--soft);padding:12px;border-radius:8px;font-size:14
 .hint{background:light-dark(#fff7e0,#2b2412);border:1px solid var(--mid);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap}.hint b{margin-right:4px}
 #hints{display:grid;gap:8px}#hints:empty{display:none}
 .qa{margin-top:18px;display:grid;gap:8px}.qa .bub{max-width:100%}
+.projs{display:grid;gap:12px;margin-top:14px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh)}.proj.seen{opacity:.7}
+.proj h4{font:600 15px "Inter Tight",Inter,sans-serif;margin:16px 0 6px}.proj ul{margin:0;padding-left:20px}
+.ph2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--ink);font:600 17px "Inter Tight",Inter,sans-serif;text-align:left;white-space:normal;cursor:pointer}.linkbtn:hover{text-decoration:underline}
+.pms{display:grid;gap:6px}.pms label{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}.pms input{width:18px;height:18px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.prevf{display:grid;gap:8px}.prevf textarea{padding:10px 12px;line-height:1.45;min-height:110px}.prev summary{cursor:pointer}
+@media(max-width:600px){.ph2{flex-direction:column}}
 .itag{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 0 14px}.dgms{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}.dgm svg{max-width:100%;height:auto}
 @media(max-width:560px){.abtn kbd{display:none}}
 .stabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
@@ -260,11 +268,11 @@ function render(){
   if(!loaded){app.innerHTML='<div class="page"><p class="mut">Carregando…</p></div>';return}
   if(r==='assuntos')app.innerHTML=pgSubjects();
   else if(r==='novo')return renderNew(app);
-  else if(r.startsWith('a-')&&subj(r.slice(2)))app.innerHTML=pgSubject(subj(r.slice(2)))
+  else if(r.startsWith('a-')&&subj(r.slice(2))){app.innerHTML=pgSubject(subj(r.slice(2)));postProj()}
   else if(r==='historico')app.innerHTML=pgHist();
   else app.innerHTML=pgHome();
 }
-function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
+function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
 /* ---------- páginas ---------- */
 function pgHome(){
@@ -279,7 +287,7 @@ function pgHome(){
   (due.length?'':'<p class="mut small" style="margin:0">As revisões aparecem aqui quando um item vence.</p>')+'</div>'+
   '<div class="card"><div class="ch"><h2>Continuar aprendendo</h2></div>'+(learn.length?learn.map(x=>'<div class="lrow"><div><b>'+esc(x.i.name)+'</b><span class="mut small">'+esc(x.s.name)+(x.i.status==='aprendendo'?' · domínio '+(+x.i.mastery||0)+'%':' · novo')+'</span></div><button class="sm sec" data-learn="'+esc(x.i.id)+'"'+(ex?' disabled title="Termine o exercício em andamento"':'')+'>Estudar</button></div>').join(''):'<p class="mut small" style="margin:0">Todos os itens já estão em revisão.</p>')+'</div></div>'+
   '<div class="ch" style="margin-top:34px"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="card">'+subjects.map(s=>{const c=counts(s.id);return '<div class="lrow" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px"><a href="#a-'+esc(s.id)+'" style="text-decoration:none"><b>'+esc(s.name)+'</b><span class="mut small">'+c.rev+' de '+c.n+' dominados</span></a><div>'+barHTML(c)+'</div></div>'}).join('')+'</div>'+
-  '<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>';
+  projHome()+'<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>';
 }
 function pgSubjects(){
   return '<div class="page"><div class="ph"><h1>Assuntos</h1><button data-nav="novo">Novo assunto</button></div>'+(subjects.length?'<div class="cards">'+subjects.map(s=>{const c=counts(s.id);
@@ -345,7 +353,7 @@ function pgSubject(s){
   const tab=subTab[s.id]||'roadmap';
   return '<div class="page"><div class="crumb"><a href="#assuntos">Assuntos</a> / '+esc(s.name)+'</div>'+
   '<div class="ph"><div><h1>'+esc(s.name)+'</h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
-  '<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c.rev+'</b><span>dominados</span></div><div class="stat"><b style="color:var(--mid)">'+c.learn+'</b><span>aprendendo</span></div><div class="stat"><b>'+(c.n-c.rev-c.learn)+'</b><span>a começar</span></div></div>'+barHTML(c)+subTabs(s)+(tab!=='roadmap'?(tab==='mat'?pgMaterials(s):refSection(s,imping))+'</div>':
+  '<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c.rev+'</b><span>dominados</span></div><div class="stat"><b style="color:var(--mid)">'+c.learn+'</b><span>aprendendo</span></div><div class="stat"><b>'+(c.n-c.rev-c.learn)+'</b><span>a começar</span></div></div>'+barHTML(c)+subTabs(s)+(tab!=='roadmap'?(tab==='mat'?pgMaterials(s):tab==='proj'?pgProjects(s):refSection(s,imping))+'</div>':
   (ex?'<p class="msg">Há um exercício em andamento. <a href="#exercicio">Continue ou descarte</a> antes de começar outro.</p>':'')+
   '<div class="acts"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?'Revisar '+plural(due.length,'item','itens'):'Nada para revisar hoje')+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?'Continuar: '+esc(nx.name):'Tudo em revisão')+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?'Analisando…':'Analisar meu progresso')+'</button></div>'+
   (a?'<details class="card analysis" open><summary style="cursor:pointer;list-style:none"><h3>Análise da IA <span class="mut small" style="font-weight:400">· '+esc(fmtD(a.date))+'</span></h3></summary><p style="margin:10px 0">'+esc(a.resumo)+'</p>'+(a.fortes?.length?'<b class="small">Pontos fortes</b><ul class="small">'+a.fortes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.fracos?.length?'<b class="small">A reforçar</b><ul class="small">'+a.fracos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.proximo_passo?'<p class="small" style="margin:0"><b>Próximo passo:</b> '+esc(a.proximo_passo)+'</p>':'')+'</details>':'')+
@@ -749,8 +757,8 @@ function pgMaterials(s){
   '<div class="card empty" style="margin-top:14px"><h2>'+(resOf(s.id).length?'Nada neste filtro':'Nenhum material ainda')+'</h2><p class="mut">'+(resOf(s.id).length?'Troque o filtro acima.':'Busque artigos, vídeos, livros bem avaliados, documentação e prática interativa'+(it?' sobre este item.':' para se aprofundar neste assunto.'))+'</p></div>');
 }
 function subTabs(s){
-  const t=subTab[s.id]||'roadmap',nm=resOf(s.id).filter(r=>r.status!=='descartado').length,nr=new Set((s.toc||[]).filter(x=>x.role==='ref').map(x=>x.book)).size;
-  return '<div class="stabs" role="tablist">'+[['roadmap','Roadmap',''],['mat','Materiais',nm],['ref','Livros de referência',nr]].map(([k,l,n])=>'<button role="tab" data-stab="'+k+'" aria-selected="'+(t===k)+'">'+l+(n?' <span class="cnt">'+n+'</span>':'')+'</button>').join('')+'</div>';
+  const t=subTab[s.id]||'roadmap',nm=resOf(s.id).filter(r=>r.status!=='descartado').length,nr=new Set((s.toc||[]).filter(x=>x.role==='ref').map(x=>x.book)).size,np=projOf(s.id).filter(p=>p.status==='andamento'||p.status==='sugerido').length;
+  return '<div class="stabs" role="tablist">'+[['roadmap','Roadmap',''],['mat','Materiais',nm],['proj','Projetos',np],['ref','Livros de referência',nr]].map(([k,l,n])=>'<button role="tab" data-stab="'+k+'" aria-selected="'+(t===k)+'">'+l+(n?' <span class="cnt">'+n+'</span>':'')+'</button>').join('')+'</div>';
 }
 
 /* ---------- diagramas (Mermaid) ---------- */
@@ -800,6 +808,7 @@ function asstRules(){
   '- Ao criar um assunto: escreva um objetivo concreto a partir do pedido; escolha o nível (padrão "iniciante" se nada indicar); transforme tudo o que o aluno disser sobre COMO quer os exercícios em "prefs", escrito como instrução clara para quem gera exercícios.\n'+
   '- Mudanças permanentes no jeito dos exercícios vão em prefs (update_subject). Ao ACRESCENTAR uma preferência, leia as atuais com get_subject e grave a junção, sem perder o que já existia. Pedidos só para o próximo exercício vão em start_exercise.instructions, sem mexer em prefs.\n'+
   '- Remover itens, marcar como já sabido ou recomeçar itens mexe no progresso: use propose_changes, que mostra um botão para o aluno confirmar. Nunca diga que já removeu.\n- Não existe ferramenta para apagar um assunto inteiro; explique que é pelo menu ··· do assunto.\n'+
+  '- Para projetos práticos (construir algo que junte vários itens), use suggest_projects; para ver os que existem, list_projects.\n'+
   '- Para explicar um conceito, use read_material quando o item tiver livro ligado, e baseie a explicação nele. Para entender onde o aluno erra, use get_history.\n- Para usar um livro (PDF ou EPUB), chame request_book: o aluno precisa escolher o arquivo.\n'+
   '- Para começar um exercício, chame start_exercise; ele abre quando você terminar de responder.\n'+
   '- Responda em português, curto e direto: o que foi feito e um próximo passo útil. Texto simples, sem tabelas nem títulos.\n'+
@@ -843,6 +852,10 @@ function asstTools(){
       async i=>{const sid=reqSid(i.subject_id);return exs.filter(e=>e.subject===sid&&e.status==='graded').slice(0,Math.min(20,+i.limit||10)).map(e=>({titulo:e.titulo,data:(e.gradedAt||'').slice(0,10),modo:e.mode,notas:Object.fromEntries(exItems(e).map(id=>[itm(id)?.name||id,e.finalGrades?.[id]])),correta:!!e.correta,minutos:Math.round((e.secs||0)/60),dicas:(e.hints||[]).length,correcao:String(e.feedback||'').slice(0,400)}))}),
     T('read_material','Lê os trechos de livro ligados a um item (fonte e apoio), para explicar o conceito com base no livro.',{item_id:{type:'string'}},['item_id'],i=>'Lendo o livro sobre '+(itm(String(i.item_id))?.name||'o item'),
       async i=>{const x=itm(String(i.item_id));if(!x)throw new Error('Item não encontrado.');const M=await materialFor([x],24000);return M.text?{item:x.name,trechos:M.text}:{item:x.name,trechos:'',aviso:'Este item não tem livro ligado.'}}),
+    T('suggest_projects','A IA recomenda 3 projetos práticos para o assunto (pequeno, médio e de portfólio), com base no objetivo, roadmap, domínio, pontos fracos, preferências e livros. Salva na aba Projetos.',{subject_id:S,focus:{type:'string',description:'o que o aluno quer construir, se disse'}},['subject_id'],i=>'Pensando em projetos'+(i.focus?' sobre '+String(i.focus):''),
+      async i=>{const sid=reqSid(i.subject_id);const r=await suggestProjects(sid,String(i.focus||''));if(r?.error)throw new Error(r.error);asst.actions.push({label:'Ver projetos',nav:'a-'+sid,tab:'proj'});return {novos:r.added,projetos:projOf(sid).filter(p=>p.status==='sugerido').slice(0,5).map(p=>({titulo:p.title,horas:p.hours,nivel:p.level,resumo:p.summary}))}}),
+    T('list_projects','Lista os projetos de um assunto com status e progresso das etapas.',{subject_id:S},['subject_id'],i=>'Vendo seus projetos',
+      async i=>{const sid=reqSid(i.subject_id);return projOf(sid).map(p=>({titulo:p.title,status:p.status,etapas:pDone(p)+'/'+(p.milestones||[]).length,proxima_etapa:(p.milestones||[]).find(m=>!m.done)?.t||null,revisoes:(p.reviews||[]).length}))}),
     T('propose_changes','Propõe mudanças que mexem no progresso, para o aluno confirmar com um botão: remover itens, marcar itens como já sabidos (vão para revisão) ou recomeçar itens (voltam a aprendendo, do zero).',{subject_id:S,remove_item_ids:{type:'array',items:{type:'string'}},mark_known_item_ids:{type:'array',items:{type:'string'}},restart_item_ids:{type:'array',items:{type:'string'}},summary:{type:'string',description:'frase curta descrevendo a proposta'}},['subject_id','summary'],i=>'Preparando uma proposta para você confirmar',
       async i=>{const sid=reqSid(i.subject_id),f=k=>(i[k]||[]).map(String).filter(id=>itm(id)?.subject===sid);const ch={rm:f('remove_item_ids'),known:f('mark_known_item_ids'),restart:f('restart_item_ids')};const n=ch.rm.length+ch.known.length+ch.restart.length;if(!n)throw new Error('Nenhum item válido na proposta.');
         const parts=[ch.rm.length?'remover '+plural(ch.rm.length,'item','itens'):'',ch.known.length?'marcar '+ch.known.length+' como já sabido'+(ch.known.length>1?'s':''):'',ch.restart.length?'recomeçar '+plural(ch.restart.length,'item','itens'):''].filter(Boolean).join(', ');
@@ -852,9 +865,9 @@ function asstTools(){
         asst.actions.push({label:'Ver materiais',nav:'a-'+sid,tab:'mat'});return {novos:r?.added||0,busca_real:exaState!=='off'}}),
     T('analyze_progress','Gera uma análise do progresso do aluno num assunto: resumo, pontos fortes, fracos e próximo passo.',{subject_id:S},['subject_id'],i=>'Analisando seu progresso',
       async i=>{const sid=reqSid(i.subject_id);await analyze(sid);const d=(await db.doc('subjects/'+sid).get()).data();return d?.analysis||{erro:'sem análise'}}),
-    T('open_page','Mostra ao aluno um botão para abrir uma página da plataforma.',{page:{type:'string',enum:['hoje','assuntos','assunto','materiais','referencias','historico']},subject_id:S},['page'],i=>'Preparando atalho',
+    T('open_page','Mostra ao aluno um botão para abrir uma página da plataforma.',{page:{type:'string',enum:['hoje','assuntos','assunto','materiais','projetos','referencias','historico']},subject_id:S},['page'],i=>'Preparando atalho',
       async i=>{const p=String(i.page);const sid=i.subject_id?reqSid(i.subject_id):'';const nav=p==='hoje'?'inicio':p==='historico'?'historico':p==='assuntos'||!sid?'assuntos':'a-'+sid;
-        asst.actions.push({label:{hoje:'Ir para Hoje',assuntos:'Ver assuntos',historico:'Ver histórico',assunto:'Abrir assunto',materiais:'Ver materiais',referencias:'Livros de referência'}[p]||'Abrir',nav,tab:p==='materiais'?'mat':p==='referencias'?'ref':p==='assunto'?'roadmap':''});return {ok:true}}),
+        asst.actions.push({label:{hoje:'Ir para Hoje',assuntos:'Ver assuntos',historico:'Ver histórico',assunto:'Abrir assunto',materiais:'Ver materiais',projetos:'Ver projetos',referencias:'Livros de referência'}[p]||'Abrir',nav,tab:p==='materiais'?'mat':p==='projetos'?'proj':p==='referencias'?'ref':p==='assunto'?'roadmap':''});return {ok:true}}),
     T('request_book','Mostra um botão para o aluno escolher um livro (PDF ou EPUB). purpose: "novo" cria um assunto a partir do livro; "capitulos" adiciona capítulos ao livro de origem; "referencia" usa o livro como material de apoio de um assunto existente.',{purpose:{type:'string',enum:['novo','capitulos','referencia']},subject_id:S},['purpose'],i=>'Preparando o envio do livro',
       async i=>{const p=String(i.purpose);const sid=p==='novo'?'':reqSid(i.subject_id);asst.actions.push({label:p==='novo'?'Escolher o livro':p==='capitulos'?'Escolher capítulos':'Escolher livro de referência',book:p,sid});return {ok:true}}),
   ];
@@ -925,7 +938,7 @@ function asstAction(a){
 
 /* ---------- IA dentro do assunto ---------- */
 function asstBar(s){
-  const sug=['Deixe os exercícios mais práticos e menos acadêmicos','Onde eu mais erro neste assunto?','Me dê um exercício no estilo entrevista de emprego','O que falta no roadmap para o meu objetivo?'];
+  const sug=['Deixe os exercícios mais práticos e menos acadêmicos','Onde eu mais erro neste assunto?','Sugira um projeto para o meu portfólio','O que falta no roadmap para o meu objetivo?'];
   return '<div class="card abar"><form id="abarF" class="ain"><input id="abarIn" placeholder="Peça algo à IA sobre '+esc(s.name)+'… ex.: “quero exercícios com cenários reais de empresa”" aria-label="Pedido para a IA sobre este assunto"><button'+(sample&&asst.toolsOk!==false?'':' disabled')+'>Pedir à IA</button></form>'+
   '<div class="achips">'+sug.map(t=>'<button type="button" class="sm sec" data-abs="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div></div>';
 }
@@ -965,6 +978,91 @@ async function askQA(e,q){
     e.qa=[...(e.qa||[]),{q,a:String(r.text||'').trim()}].slice(-12);await db.doc('exercises/'+e.id).update({qa:e.qa});
   }catch(err){e.qa=[...(e.qa||[]),{q,a:'(Não consegui responder agora. Tente de novo.)'}]}
   qaBusy=false;fxKey='';renderEx($('#app'));$('#qaIn')?.focus();
+}
+
+/* ---------- projetos ---------- */
+let projects=[],projFilter={},projOpen={},projMsg={},projErr={},projBusy=false;
+const projOf=sid=>projects.filter(p=>p.subject===sid).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+const PST={sugerido:'Sugerido',andamento:'Em andamento',concluido:'Concluído',descartado:'Descartado'};
+const pDone=p=>(p.milestones||[]).filter(m=>m.done).length;
+async function suggestProjects(sid,focusIn){
+  const s=subj(sid);if(!s||!sample)return {error:'A IA não está disponível.'};if(busy)return {error:'A plataforma está ocupada com outra tarefa. Tente de novo em instantes.'};
+  const focus=String(focusIn??document.querySelector('#projFocus')?.value??'').trim();
+  busy='proj';projErr[sid]='';projMsg[sid]='A IA está analisando o assunto…';render();
+  const its=itemsOf(sid),key=i=>i.id.slice(sid.length+2);
+  const known=projOf(sid).map(p=>p.title+' ('+PST[p.status]+')');
+  const weak=its.filter(i=>i.lastNote&&((i.history||[]).slice(-3).some(h=>h.grade<=3))).slice(0,8).map(i=>i.name+': '+i.lastNote);
+  const books=[...new Set([s.source?.title,...(s.toc||[]).map(t=>t.book)].filter(Boolean))];
+  let added=0;
+  try{
+    const r=await sample.json('Você é um mentor técnico. Recomende PROJETOS práticos para o aluno do assunto “'+s.name+'”.\nObjetivo do aluno: '+(s.goal||'')+'\nNível declarado: '+(s.level||'')+
+      (s.prefs?'\nPreferências de exercício do aluno: '+s.prefs:'')+(focus?'\nPedido do aluno para estes projetos: '+focus:'')+(books.length?'\nLivros que o aluno usa: '+books.join('; '):'')+
+      '\n\nRoadmap (id: nome · status · domínio):\n'+its.map(i=>key(i)+': '+i.name+' · '+i.status+(i.status==='aprendendo'?' '+(+i.mastery||0)+'%':'')).join('\n')+
+      (weak.length?'\n\nPontos fracos recentes:\n'+weak.join('\n'):'')+'\n\nProjetos que o aluno já tem (não repita):\n'+(known.join('\n')||'nenhum')+
+      '\n\nRecomende 3 projetos de tamanhos diferentes (um pequeno, de um fim de semana; um médio; um maior, de portfólio), realistas e alinhados ao objetivo. Priorize o que o aluno já domina ou está aprendendo, e inclua de propósito 1 ou 2 pontos fracos para ele praticar. Cada projeto deve ter um resultado concreto que dê para mostrar (repositório, diagrama, documento de decisão, demo), etapas em ordem e critérios para saber se ficou bom.\n'+
+      'Responda APENAS com JSON: {"projetos":[{"titulo":string,"resumo":"2 a 3 frases: o que é e o que entrega","porque":"por que combina com o objetivo e o momento do aluno","nivel":"iniciante|intermediario|avancado","horas":número,"itens":["ids do roadmap que o projeto pratica"],"entregaveis":[strings],"etapas":[strings em ordem],"stack":[strings],"criterios":[strings],"extras":["desafios opcionais"]}]}',{modelTier:'complex'});
+    const map={};for(const i of its)map[key(i)]=i.id;
+    for(const p of (Array.isArray(r?.projetos)?r.projetos:[]).slice(0,5)){
+      if(!p?.titulo)continue;const id=hashId(sid+'|proj|'+String(p.titulo).toLowerCase());if(projects.some(x=>x.id===id))continue;
+      const arr=(v,n)=>(Array.isArray(v)?v:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,n);
+      await db.doc('projects/'+id).set({subject:sid,title:String(p.titulo).slice(0,160),summary:String(p.resumo||'').slice(0,800),why:String(p.porque||'').slice(0,600),level:LEVELS[p.nivel]||'',hours:Math.max(1,Math.min(400,Math.round(+p.horas||0)))||null,
+        items:[...new Set(arr(p.itens,20).map(k=>map[slug(k)]||map[k]).filter(Boolean))],deliverables:arr(p.entregaveis,10),milestones:arr(p.etapas,15).map(t=>({t,done:false})),stack:arr(p.stack,12),criteria:arr(p.criterios,10),stretch:arr(p.extras,8),
+        status:'sugerido',focus,created:new Date().toISOString(),reviews:[]});added++;
+    }
+    projMsg[sid]=added?plural(added,'projeto novo sugerido','projetos novos sugeridos')+'.':'A IA não trouxe nada novo desta vez. Tente um foco diferente.';
+  }catch(e){projErr[sid]=e?.code==='rate_limited'?'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.':'Não deu para sugerir projetos: '+(e?.message||e?.code||e);projMsg[sid]=''}
+  busy=false;projFilter[sid]=added?'sugerido':(projFilter[sid]||'');render();return {added,error:projErr[sid]||''};
+}
+async function reviewProject(p,text){
+  text=String(text||'').trim();if(!text||projBusy||!sample)return;projBusy=true;render();
+  const s=subj(p.subject)||{},its=(p.items||[]).map(itm).filter(Boolean);
+  try{
+    const r=await sample.json('Você é um mentor técnico revisando o andamento de um projeto do aluno no assunto “'+(s.name||'')+'”.'+(s.prefs?' Preferências do aluno: '+s.prefs+'.':'')+
+      '\n\nPROJETO: '+p.title+'\n'+p.summary+'\nEntregáveis: '+(p.deliverables||[]).join('; ')+'\nEtapas: '+(p.milestones||[]).map((m,i)=>(i+1)+'. '+m.t+(m.done?' (feita)':'')).join(' | ')+'\nCritérios de qualidade: '+(p.criteria||[]).join('; ')+
+      '\nItens do roadmap praticados: '+its.map(i=>i.name).join(', ')+((p.reviews||[]).length?'\n\nRevisões anteriores (resumo): '+p.reviews.slice(-2).map(x=>x.feedback.slice(0,300)).join(' || '):'')+
+      '\n\nO QUE O ALUNO ENVIOU AGORA (descrição, código, decisões ou diagramas Mermaid; você não consegue abrir links, avalie só o texto):\n'+text+
+      '\n\nAvalie com honestidade e de forma construtiva, em português. Responda APENAS com JSON: {"feedback":"o que está bom, o que precisa mudar e por quê, em até 8 frases","proximos_passos":[strings, até 5],"etapas_concluidas":[números das etapas que o envio mostra como concluídas]}',{modelTier:'default'});
+    const done=new Set((Array.isArray(r?.etapas_concluidas)?r.etapas_concluidas:[]).map(n=>+n-1));
+    const ms=(p.milestones||[]).map((m,i)=>({...m,done:m.done||done.has(i)}));
+    const rev={date:new Date().toISOString(),input:text.slice(0,12000),feedback:String(r?.feedback||'').slice(0,3000),next:(Array.isArray(r?.proximos_passos)?r.proximos_passos:[]).map(String).slice(0,5)};
+    await db.doc('projects/'+p.id).update({reviews:[...(p.reviews||[]),rev].slice(-10),milestones:ms,...(p.status==='sugerido'?{status:'andamento',started:new Date().toISOString()}:{})});
+    p.draft='';
+  }catch(e){projErr[p.subject]='A revisão falhou: '+(e?.message||e?.code||e)}
+  projBusy=false;render();
+}
+function projCard(p,open){
+  const its=(p.items||[]).map(itm).filter(Boolean),ms=p.milestones||[],nd=pDone(p);
+  const head='<div class="ph2"><div><button class="linkbtn" data-popen="'+esc(p.id)+'" aria-expanded="'+open+'">'+esc(p.title)+'</button><div class="tiny mut">'+esc([p.level,p.hours?'~'+p.hours+' h':'',PST[p.status]].filter(Boolean).join(' · '))+(ms.length&&p.status!=='sugerido'?' · '+nd+'/'+ms.length+' etapas':'')+'</div></div>'+
+    '<div class="ma">'+(p.status==='sugerido'?'<button class="sm" data-pst="'+esc(p.id)+'" data-v="andamento">Começar</button>':p.status==='andamento'?'<button class="sm sec" data-pst="'+esc(p.id)+'" data-v="concluido">Concluir</button>':'<button class="sm ghost" data-pst="'+esc(p.id)+'" data-v="andamento">Retomar</button>')+
+    (p.status!=='descartado'?'<button class="sm ghost" data-pst="'+esc(p.id)+'" data-v="descartado">Descartar</button>':'')+'</div></div>';
+  const bar=ms.length&&p.status!=='sugerido'?'<div class="bar" style="margin-top:8px"><i class="b-rev" style="width:'+(100*nd/ms.length)+'%"></i></div>':'';
+  const list=(t,a)=>a?.length?'<h4>'+t+'</h4><ul class="small">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+  let body='<p class="small" style="margin:8px 0 0">'+esc(p.summary)+'</p>'+(its.length?'<div class="tiny mut" style="margin-top:6px">Pratica: '+esc(its.map(i=>i.name).join(', '))+'</div>':'');
+  if(open)body+=(p.why?'<p class="small"><b>Por que este projeto:</b> '+esc(p.why)+'</p>':'')+list('Entregáveis',p.deliverables)+
+    (ms.length?'<h4>Etapas</h4><div class="pms">'+ms.map((m,i)=>'<label><input type="checkbox" data-pms="'+esc(p.id)+'" data-i="'+i+'"'+(m.done?' checked':'')+'><span>'+esc(m.t)+'</span></label>').join('')+'</div>':'')+
+    list('Stack sugerida',p.stack)+list('Como saber se ficou bom',p.criteria)+list('Desafios extras',p.stretch)+
+    ((p.reviews||[]).length?'<h4>Revisões da IA</h4>'+p.reviews.slice().reverse().map((r,i)=>'<details class="prev"'+(i===0?' open':'')+'><summary class="small">'+esc(fmtD(r.date.slice(0,10)))+'</summary><p class="small" style="white-space:pre-wrap">'+esc(r.feedback)+'</p>'+(r.next?.length?'<ul class="small">'+r.next.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<details><summary class="tiny">Ver o que você enviou</summary><pre class="small" style="white-space:pre-wrap">'+esc(r.input)+'</pre><div class="dgms pdg" data-pid="'+esc(p.id)+'" data-ri="'+(p.reviews.length-1-i)+'" hidden></div></details></details>').join(''):'')+
+    (p.status!=='descartado'?'<h4>Pedir revisão</h4><form class="prevf" data-prf="'+esc(p.id)+'"><textarea name="t" class="code" rows="5" placeholder="Descreva o que você fez, cole trechos de código, decisões de arquitetura ou um diagrama em ```mermaid. A IA não abre links: cole o conteúdo." aria-label="Envio para revisão"'+(projBusy?' disabled':'')+'></textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button'+(sample&&!projBusy?'':' disabled')+'>'+(projBusy?'Revisando…':'Pedir revisão da IA')+'</button><span class="tiny mut">A IA marca as etapas que o envio mostra como feitas.</span></div></form>':'');
+  return '<article class="proj'+(p.status==='descartado'?' seen':'')+'">'+head+bar+body+'</article>';
+}
+function pgProjects(s){
+  const all=projOf(s.id),f=projFilter[s.id]||(all.some(p=>p.status==='andamento')?'andamento':'sugerido');
+  const cnt=k=>all.filter(p=>p.status===k).length,list=all.filter(p=>p.status===f),run=busy==='proj';
+  return '<div class="card matsearch"><div class="ch" style="margin-bottom:8px"><h2>Projetos para '+esc(s.name)+'</h2></div><p class="small mut" style="margin:0 0 10px">A IA olha o seu objetivo, o roadmap, o que você já domina, seus pontos fracos, as preferências e os livros do assunto, e propõe projetos de tamanhos diferentes.</p>'+
+  '<label class="small" for="projFocus" style="display:block;margin-bottom:6px">O que você quer construir? (opcional)</label><input id="projFocus" placeholder="Ex.: algo para o portfólio, com fila de mensagens; ou um sistema de reservas" style="margin-bottom:10px">'+
+  '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button data-psug="'+esc(s.id)+'"'+(sample&&!busy&&itemsOf(s.id).length?'':' disabled')+'>'+(run?'Pensando em projetos…':'Sugerir projetos')+'</button><span class="mut small">'+esc(run?projMsg[s.id]||'':projMsg[s.id]||'')+'</span></div>'+
+  (projErr[s.id]?'<p class="msg err">'+esc(projErr[s.id])+'</p>':'')+'</div>'+
+  '<div class="chips" role="group" aria-label="Filtro de projetos">'+['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>'<button class="sm '+(f===k?'':'sec')+'" data-pf="'+k+'">'+PST[k]+' ('+cnt(k)+')</button>').join('')+'</div>'+
+  (list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen[s.id]===p.id)).join('')+'</div>':
+  '<div class="card empty" style="margin-top:14px"><h2>'+(all.length?'Nada aqui':'Nenhum projeto ainda')+'</h2><p class="mut">'+(all.length?'Troque o filtro acima.':'Peça sugestões: a IA monta projetos que juntam vários itens do roadmap num trabalho de verdade.')+'</p></div>');
+}
+function postProj(){
+  for(const el of document.querySelectorAll('.pdg')){const p=projects.find(x=>x.id===el.dataset.pid);const r=p?.reviews?.[+el.dataset.ri];if(r&&mdBlocks(r.input).length)renderDiagrams(el,r.input)}
+}
+function projHome(){
+  const act=projects.filter(p=>p.status==='andamento'&&subj(p.subject));if(!act.length)return '';
+  return '<div class="ch" style="margin-top:34px"><h2>Projetos em andamento</h2></div><div class="card">'+act.map(p=>{const ms=p.milestones||[],nx=ms.find(m=>!m.done);
+    return '<div class="lrow"><div><b>'+esc(p.title)+'</b><span class="mut small">'+esc(subj(p.subject).name)+' · '+pDone(p)+'/'+ms.length+' etapas'+(nx?' · próxima: '+esc(nx.t):'')+'</span></div><button class="sm sec" data-pgo="'+esc(p.id)+'">Abrir</button></div>'}).join('')+'</div>';
 }
 
 /* ---------- IA: roadmap ---------- */
@@ -1067,6 +1165,11 @@ document.addEventListener('click',async ev=>{
   if(d.nm){if(busy)return;newMode=d.nm;genErr='';render();return}
   if(d.repick!==undefined){book=null;genErr='';render();return}
   if(d.selall!==undefined||d.selnone!==undefined){document.querySelectorAll('#bf input[name=sec]:not(:disabled)').forEach(x=>x.checked=d.selall!==undefined);updEst();return}
+  if(d.psug){suggestProjects(d.psug);return}
+  if(d.pf){const sid=route().slice(2);projFilter[sid]=d.pf;projOpen[sid]=null;render();return}
+  if(d.popen){const p=projects.find(x=>x.id===d.popen);if(!p)return;projOpen[p.subject]=projOpen[p.subject]===p.id?null:p.id;render();return}
+  if(d.pst){const p=projects.find(x=>x.id===d.pst);if(!p||p.status===d.v)return;const u={status:d.v};if(d.v==='andamento'&&!p.started)u.started=new Date().toISOString();if(d.v==='concluido')u.finished=new Date().toISOString();Object.assign(p,u);projFilter[p.subject]=d.v;if(d.v==='andamento')projOpen[p.subject]=p.id;render();db.doc('projects/'+p.id).update(u).catch(()=>{});return}
+  if(d.pgo){const p=projects.find(x=>x.id===d.pgo);if(!p)return;subTab[p.subject]='proj';projFilter[p.subject]=p.status;projOpen[p.subject]=p.id;go('a-'+p.subject);return}
   if(d.abs){askInSubject(d.abs);return}
   if(d.hint!==undefined){const ex=current();if(ex)askHint(ex);return}
   if(d.asst!==undefined){openAsst();return}
@@ -1099,7 +1202,7 @@ document.addEventListener('click',async ev=>{
   if(d.anl){analyze(d.anl);return}
   if(d.know){const k='k'+d.know;if(arm.has(k)){arm.delete(k);await db.doc('items/'+d.know).update({status:'revisao',mastery:100,interval:1,ease:2.5,due:addDays(today(),1)})}else{arm.add(k);reopen('[data-know="'+CSS.escape(d.know)+'"]');setTimeout(()=>{if(arm.delete(k))soft()},4000)}return}
   if(d.deli){const k='d'+d.deli;if(arm.has(k)){arm.delete(k);await db.doc('items/'+d.deli).delete()}else{arm.add(k);reopen('[data-deli="'+CSS.escape(d.deli)+'"]');setTimeout(()=>{if(arm.delete(k))soft()},4000)}return}
-  if(d.dels){const k='s'+d.dels;if(arm.has(k)){arm.delete(k);const sid=d.dels;go('assuntos');for(const i of itemsOf(sid))await db.doc('items/'+i.id).delete();try{for(const c of (await db.collection('chunks').where('subject','==',sid).get()).docs)await db.doc('chunks/'+c.id).delete()}catch(e){}for(const r of resOf(sid))await db.doc('resources/'+r.id).delete();await db.doc('subjects/'+sid).delete()}else{arm.add(k);reopen('[data-dels="'+CSS.escape(d.dels)+'"]');setTimeout(()=>{if(arm.delete(k))soft()},4000)}return}
+  if(d.dels){const k='s'+d.dels;if(arm.has(k)){arm.delete(k);const sid=d.dels;go('assuntos');for(const i of itemsOf(sid))await db.doc('items/'+i.id).delete();try{for(const c of (await db.collection('chunks').where('subject','==',sid).get()).docs)await db.doc('chunks/'+c.id).delete()}catch(e){}for(const r of resOf(sid))await db.doc('resources/'+r.id).delete();for(const p of projOf(sid))await db.doc('projects/'+p.id).delete();await db.doc('subjects/'+sid).delete()}else{arm.add(k);reopen('[data-dels="'+CSS.escape(d.dels)+'"]');setTimeout(()=>{if(arm.delete(k))soft()},4000)}return}
   if(d.p){perceived=d.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
   if(d.next!==undefined){const e=exs.find(x=>x.id===lastId);const n=e&&nextFor(e.subject,e.mode);lastId=null;fxKey='';n?n.fn():go('inicio');return}
   if(!ex)return;
@@ -1114,7 +1217,7 @@ document.addEventListener('click',async ev=>{
     const fresh={...ex,status:'submitted',solution:sol,perceived,secs};perceived=null;if(sample)grade(fresh);return}
   if(d.grade!==undefined)grade(ex);
 });
-document.addEventListener('change',e=>{if(e.target.id==='hf'){histF=e.target.value;render()}if(e.target.id==='bfile')pickBook(e.target.files?.[0]);if(e.target.name==='sec')updEst()});
+document.addEventListener('change',e=>{const pm=e.target.dataset?.pms;if(pm){const p=projects.find(x=>x.id===pm);if(p){const ms=(p.milestones||[]).map((m,i)=>i===+e.target.dataset.i?{...m,done:e.target.checked}:m);p.milestones=ms;db.doc('projects/'+p.id).update({milestones:ms}).catch(()=>{});const bar=e.target.closest('.proj')?.querySelector('.bar i');if(bar)bar.style.width=(100*ms.filter(m=>m.done).length/ms.length)+'%'}return}if(e.target.id==='hf'){histF=e.target.value;render()}if(e.target.id==='bfile')pickBook(e.target.files?.[0]);if(e.target.name==='sec')updEst()});
 document.addEventListener('dragover',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.add('over')}});
 document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.remove('over');pickBook(e.dataTransfer?.files?.[0])}});
@@ -1128,6 +1231,7 @@ document.addEventListener('click',e=>{if(e.target.id==='asModal')closeAsst()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const m of document.querySelectorAll('details.menu[open]'))m.removeAttribute('open')}});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;if(!db)return;
+  if(f.dataset.prf){const p=projects.find(x=>x.id===f.dataset.prf);if(p)reviewProject(p,f.elements.t.value);return}
   if(f.id==='abarF'){const v=$('#abarIn')?.value||'';askInSubject(v);return}
   if(f.id==='qaF'){const e=exs.find(x=>x.id===lastId);if(e)askQA(e,$('#qaIn')?.value);return}
   if(f.id==='asForm'){const t=$('#asIn')?.value||'';runAssistant(t);return}
@@ -1151,6 +1255,7 @@ render();
   let got=new Set();const mark=k=>{got.add(k);if(got.size>=3&&!loaded){loaded=true;clearTimeout(to);fxKey='';render()}else if(loaded)soft()};
   db.collection('subjects').onSnapshot(s=>{subjects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));mark('s')},fail);
   db.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));mark('i')},fail);
+  db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   db.collection('resources').onSnapshot(s=>{resources=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   initMcp();
   db.collection('exercises').orderBy('created','desc').limit(80).onSnapshot(s=>{exs=s.docs.map(d=>({id:d.id,...d.data()}));mark('e')},fail);

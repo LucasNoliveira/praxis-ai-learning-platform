@@ -91,6 +91,21 @@ Materiais recomendados. `id` = hash do assunto com a URL (ou com o título, se n
 | status | `novo` \| `salvo` \| `visto` \| `descartado` | |
 | created | ISO | |
 
+### `projects/<id>`
+Projetos práticos de um assunto. `id` = hash do assunto com o título.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| subject, title, summary, why | string | |
+| level, hours | | nível e estimativa de horas |
+| items | string[] | itens do roadmap que o projeto pratica |
+| deliverables, stack, criteria, stretch | string[] | entregáveis, stack, critérios de qualidade, desafios extras |
+| milestones | array | `[{t, done}]` em ordem |
+| status | `sugerido` \| `andamento` \| `concluido` \| `descartado` | |
+| focus | string | pedido do aluno ao gerar |
+| reviews | array (até 10) | `[{date, input, feedback, next[]}]` |
+| created, started, finished | ISO | |
+
 ### `meta/sobre`
 Resumo destas regras para o Claude seguir quando o pedido vem pelo chat.
 
