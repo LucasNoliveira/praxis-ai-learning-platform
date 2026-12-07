@@ -1334,7 +1334,7 @@ async function labBaseDir(){
 }
 const sepOf=b=>b.includes('\\')?'\\':'/';
 const safeRel=p=>{const parts=String(p||'').replace(/\\/g,'/').split('/').filter(Boolean);if(!parts.length||parts.some(x=>x==='..'||x==='.'||/^[a-zA-Z]:$/.test(x)||/[<>:"|?*\u0000-\u001f]/.test(x)))return '';return parts.join('/')};
-const labErrMsg=e=>({server_not_connected:'O servidor playground não está rodando. Ele só funciona com a página aberta no Claude Desktop, depois da configuração.',not_in_manifest:'O acesso à pasta playground não foi permitido para esta página.',cancelled:'Você recusou a gravação no app. Nada mais foi escrito.',approval_required:'O app precisa da sua aprovação para gravar na pasta.'}[e?.code]||String(e?.message||e?.code||e));
+const labErrMsg=e=>({server_not_connected:'O servidor playground não está rodando. Ele só funciona com a página aberta no Claude Desktop, depois da configuração.',not_in_manifest:'O acesso à pasta playground não foi permitido para esta página.',cancelled:'O Claude Desktop pede sua confirmação para a página gravar na pasta, e ela voltou cancelada: o aviso pode ter sido recusado, fechado ou ter ficado atrás de outra janela. Tente de novo e confirme quando o app perguntar.',approval_required:'O Claude Desktop precisa da sua aprovação para gravar na pasta. Tente de novo e confirme quando o app perguntar.'}[e?.code]||String(e?.message||e?.code||e));
 async function createLab(sid,opt){
   const s=subj(sid);if(!s||!sample)return {error:'A IA não está disponível.'};if(busy)return {error:'A plataforma está ocupada com outra tarefa. Tente de novo em instantes.'};
   if(labState!=='on'||!mcp)return {error:'A pasta playground não está conectada. Veja a configuração na aba Laboratórios.'};
@@ -1343,6 +1343,9 @@ async function createLab(sid,opt){
   busy='lab';labErr[sid]='';const say=m=>{labMsg[sid]=m;const el=document.querySelector('#labStatus');if(el)el.textContent=m};say('Planejando o laboratório…');render();
   try{
     const base=await labBaseDir(),sep=sepOf(base);
+    say('Pedindo permissão para gravar na pasta playground… confirme no Claude Desktop se ele perguntar.');
+    await fsCall('create_directory',{path:base});
+    say('Planejando o laboratório…');
     const M=await materialFor(its,20000);
     const ctx='Assunto: “'+s.name+'”. Objetivo do aluno: '+(s.goal||'')+'. Nível: '+(s.level||'')+'.'+(s.prefs?' Preferências: '+s.prefs+'.':'')+'\nItens deste laboratório:\n'+its.map(i=>'- '+i.name+(i.description?': '+i.description:'')+' · status '+i.status+(i.status==='aprendendo'?' '+(+i.mastery||0)+'%':'')+(i.lastNote?' · ponto fraco recente: '+i.lastNote:'')).join('\n')+
       '\nTipo pedido: '+(LTYPES.find(t=>t[0]===type)||LTYPES[0])[1]+(stack?'\nStack/linguagem pedida: '+stack:'')+(req?'\nPedido do aluno: '+req:'')+(M.text?'\n\nTrechos do livro do aluno sobre estes itens (use como base quando ajudar):\n'+M.text.slice(0,16000):'');
@@ -1368,17 +1371,30 @@ async function createLab(sid,opt){
       const r=await sample.json('Escreva a SOLUÇÃO de referência dos arquivos marcados como "implementar" deste laboratório, coerente com os testes.\n\nPLANO:\n'+planTxt+'\n\nARQUIVOS:\n'+Object.entries(content).map(([p,c])=>'=== '+p+' ===\n'+c).join('\n\n').slice(0,90000)+'\n\nResponda APENAS com JSON: {"arquivos":[{"path":string,"conteudo":string}]}',{modelTier:'default'}).catch(()=>null);
       reference=(r?.arquivos||[]).map(f=>'=== '+f.path+' ===\n'+f.conteudo).join('\n\n').slice(0,60000)}
     const slugDir=slug(plan.slug||plan.titulo||'lab').slice(0,40)+'-'+Date.now().toString(36).slice(-4),dir=base+sep+slugDir,abs=p=>dir+sep+p.split('/').join(sep);
-    say('Criando a pasta e gravando os arquivos no seu computador…');
-    await fsCall('create_directory',{path:dir});
-    for(const d of [...new Set(files.map(f=>f.path.split('/').slice(0,-1).join('/')).filter(Boolean))].sort())await fsCall('create_directory',{path:abs(d)});
-    let n=0;for(const f of files){await fsCall('write_file',{path:abs(f.path),content:content[f.path]});n++;say('Gravando arquivos ('+n+' de '+files.length+')…')}
     const id='l'+Date.now();
     await db.doc('labs/'+id).set({subject:sid,items:ids,title:String(plan.titulo||'Laboratório').slice(0,160),type:['experimento','miniprojeto','legado','livre'].includes(plan.tipo)?plan.tipo:'livre',summary:String(plan.resumo||'').slice(0,600),stack:String(plan.stack||'').slice(0,120),
       commands:{preparar:String(plan.comandos?.preparar||''),rodar:String(plan.comandos?.rodar||''),testar:String(plan.comandos?.testar||'')},objectives:(plan.objetivos||[]).map(String).slice(0,10),criteria:(plan.criterios||[]).map(String).slice(0,10),
       minutes:Math.max(10,Math.min(600,Math.round(+plan.minutos_esperados||60))),dir,files:files.map(f=>({path:f.path,role:f.role,desc:f.desc.slice(0,200)})),guide:String(content['LAB.md']||Object.entries(content).find(([p])=>/LAB\.md$/i.test(p))?.[1]||'').slice(0,20000),
-      reference,request:req,status:'pronto',created:new Date().toISOString()});
-    labOpen[sid]=id;labMsg[sid]='Laboratório criado em '+dir;busy=false;render();return {lab_id:id,pasta:dir,arquivos:files.length};
+      reference,request:req,status:'gravando',pending:files.map(f=>({path:f.path,content:content[f.path]})).filter(f=>f.content.length<60000),created:new Date().toISOString()});
+    labOpen[sid]=id;const w=await writeLab({id,dir,subject:sid,pending:files.map(f=>({path:f.path,content:content[f.path]}))},say);
+    busy=false;labMsg[sid]=w.ok?'Laboratório criado em '+dir:'';if(!w.ok)labErr[sid]='O laboratório foi gerado, mas não consegui gravar na pasta: '+w.error+' Ele ficou guardado: use “Tentar gravar de novo” no card.';render();
+    return w.ok?{lab_id:id,pasta:dir,arquivos:files.length}:{error:labErr[sid]};
   }catch(e){busy=false;labErr[sid]='Não deu para criar o laboratório: '+labErrMsg(e);labMsg[sid]='';render();return {error:labErr[sid]}}
+}
+async function writeLab(l,say){
+  try{
+    const sep=sepOf(l.dir),abs=p=>l.dir+sep+p.split('/').join(sep),files=l.pending||[];if(!files.length)throw new Error('Não há arquivos guardados para gravar. Crie o laboratório de novo.');
+    say=say||(()=>{});say('Criando a pasta e gravando os arquivos no seu computador… confirme no Claude Desktop se ele perguntar.');
+    await fsCall('create_directory',{path:l.dir});
+    for(const d of [...new Set(files.map(f=>f.path.split('/').slice(0,-1).join('/')).filter(Boolean))].sort())await fsCall('create_directory',{path:abs(d)});
+    let n=0;for(const f of files){await fsCall('write_file',{path:abs(f.path),content:f.content});n++;say('Gravando arquivos ('+n+' de '+files.length+')…')}
+    await db.doc('labs/'+l.id).update({status:'pronto',pending:[],writtenAt:new Date().toISOString()});return {ok:true};
+  }catch(e){await db.doc('labs/'+l.id).update({status:'gravando'}).catch(()=>{});return {ok:false,error:labErrMsg(e)}}
+}
+async function retryLab(l){
+  if(busy||labState!=='on')return;busy='lab';labErr[l.subject]='';labMsg[l.subject]='';render();
+  const w=await writeLab(l,m=>{labMsg[l.subject]=m;const el=document.querySelector('#labRetry'+l.id);if(el)el.textContent=m});
+  busy=false;if(w.ok)labMsg[l.subject]='Laboratório gravado em '+l.dir;else labErr[l.subject]='Ainda não consegui gravar: '+w.error;render();
 }
 async function submitLab(l,notes,perc){
   if(busy||!sample)return;if(current()){go('exercicio');return}
@@ -1410,11 +1426,11 @@ function labSetupHTML(){
 }
 function labCard(l,open){
   const its=(l.items||[]).map(itm).filter(Boolean),c=l.commands||{},ex=l.exerciseId&&exs.find(e=>e.id===l.exerciseId);
-  const st=l.status==='entregue'?(ex?.status==='graded'?'revisado':'em correção'):'pronto para fazer';
+  const st=l.status==='gravando'?'gerado, falta gravar na pasta':l.status==='entregue'?(ex?.status==='graded'?'revisado':'em correção'):'pronto para fazer';
   let h='<article class="proj"><div class="ph2"><div><button class="linkbtn" data-lopen="'+esc(l.id)+'" aria-expanded="'+open+'">'+esc(l.title)+'</button><div class="tiny mut">'+esc([{experimento:'Experimento',miniprojeto:'Mini-projeto',legado:'Refatoração de legado',livre:'Livre'}[l.type],l.stack,'~'+l.minutes+' min',st].filter(Boolean).join(' · '))+'</div></div>'+
-    '<div class="ma">'+(ex?.status==='graded'?'<button class="sm sec" data-lres="'+esc(ex.id)+'">Ver revisão</button>':'')+(l.status!=='entregue'||ex?.status==='graded'?'<button class="sm" data-lsub="'+esc(l.id)+'">'+(l.status==='entregue'?'Entregar de novo':'Entregar para revisão')+'</button>':'')+'</div></div>'+
+    '<div class="ma">'+(l.status==='gravando'?'<button class="sm" data-lretry="'+esc(l.id)+'"'+(busy||labState!=='on'?' disabled':'')+'>'+(busy==='lab'?'Gravando…':'Tentar gravar de novo')+'</button>':'')+(l.status!=='gravando'&&ex?.status==='graded'?'<button class="sm sec" data-lres="'+esc(ex.id)+'">Ver revisão</button>':'')+(l.status!=='gravando'&&(l.status!=='entregue'||ex?.status==='graded')?'<button class="sm" data-lsub="'+esc(l.id)+'">'+(l.status==='entregue'?'Entregar de novo':'Entregar para revisão')+'</button>':'')+'</div></div>'+
     '<p class="small" style="margin:8px 0 0">'+esc(l.summary)+'</p>'+(its.length?'<div class="tiny mut" style="margin-top:6px">Itens: '+esc(its.map(i=>i.name).join(', '))+'</div>':'')+
-    '<div class="lpath"><code>'+esc(l.dir)+'</code>'+copyBtn(l.dir,'Copiar caminho')+copyBtn('code "'+l.dir+'"','Copiar “code”')+'</div>';
+    (l.status==='gravando'?'<p class="tiny mut" id="labRetry'+esc(l.id)+'" style="margin:8px 0 0">O laboratório está guardado aqui; nada foi perdido. Ao gravar, confirme no Claude Desktop se ele perguntar.</p>':'')+'<div class="lpath"><code>'+esc(l.dir)+'</code>'+copyBtn(l.dir,'Copiar caminho')+copyBtn('code "'+l.dir+'"','Copiar “code”')+'</div>';
   if(labSub===l.id)h+='<form class="prevf" data-lsf="'+esc(l.id)+'" style="margin-top:12px"><label class="small"><b>Anotações para a revisão</b> <span class="mut">(opcional: cole a saída dos testes, tempos medidos, o que você observou)</span></label><textarea name="n" rows="5"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="small mut">Como foi?</span><span class="seg" role="group">'+[['facil','Fácil'],['ok','Ok'],['dificil','Difícil']].map(([v,t])=>'<button type="button" data-lp="'+v+'" aria-pressed="false">'+t+'</button>').join('')+'</span><button'+(busy?' disabled':'')+'>'+(busy==='labsub'?'Lendo seus arquivos…':'Enviar para a IA revisar')+'</button><button type="button" class="sm ghost" data-lsubx>Cancelar</button></div><p class="tiny mut" style="margin:0">A IA lê os arquivos da pasta (até 40, sem node_modules, .git e afins) e corrige como um exercício: conta no seu progresso.</p></form>';
   if(open){
     h+=(c.preparar||c.rodar||c.testar?'<h4>Comandos</h4><div class="lcmds">'+[['Preparar',c.preparar],['Rodar',c.rodar],['Testar',c.testar]].filter(x=>x[1]).map(([k,v])=>'<div><span class="tiny mut">'+k+'</span><code>'+esc(v)+'</code>'+copyBtn(v)+'</div>').join('')+'</div>':'')+
@@ -1540,6 +1556,7 @@ document.addEventListener('click',async ev=>{
   if(d.mlab){const sid=itm(d.mlab)?.subject;if(!sid)return;labPick[sid]=[d.mlab];subTab[sid]='lab';if(route()!=='a-'+sid)go('a-'+sid);else render();return}
   if(d.labchk!==undefined){labState='checking';render();initLabs();return}
   if(d.lopen){const l=labs.find(x=>x.id===d.lopen);if(!l)return;labOpen[l.subject]=labOpen[l.subject]===l.id?null:l.id;render();return}
+  if(d.lretry){const l=labs.find(x=>x.id===d.lretry);if(l)retryLab(l);return}
   if(d.lsub){labSub=d.lsub;window.__lp=null;render();return}
   if(d.lsubx!==undefined){labSub=null;render();return}
   if(d.lp){window.__lp=d.lp;el.closest('.seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
