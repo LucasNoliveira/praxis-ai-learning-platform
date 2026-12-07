@@ -1,6 +1,6 @@
-# Estudos com revisão
+# praxis
 
-Plataforma pessoal de estudo com repetição espaçada. Você cria um assunto (SQL, Docker, system design…) descrevendo o objetivo, a IA monta um roadmap de itens e combinações, gera exercícios, corrige e agenda as revisões.
+Do grego *práxis*, a prática. Plataforma pessoal de estudo com repetição espaçada. Você cria um assunto (SQL, Docker, system design…) descrevendo o objetivo, a IA monta um roadmap de itens e combinações, gera exercícios, corrige e agenda as revisões.
 
 Roda como um artefato do Claude: uma única página (`index.html`) com banco de dados próprio e acesso ao Claude, sem servidor e sem chave de API.
 

@@ -1,4 +1,4 @@
-# Contexto completo: plataforma de estudos com repetição espaçada e IA
+# Contexto completo: praxis, plataforma de estudos com repetição espaçada e IA
 
 Documento para entregar a uma IA que vai ajudar a evoluir, manter ou usar esta plataforma. Atualizado em 7 de dezembro de 2026, com a versão 1.2.0 ainda em desenvolvimento.
 
@@ -21,7 +21,7 @@ O dono é Lucas, desenvolvedor brasileiro, usuário de Windows. A interface e to
 
 **Restrição central do projeto:** não usar API paga. A IA é o próprio Claude, chamado de dentro da página pelo plano do usuário (ver a seção 3).
 
-A plataforma **ainda não tem nome definido**. "Estudos" é provisório.
+O nome da plataforma é **praxis** (do grego *práxis*, a prática), escrito sempre em minúsculas.
 
 ---
 
