@@ -4,7 +4,7 @@ Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como 
 
 ## 1.2.0: assistente e preferências
 - Nova coleção `projects`.
-- Novos campos opcionais: `subjects.prefs`, `exercises.instructions`, `exercises.hints`, `exercises.qa`, `exercises.chat`, `exercises.rewrites`, `exercises.revealed`, `exercises.aiEdits`. Nada a converter.
+- Novos campos opcionais: `subjects.prefs`, `exercises.instructions`, `exercises.hints`, `exercises.qa`, `exercises.answer`, `exercises.draftAnswer`, `exercises.formato`, `exercises.linguagem`, `exercises.chat`, `exercises.rewrites`, `exercises.revealed`, `exercises.aiEdits`. Nada a converter.
 
 ## 1.1.0: livros
 - Nova coleção `chunks`. Campos opcionais novos em `subjects` (`focus`, `source` com `sections`/`imported`/`fp`, `toc`, `import`), `items` (`sources`) e `exercises` (`material`, `fonte`).

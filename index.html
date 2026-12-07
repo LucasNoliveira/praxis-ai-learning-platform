@@ -137,6 +137,25 @@ details.h pre{background:var(--soft);padding:12px;border-radius:8px;font-size:14
 .hint{background:light-dark(#fff7e0,#2b2412);border:1px solid var(--mid);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap}.hint b{margin-right:4px}
 #hints{display:grid;gap:8px}#hints:empty{display:none}
 .qa{margin-top:18px;display:grid;gap:8px}.qa .bub{max-width:100%}
+.atabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.atabs button{background:transparent;color:var(--mut);border:0;border-bottom:2px solid transparent;border-radius:0;min-height:42px;padding:0 14px;font-weight:500}
+.atabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}.atabs .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:2px}.afmt{margin-left:auto}
+.apane{display:grid;gap:10px;padding-top:10px}.apane[hidden]{display:none}
+.apane textarea#ed{min-height:min(48vh,480px);font:16px/1.6 Inter,system-ui,sans-serif;padding:14px;resize:vertical}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.cbar select{width:auto;min-height:38px;margin-left:6px}
+.cmhost textarea{width:100%;min-height:min(48vh,480px);font:14px/1.55 "JetBrains Mono",monospace;padding:12px;background:light-dark(#fbfcfd,#14171a)}
+.cmhost .CodeMirror{height:min(52vh,520px);border:1.5px solid var(--line);border-radius:8px;font:14px/1.55 "JetBrains Mono",monospace}
+.cmhost .CodeMirror.cm-s-default{background:light-dark(#fbfcfd,#14171a)}
+.dtools{display:flex;flex-wrap:wrap;gap:6px}.dtools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dlab{display:flex;gap:8px;align-items:center}.dlab[hidden]{display:none}.dlab input{flex:1;min-height:38px}
+.dwrap{border:1.5px solid var(--line);border-radius:10px;background:light-dark(#fbfcfd,#14171a);overflow:hidden;touch-action:none}
+#dsvg{display:block;width:100%;height:auto;aspect-ratio:1000/620;cursor:default;user-select:none}#dsvg:focus-visible{outline:3px solid var(--red)}
+.dn{fill:var(--card);stroke:var(--ink);stroke-width:1.6}.dn.k-db{fill:light-dark(#e8f3ec,#16241c)}.dn.k-queue{fill:light-dark(#fff4dc,#2a2414)}.dn.k-cache{fill:light-dark(#fde8e6,#2a1716)}.dn.k-user{fill:light-dark(#e6eefc,#151d2b)}.dn.k-note{fill:light-dark(#fffbe0,#28260f)}.dn.dash,.el.dash{stroke-dasharray:6 5}
+.dn.sel{stroke:var(--red);stroke-width:3}.dn.src{stroke:var(--ok);stroke-width:3}.dl{stroke:var(--ink);stroke-width:1.4}.dl2{fill:none;stroke:var(--ink);stroke-width:1.4}
+.dnode{cursor:grab}.dt{fill:var(--ink);font:500 14px Inter,sans-serif;pointer-events:none}.dt.ph{fill:var(--mut);font-style:italic}
+.el{stroke:var(--ink);stroke-width:1.8}.dedge.sel .el{stroke:var(--red);stroke-width:2.6}.ehit{stroke:transparent;stroke-width:16;cursor:pointer}.am{fill:var(--ink)}.amS{fill:var(--red)}
+.elb{fill:var(--card);stroke:var(--line)}.et{fill:var(--ink);font:12px Inter,sans-serif;pointer-events:none}
+.dro{display:block;width:100%;max-height:460px;background:light-dark(#fbfcfd,#14171a);border:1px solid var(--line);border-radius:10px;margin-top:8px}
 .lcol{display:grid;gap:clamp(14px,2.4vw,28px);align-content:start}
 .xchat .xch{display:grid;gap:2px;margin-bottom:10px}.xchat h3{font-size:18px}.xchat .athread{max-height:min(40vh,380px)}
 .projs{display:grid;gap:12px;margin-top:14px}
@@ -379,7 +398,7 @@ function pgHist(){
   return '<div class="page"><div class="ph"><h1>Histórico</h1>'+(subjects.length>1?'<label class="filter small">Assunto<select id="hf"><option value="">Todos</option>'+subjects.map(s=>'<option value="'+esc(s.id)+'"'+(histF===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>':'')+'</div>'+
   (g.length?'<div class="items">'+g.map(e=>{const fg=e.finalGrades||{};const ids=exItems(e);const avg=ids.length?ids.reduce((a,id)=>a+(+fg[id]||0),0)/ids.length:0;
     return '<details class="h"><summary><div class="hrow"><div><b>'+esc(e.titulo||'Exercício')+'</b><div class="mut small">'+esc(subj(e.subject)?.name||'')+' · '+(e.mode==='learn'?'aprendizado':'revisão')+' · '+esc(fmtD((e.gradedAt||'').slice(0,10)))+' · '+fmtT(e.secs)+'</div><div class="small">'+esc(ids.map(id=>(itm(id)?.name||id)+': '+(fg[id]??'–')).join(' · '))+'</div></div><span class="score" style="color:'+gradeColor(Math.round(avg))+'">'+avg.toFixed(1).replace('.',',')+'</span></div></summary>'+
-    '<p class="prompt small" style="margin-top:12px">'+esc(e.enunciado)+'</p><p class="small"><b>Sua resposta</b></p><pre>'+esc(e.solution)+'</pre><p class="small"><b>Correção</b></p><p class="prompt small">'+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?'<p class="small"><b>Resposta sugerida</b></p><pre>'+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre>':'')+'</details>'}).join('')+'</div>':'<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>')+'</div>';
+    '<p class="prompt small" style="margin-top:12px">'+esc(e.enunciado)+'</p><p class="small"><b>Sua resposta</b></p><pre>'+esc(e.solution)+'</pre>'+(e.answer?.diagram?.nodes?.length?diagramSVG(e.answer.diagram):'')+'<p class="small"><b>Correção</b></p><p class="prompt small">'+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?'<p class="small"><b>Resposta sugerida</b></p><pre>'+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre>':'')+'</details>'}).join('')+'</div>':'<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>')+'</div>';
 }
 
 /* ---------- exercício (modo foco) ---------- */
@@ -400,14 +419,11 @@ function renderEx(app){
   const head=exitHTML('Sair')+'<div class="fxt"><b>'+esc(ex.titulo||'Exercício')+'</b><span>'+esc(s?.name||'')+' · '+(ex.mode==='learn'?'Aprendizado':'Revisão')+' · ~'+esc(ex.minutos_esperados||'?')+' min</span></div><span class="timer" id="tm" title="Tempo ativo no exercício">0:00</span>'+
     '<details class="menu"><summary aria-label="Mais opções">···</summary><div class="pop"><button class="danger" data-drop>'+(arm.has('drop')?'Confirmar descarte':'Descartar exercício')+'</button></div></details>';
   const body='<div class="fxb"><div class="lcol"><div class="card prob"><div class="tags"><span class="tag mode">'+(ex.mode==='learn'?'Aprendizado':'Revisão')+'</span>'+exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join('')+'</div><h2>'+esc(ex.titulo||'Exercício')+'</h2>'+(ex.instructions?'<p class="itag">Pedido: '+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+esc(ex.enunciado)+'</p>'+(ex.fonte?'<p class="src">Baseado em: '+esc(ex.fonte)+'</p>':'')+(hasSQL?'<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>':'')+'</div>'+(pend&&!grading?'<div id="xchat" class="card xchat">'+xchatHTML(ex)+'</div>':'')+'</div>'+
-    '<div class="ans"><textarea id="ed" class="code" spellcheck="false" aria-label="Sua resposta" placeholder="'+(hasSQL?'Escreva sua query. Ctrl+Enter executa.':'Escreva sua resposta: texto, código, comandos ou o desenho do sistema em tópicos.')+'"'+(pend&&!grading?'':' readonly')+'></textarea>'+(hasSQL&&pend?'<div><button class="sec" data-run>Executar query</button></div>':'')+'<div class="mdbar">'+(pend&&!grading?'<button type="button" class="sm ghost" data-insmd>Inserir diagrama</button>':'')+'</div><div id="dgm" class="dgms" hidden></div><div id="out"></div>'+
+    '<div class="ans">'+answerHTML(ex,pend&&!grading)+'<div id="out"></div>'+
     (!pend||grading?'<div class="card empty" style="padding:24px">'+(grading?'<div class="spin"></div><h2 style="font-size:20px">Corrigindo…</h2><p class="mut small" style="margin:0">A IA está avaliando cada item.</p>':'<h2 style="font-size:20px">Resposta enviada</h2><p class="mut small">A correção não terminou.</p><button data-grade'+(sample?'':' disabled')+'>Corrigir agora</button>'+(sample?'':'<p class="mut small">Ou peça no chat: “corrige meu exercício pendente”.</p>'))+'</div>':'')+'</div></div>';
   const foot=pend&&!grading?'<span class="small mut">Como foi?</span><span class="seg" role="group" aria-label="Como foi">'+[['facil','Fácil'],['ok','Ok'],['dificil','Difícil']].map(([v,l])=>'<button data-p="'+v+'" aria-pressed="'+(perceived===v)+'">'+l+'</button>').join('')+'</span><button data-send>Enviar para correção</button>':'';
   app.innerHTML=shell(head,body,foot);
-  const ed=$('#ed');ed.value=pend?draft:(ex.solution||'');
-  let mdT=null;ed.addEventListener('input',()=>{clearTimeout(mdT);mdT=setTimeout(()=>renderDiagrams($('#dgm'),ed.value),600)});if(mdBlocks(ed.value).length)renderDiagrams($('#dgm'),ed.value);
-  ed.addEventListener('input',()=>{try{localStorage.setItem('est-'+ex.id,ed.value)}catch(e){}});
-  ed.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('[data-run]')?.click()}if(e.key==='Tab'&&!e.shiftKey&&!ed.readOnly){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end')}});
+  initAnswer(ex,pend&&!grading);
   if(hasSQL)getSQL().then(()=>{const t=$('#tbls');if(!t)return;try{t.innerHTML='<p class="small"><b>Tabelas</b></p>'+tables(ex.schema_sql).map(x=>'<div class="tname">'+esc(x.n)+'</div>'+tblHTML(x.r,15)).join('')}catch(e){t.innerHTML='<p class="msg err">Erro no schema: '+esc(e.message)+'</p>'}},e=>{const t=$('#tbls');if(t)t.innerHTML='<p class="msg err">'+esc(e.message)+'</p>'});
   const upd=()=>{const el=$('#tm');if(el)el.textContent=fmtT(pend?elapsed():ex.secs)};upd();if(pend)tick=setInterval(upd,1000);
 }
@@ -419,7 +435,7 @@ function renderResult(app,e){
   '<div class="card grades">'+ids.map(id=>{const c=ch[id]||{};const info=c.promoted?'Dominado! Entra em revisão amanhã.':c.mastery!=null?'Domínio estimado '+c.mastery+'%. Continua aprendendo.':'Próxima revisão em '+plural(c.interval??0,'dia','dias')+' ('+fmtD(c.due)+').';
     return '<div class="gr"><div><b>'+esc(itm(id)?.name||id)+'</b><div class="mut small">'+esc(info)+(c.why?.length?' Nota da IA '+esc(ag[id])+', ajustada: '+esc(c.why.join(', '))+'.':'')+'</div></div><span class="score" style="color:'+gradeColor(+fg[id])+'">'+esc(fg[id]??'–')+'</span></div>'}).join('')+'</div>'+
   (()=>{const low=ids.filter(id=>(+fg[id])<=3&&itm(id));return low.length?'<div class="card hint2"><b>Quer reforçar '+esc(itm(low[0]).name)+'?</b><p class="mut small" style="margin:4px 0 10px">Veja artigos, vídeos e livros recomendados sobre este item.</p><button class="sm sec" data-mitem="'+esc(low[0])+'" data-goto="1">Ver materiais</button></div>':''})()+
-  '<div class="card"><h2 style="font-size:20px;margin-bottom:8px">Correção</h2><p class="prompt" style="margin:0">'+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Ver resposta sugerida</summary><pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px">'+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre><div id="dgSug" class="dgms" hidden></div></details>':'')+'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Ver sua resposta</summary><pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px">'+esc(e.solution)+'</pre><div id="dgMine" class="dgms" hidden></div></details></div>'+qaCard(e)+'</div>',
+  '<div class="card"><h2 style="font-size:20px;margin-bottom:8px">Correção</h2><p class="prompt" style="margin:0">'+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Ver resposta sugerida</summary><pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px">'+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre><div id="dgSug" class="dgms" hidden></div></details>':'')+'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Ver sua resposta</summary><pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px">'+esc(e.solution)+'</pre><div id="dgMine" class="dgms" hidden></div>'+(e.answer?.diagram?.nodes?.length?diagramSVG(e.answer.diagram):'')+'</details></div>'+qaCard(e)+'</div>',
   (nx?'<span class="small mut">'+esc(nx.label)+'</span><button data-next>'+esc(nx.btn)+'</button>':'')+'<button class="sec" data-exit>Voltar para '+esc(s?.name||'o início')+'</button>');
   renderDiagrams($('#dgSug'),e.resposta_sugerida||e.solucao_sugerida);renderDiagrams($('#dgMine'),e.solution);
 }
@@ -435,7 +451,7 @@ function nextFor(sid,mode){
 const elapsed=()=>clock?clock.base+(clock.t0?(Date.now()-clock.t0)/1000:0):0;
 function pauseClock(save){
   if(!clock||!clock.t0)return;clock.base=elapsed();clock.t0=null;clearInterval(tick);
-  const ex=current();if(save&&ex&&ex.id===clock.id&&ex.status==='pending'){const ed=$('#ed');const upd={elapsed:Math.round(clock.base)};if(ed&&!ed.readOnly)upd.draft=ed.value;db?.doc('exercises/'+ex.id).update(upd).catch(()=>{})}
+  const ex=current();if(save&&ex&&ex.id===clock.id&&ex.status==='pending'){const upd={elapsed:Math.round(clock.base)};if(ans.id===ex.id&&ans.editable)upd.draftAnswer=ansSnapshot();db?.doc('exercises/'+ex.id).update(upd).catch(()=>{})}
 }
 document.addEventListener('visibilitychange',()=>{if(route()!=='exercicio')return;if(document.hidden)pauseClock(true);else if(clock&&current()?.status==='pending'&&busy!=='grade'){clock.t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const el=$('#tm');if(el)el.textContent=fmtT(elapsed())},1000)}});
 
@@ -1108,9 +1124,11 @@ function xcTools(ex){
        u.rewrites=[...(ex.rewrites||[]),String(i.motivo||'').slice(0,200)];await save(u);fxKey='';renderEx($('#app'));return {ok:true,mudou:Object.keys(u).filter(k=>k!=='rewrites')}})},
     {name:'new_exercise',description:'Descarta este exercício e abre outro novo sobre os mesmos itens (ou item_ids) quando você terminar de responder. instructions: como o aluno quer o novo exercício.',inputSchema:{type:'object',properties:{instructions:{type:'string'},item_ids:{type:'array',items:{type:'string'}}}},
      execute:xcStep('Preparando outro exercício',async i=>{const ids=(Array.isArray(i.item_ids)&&i.item_ids.map(String).filter(x=>itm(x)?.subject===sid).length?i.item_ids.map(String).filter(x=>itm(x)?.subject===sid):exItems(ex)).slice(0,3);
-       const instr=String(i.instructions||'').trim().slice(0,600);xc.after=async()=>{ex.status='discarded';await db.doc('exercises/'+ex.id).update({status:'discarded'}).catch(()=>{});try{localStorage.removeItem('est-'+ex.id)}catch(e){}generate(sid,ex.mode||'review',ids,instr)};return {agendado:true,itens:ids.map(x=>itm(x)?.name)}})},
-    {name:'set_answer',description:'Escreve ou altera o texto da resposta do aluno no editor. Use SOMENTE quando o aluno pedir explicitamente que você escreva, complete, formate ou corrija a resposta dele. Fica registrado e conta na nota.',inputSchema:{type:'object',properties:{text:{type:'string',description:'texto completo que ficará no editor'},description:{type:'string',description:'o que você mudou, em poucas palavras'}},required:['text','description']},
-     execute:xcStep('Editando sua resposta',async i=>{const ed=$('#ed');if(!ed||ed.readOnly)throw new Error('O editor não está disponível.');ed.value=String(i.text||'');ed.dispatchEvent(new Event('input'));await save({aiEdits:[...(ex.aiEdits||[]),String(i.description||'edição').slice(0,200)]});return {ok:true}})},
+       const instr=String(i.instructions||'').trim().slice(0,600);xc.after=async()=>{ex.status='discarded';await db.doc('exercises/'+ex.id).update({status:'discarded'}).catch(()=>{});try{localStorage.removeItem('est-'+ex.id);localStorage.removeItem('estp-'+ex.id)}catch(e){}generate(sid,ex.mode||'review',ids,instr)};return {agendado:true,itens:ids.map(x=>itm(x)?.name)}})},
+    {name:'set_answer',description:'Escreve ou altera a parte de TEXTO ou de CÓDIGO da resposta do aluno. Use SOMENTE quando o aluno pedir explicitamente que você escreva, complete, formate ou corrija a resposta dele. Fica registrado e conta na nota.',inputSchema:{type:'object',properties:{part:{type:'string',enum:['texto','codigo']},text:{type:'string',description:'conteúdo completo que ficará nessa parte'},lang:{type:'string',description:'linguagem do código (sql, python, javascript, typescript, java, csharp, go, shell, yaml, dockerfile...)'},description:{type:'string',description:'o que você mudou, em poucas palavras'}},required:['part','text','description']},
+     execute:xcStep('Editando sua resposta',async i=>{if(!ans.editable||ans.id!==ex.id)throw new Error('O editor não está disponível.');setPart(String(i.part||'texto'),i.text,i.lang?String(i.lang):'');await save({aiEdits:[...(ex.aiEdits||[]),String(i.description||'edição').slice(0,200)]});return {ok:true}})},
+    {name:'set_diagram',description:'Desenha ou substitui o diagrama da resposta do aluno. Use SOMENTE quando o aluno pedir explicitamente que você desenhe ou arrume o diagrama. kind: box (serviço), db, queue, cache, user, ext (sistema externo) ou note. Fica registrado e conta na nota.',inputSchema:{type:'object',properties:{nodes:{type:'array',items:{type:'object',properties:{id:{type:'string'},label:{type:'string'},kind:{type:'string',enum:['box','db','queue','cache','user','ext','note']}},required:['id','label']}},edges:{type:'array',items:{type:'object',properties:{from:{type:'string'},to:{type:'string'},label:{type:'string'},dashed:{type:'boolean'}},required:['from','to']}},description:{type:'string'}},required:['nodes','description']},
+     execute:xcStep('Desenhando o diagrama',async i=>{if(!ans.editable||ans.id!==ex.id)throw new Error('O editor não está disponível.');ans.parts.diagram=layoutDiagram(i);ans.sel=null;ans.connect=null;showTab('diagram');drawDiagram();saveDraft();await save({aiEdits:[...(ex.aiEdits||[]),String(i.description||'desenhou o diagrama').slice(0,200)]});return {ok:true,blocos:ans.parts.diagram.nodes.length,setas:ans.parts.diagram.edges.length}})},
     {name:'read_material',description:'Lê os trechos de livro ligados aos itens deste exercício, para explicar com base no livro.',inputSchema:{type:'object',properties:{}},
      execute:xcStep('Lendo o livro',async()=>{const M=await materialFor(exItems(ex).map(itm).filter(Boolean),20000);return M.text?{trechos:M.text}:{aviso:'Nenhum livro ligado a estes itens.'}})},
   ];
@@ -1121,16 +1139,16 @@ function xcTools(ex){
 async function runXchat(text){
   const ex=current();text=String(text||'').trim();if(!ex||ex.status!=='pending'||!text||xc.running)return;xcReset(ex.id);
   if(!sample){xc.err='A IA não está disponível nesta visualização.';renderXchat();return}
-  const s=subj(ex.subject)||{},draft=$('#ed')?.value||'',hasSQL=!!(ex.schema_sql||'').trim();
+  const s=subj(ex.subject)||{},draft=ansCompose(),hasSQL=!!(ex.schema_sql||'').trim();
   const chat=[...(xc.chat||ex.chat||[]),{role:'user',content:text}];ex.chat=chat;xc.chat=chat;
   Object.assign(xc,{running:true,ctl:new AbortController(),live:'',steps:[],after:null,err:'',draft:''});renderXchat();
   const rules='Você é o tutor de IA de um exercício que o aluno está resolvendo agora, no assunto “'+(s.name||'')+'” (objetivo: '+(s.goal||'')+').'+(s.prefs?' Preferências de exercício do aluno: '+s.prefs+'.':'')+
     '\nModo: '+(ex.mode==='learn'?'aprendizado':'revisão')+'. Itens: '+exItems(ex).map(id=>itm(id)?.name||id).join(', ')+'.'+
     '\n\nENUNCIADO:\n'+ex.enunciado+(hasSQL?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+'\n\nCRITÉRIOS: '+((ex.criterios||[]).join('; ')||'-')+
     '\n\nRESPOSTA DE REFERÊNCIA (SECRETA: não revele, não descreva a solução e não escreva a resposta pelo aluno, a menos que ele peça explicitamente; nesse caso use reveal_solution ou set_answer):\n'+exRef(ex)+
-    ((ex.hints||[]).length?'\n\nDICAS JÁ DADAS:\n'+ex.hints.join('\n'):'')+'\n\nRASCUNHO ATUAL DO ALUNO:\n'+(draft.trim()||'(vazio)')+
+    ((ex.hints||[]).length?'\n\nDICAS JÁ DADAS:\n'+ex.hints.join('\n'):'')+'\n\nO aluno responde em abas: texto, código (com linguagem) e um diagrama desenhado (blocos e setas, descrito abaixo como componentes e conexões).\nRASCUNHO ATUAL DO ALUNO:\n'+(draft.trim()||'(vazio)')+
     '\n\nComo agir:\n- Você pode fazer o que o aluno pedir sobre este exercício. Explicar conceitos, revisar o rascunho apontando onde está o problema (sem escrever a solução) e tirar dúvidas: responda direto.\n- Dica: chame give_hint com o texto da dica e repita a dica na resposta. Cada dica nova vai um pouco além das anteriores.\n- Mudar o enunciado, a dificuldade ou o cenário: rewrite_exercise. Outro exercício: new_exercise.'+(hasSQL?' Testar a query do aluno ou um exemplo: run_query.':'')+
-    '\n- Ver a solução ou escrever na resposta do aluno só com pedido explícito, e avise que isso conta na nota.\n- Responda em português, curto e direto, em texto simples.';
+    '\n- Ver a solução, escrever na resposta (set_answer) ou desenhar o diagrama (set_diagram) só com pedido explícito, e avise que isso conta na nota.\n- Responda em português, curto e direto, em texto simples.';
   try{
     const r=await sample([{role:'user',content:rules+'\n\nA conversa com o aluno sobre este exercício começa abaixo.'},...chat.slice(-16)],{tools:xcTools(ex),signal:xc.ctl.signal,modelTier:'default',onText:({text})=>{xc.live=text;const el=document.querySelector('#xcLive');if(el)el.textContent=text;const th=document.querySelector('#xcThread');if(th)th.scrollTop=th.scrollHeight}});
     chat.push({role:'assistant',content:r.text});
@@ -1142,6 +1160,153 @@ async function runXchat(text){
   xc.running=false;xc.live='';renderXchat();
   if(xc.after){const f=xc.after;xc.after=null;f()}
 }
+
+/* ---------- resposta: texto, código e diagrama ---------- */
+const CMB='https://cdn.jsdelivr.net/npm/codemirror@5.65.16/';
+const LANGS=[['sql','SQL','sql/sql.js','text/x-sql'],['javascript','JavaScript','javascript/javascript.js','text/javascript'],['typescript','TypeScript','javascript/javascript.js','text/typescript'],['python','Python','python/python.js','text/x-python'],['java','Java','clike/clike.js','text/x-java'],['csharp','C#','clike/clike.js','text/x-csharp'],['kotlin','Kotlin','clike/clike.js','text/x-kotlin'],['cpp','C / C++','clike/clike.js','text/x-c++src'],['go','Go','go/go.js','text/x-go'],['rust','Rust','rust/rust.js','text/x-rustsrc',1],['ruby','Ruby','ruby/ruby.js','text/x-ruby'],['shell','Shell / Bash','shell/shell.js','text/x-sh'],['yaml','YAML','yaml/yaml.js','text/x-yaml'],['dockerfile','Dockerfile','dockerfile/dockerfile.js','text/x-dockerfile',1],['html','HTML / XML','xml/xml.js','text/html'],['css','CSS','css/css.js','text/css'],['texto','Texto puro','','text/plain']];
+const langOf=k=>LANGS.find(l=>l[0]===k)||LANGS[LANGS.length-1];
+let cmP=null;const cmModes={};
+const loadCss=href=>{if(document.querySelector('link[href="'+href+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)};
+const isDark=()=>{const r=document.documentElement.dataset.theme;return r==='dark'||(!r&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const loadCM=()=>cmP||(cmP=(async()=>{loadCss(CMB+'lib/codemirror.css');loadCss(CMB+'theme/material-darker.css');await loadScript(CMB+'lib/codemirror.js');await loadScript(CMB+'addon/edit/closebrackets.js');await loadScript(CMB+'addon/edit/matchbrackets.js');return window.CodeMirror})().catch(e=>{cmP=null;throw e}));
+async function loadMode(k){const L=langOf(k);if(!L[2])return;const CM=await loadCM();if(L[4]&&!cmModes.simple){cmModes.simple=loadScript(CMB+'addon/mode/simple.js')}if(L[4])await cmModes.simple;cmModes[L[2]]=cmModes[L[2]]||loadScript(CMB+'mode/'+L[2]);await cmModes[L[2]];return CM}
+
+const ans={id:null,tab:'text',parts:null,cm:null,editable:false,sel:null,connect:null,drag:null};
+const emptyParts=()=>({text:'',code:'',lang:'texto',diagram:{nodes:[],edges:[]}});
+const ansSnapshot=()=>JSON.parse(JSON.stringify(ans.parts||emptyParts()));
+const ansQuery=()=>(ans.parts?.code||'').trim()||(ans.parts?.text||'');
+const ansCompose=()=>composeAnswer(ans.parts||emptyParts());
+function composeAnswer(p){
+  const out=[];if((p.text||'').trim())out.push(p.text.trim());
+  if((p.code||'').trim())out.push('```'+(p.lang&&p.lang!=='texto'?p.lang:'')+'\n'+p.code.replace(/\s+$/,'')+'\n```');
+  const d=describeDiagram(p.diagram);if(d)out.push(d);return out.join('\n\n');
+}
+const DK=[['box','Serviço'],['db','Banco de dados'],['queue','Fila'],['cache','Cache'],['user','Usuário'],['ext','Sistema externo'],['note','Nota']];
+const kindName=k=>({box:'serviço/componente',db:'banco de dados',queue:'fila/mensageria',cache:'cache',user:'usuário/cliente',ext:'sistema externo',note:'nota'}[k]||k);
+function describeDiagram(d){
+  if(!d?.nodes?.length)return '';const nm=n=>n.label||'(sem nome)';
+  return 'DIAGRAMA DESENHADO PELO ALUNO\nComponentes:\n'+d.nodes.map(n=>'- '+nm(n)+' ['+kindName(n.kind)+']').join('\n')+'\nConexões:\n'+((d.edges||[]).map(e=>{const a=d.nodes.find(n=>n.id===e.from),b=d.nodes.find(n=>n.id===e.to);return a&&b?'- '+nm(a)+' → '+nm(b)+(e.label?' ('+e.label+')':'')+(e.dashed?' [assíncrona]':''):''}).filter(Boolean).join('\n')||'(nenhuma)');
+}
+function initParts(ex){
+  let p=null;try{p=JSON.parse(localStorage.getItem('estp-'+ex.id)||'null')}catch(e){}
+  if(!p&&ex.status!=='pending'&&ex.answer)p=ex.answer;
+  if(!p&&ex.draftAnswer)p=ex.draftAnswer;
+  if(!p){p=emptyParts();const old=(()=>{try{return localStorage.getItem('est-'+ex.id)}catch(e){return null}})()??ex.draft??(ex.status!=='pending'?ex.solution:'')??'';const sql=!!(ex.schema_sql||'').trim();
+    if(sql&&old&&ex.status==='pending')p.code=old;else p.text=old||'';}
+  p={...emptyParts(),...p,diagram:{nodes:[],edges:[],...(p.diagram||{})}};
+  if(p.lang==='texto'){const sql=!!(ex.schema_sql||'').trim();p.lang=sql?'sql':(LANGS.some(l=>l[0]===ex.linguagem)?ex.linguagem:'texto')}
+  return p;
+}
+const hasPart=(p,k)=>k==='text'?!!p.text.trim():k==='code'?!!p.code.trim():!!p.diagram.nodes.length;
+let saveT=null;
+function saveDraft(){if(!ans.editable)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('estp-'+ans.id,JSON.stringify(ans.parts))}catch(e){}},250);markTabs()}
+function markTabs(){for(const b of document.querySelectorAll('[data-atab]')){const has=hasPart(ans.parts,b.dataset.atab);b.querySelector('.dot')?.remove();if(has)b.insertAdjacentHTML('beforeend','<i class="dot" aria-label="tem conteúdo"></i>')}}
+function answerHTML(ex,editable){
+  if(ans.id!==ex.id){ans.id=ex.id;ans.parts=initParts(ex);ans.sel=null;ans.connect=null;
+    const f=ex.formato,sql=!!(ex.schema_sql||'').trim();ans.tab=hasPart(ans.parts,'diagram')&&!hasPart(ans.parts,'text')&&!hasPart(ans.parts,'code')?'diagram':hasPart(ans.parts,'code')&&!hasPart(ans.parts,'text')?'code':hasPart(ans.parts,'text')?'text':f==='diagrama'?'diagram':(f==='codigo'||sql)?'code':'text'}
+  ans.editable=editable;const p=ans.parts,sql=!!(ex.schema_sql||'').trim();
+  return '<div class="atabs" role="tablist" aria-label="Formato da resposta">'+[['text','Texto'],['code','Código'],['diagram','Diagrama']].map(([k,l])=>'<button role="tab" data-atab="'+k+'" aria-selected="'+(ans.tab===k)+'">'+l+(hasPart(p,k)?'<i class="dot" aria-label="tem conteúdo"></i>':'')+'</button>').join('')+(ex.formato?'<span class="tiny mut afmt">sugerido: '+esc({texto:'texto',codigo:'código',diagrama:'diagrama'}[ex.formato]||ex.formato)+'</span>':'')+'</div>'+
+  '<div class="apane" data-pane="text"'+(ans.tab==='text'?'':' hidden')+'><textarea id="ed" spellcheck="true" aria-label="Resposta em texto" placeholder="Escreva sua explicação, justificativas e decisões. Blocos ```mermaid viram desenho."'+(editable?'':' readonly')+'></textarea><div id="dgm" class="dgms" hidden></div></div>'+
+  '<div class="apane" data-pane="code"'+(ans.tab==='code'?'':' hidden')+'><div class="cbar"><label class="small">Linguagem <select id="lang"'+(editable?'':' disabled')+'>'+LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===p.lang?' selected':'')+'>'+l[1]+'</option>').join('')+'</select></label>'+(sql&&editable?'<button class="sm sec" data-run>Executar query <span class="mut">Ctrl+Enter</span></button>':'')+'</div><div class="cmhost"><textarea id="codeTa" class="code" spellcheck="false" aria-label="Resposta em código"'+(editable?'':' readonly')+'></textarea></div></div>'+
+  '<div class="apane" data-pane="diagram"'+(ans.tab==='diagram'?'':' hidden')+'>'+(editable?'<div class="dtools">'+DK.map(([k,l])=>'<button type="button" class="sm sec" data-dadd="'+k+'">+ '+l+'</button>').join('')+'</div><div class="dtools"><button type="button" class="sm" data-dconn aria-pressed="false">Conectar</button><button type="button" class="sm sec" data-ddash disabled>Seta assíncrona</button><button type="button" class="sm sec" data-ddel disabled>Apagar</button><button type="button" class="sm ghost" data-dclear>Limpar tudo</button></div>'+
+    '<label class="dlab small" hidden><span id="dlabT">Texto</span><input id="dlab" maxlength="60"></label>':'')+
+    '<div class="dwrap"><svg id="dsvg" viewBox="0 0 1000 620" tabindex="0" role="img" aria-label="Editor de diagrama"></svg></div>'+(editable?'<p class="tiny mut" id="dhelp">Adicione blocos, arraste para posicionar, selecione um bloco ou seta para dar nome. Para ligar: “Conectar”, depois clique na origem e no destino.</p>':'')+'</div>';
+}
+function initAnswer(ex,editable){
+  const p=ans.parts;ans.cm=null;
+  const ed=$('#ed');ed.value=p.text;let mdT=null;
+  ed.addEventListener('input',()=>{p.text=ed.value;saveDraft();clearTimeout(mdT);mdT=setTimeout(()=>renderDiagrams($('#dgm'),ed.value),600)});
+  if(mdBlocks(p.text).length)renderDiagrams($('#dgm'),p.text);
+  ed.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!ed.readOnly){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end')}});
+  const ta=$('#codeTa');ta.value=p.code;ta.addEventListener('input',()=>{p.code=ta.value;saveDraft()});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('[data-run]')?.click()}if(e.key==='Tab'&&!e.shiftKey&&!ta.readOnly){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end')}});
+  $('#lang')?.addEventListener('change',e=>{p.lang=e.target.value;saveDraft();setMode()});
+  if(ans.tab==='code'||p.code)startCM(editable);
+  drawDiagram();
+}
+async function startCM(editable){
+  if(ans.cm)return;const id=ans.id;
+  try{const CM=await loadMode(ans.parts.lang)||await loadCM();const ta=$('#codeTa');if(!ta||ans.id!==id||ans.cm)return;
+    ans.cm=CM.fromTextArea(ta,{mode:langOf(ans.parts.lang)[3],lineNumbers:true,indentUnit:2,tabSize:2,theme:isDark()?'material-darker':'default',autoCloseBrackets:true,matchBrackets:true,readOnly:!editable,lineWrapping:false,viewportMargin:Infinity,
+      extraKeys:{'Ctrl-Enter':()=>$('[data-run]')?.click(),'Cmd-Enter':()=>$('[data-run]')?.click(),Tab:cm=>cm.somethingSelected()?cm.indentSelection('add'):cm.replaceSelection('  ')}});
+    ans.cm.on('change',cm=>{ans.parts.code=cm.getValue();saveDraft()});
+  }catch(e){}
+}
+async function setMode(){if(!ans.cm)return;try{await loadMode(ans.parts.lang);ans.cm.setOption('mode',langOf(ans.parts.lang)[3])}catch(e){}}
+function showTab(k){
+  ans.tab=k;for(const b of document.querySelectorAll('[data-atab]'))b.setAttribute('aria-selected',b.dataset.atab===k);
+  for(const el of document.querySelectorAll('.apane'))el.hidden=el.dataset.pane!==k;
+  if(k==='code'){if(ans.cm)ans.cm.refresh();else startCM(ans.editable)}
+}
+function setPart(part,text,lang){
+  if(part==='codigo'||part==='code'){ans.parts.code=String(text||'');if(lang&&LANGS.some(l=>l[0]===lang))ans.parts.lang=lang;if(ans.cm){ans.cm.setValue(ans.parts.code);setMode()}else{const ta=$('#codeTa');if(ta)ta.value=ans.parts.code}const sel=$('#lang');if(sel)sel.value=ans.parts.lang;showTab('code')}
+  else{ans.parts.text=String(text||'');const ed=$('#ed');if(ed){ed.value=ans.parts.text;ed.dispatchEvent(new Event('input'))}showTab('text')}
+  saveDraft();
+}
+
+/* ---------- editor de diagrama ---------- */
+const NW=160,NH=64,VW=1000,VH=620;
+const wrapLabel=t=>{t=String(t||'');if(t.length<=20)return [t];const w=t.split(/\s+/);const a=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>20&&cur){a.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)a.push(cur);return a.slice(0,3).map((l,i,arr)=>i===2&&arr.length>3?l+'…':l)};
+function nodeSVG(n,sel,src){
+  const {x,y}=n,w=NW,h=NH,c='dn k-'+n.kind+(sel?' sel':'')+(src?' src':'');let shape;
+  if(n.kind==='db')shape='<path class="'+c+'" d="M'+x+' '+(y+10)+' a'+w/2+' 10 0 0 0 '+w+' 0 v'+(h-20)+' a'+w/2+' 10 0 0 1 -'+w+' 0 z"/><ellipse class="'+c+' top" cx="'+(x+w/2)+'" cy="'+(y+10)+'" rx="'+w/2+'" ry="10"/>';
+  else if(n.kind==='queue')shape='<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>'+[0,1,2].map(i=>'<line class="dl" x1="'+(x+w-14-i*10)+'" y1="'+(y+8)+'" x2="'+(x+w-14-i*10)+'" y2="'+(y+h-8)+'"/>').join('');
+  else if(n.kind==='cache')shape='<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14"/><rect class="dl2" x="'+(x+4)+'" y="'+(y+4)+'" width="'+(w-8)+'" height="'+(h-8)+'" rx="11"/>';
+  else if(n.kind==='user')shape='<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="32"/><circle class="dl2" cx="'+(x+22)+'" cy="'+(y+h/2-6)+'" r="7"/><path class="dl2" d="M'+(x+11)+' '+(y+h/2+14)+' q11 -14 22 0"/>';
+  else if(n.kind==='ext')shape='<rect class="'+c+' dash" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8"/>';
+  else if(n.kind==='note')shape='<path class="'+c+'" d="M'+x+' '+y+' h'+(w-16)+' l16 16 v'+(h-16)+' h-'+w+' z"/>';
+  else shape='<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/>';
+  const ls=wrapLabel(n.label||kindName(n.kind)),lx=x+w/2+(n.kind==='user'?12:0),ly=y+h/2-(ls.length-1)*8;
+  return '<g data-nid="'+esc(n.id)+'" class="dnode">'+shape+'<text class="dt'+(n.label?'':' ph')+'" x="'+lx+'" y="'+ly+'" text-anchor="middle" dominant-baseline="middle">'+ls.map((l,i)=>'<tspan x="'+lx+'" dy="'+(i?16:0)+'">'+esc(l)+'</tspan>').join('')+'</text></g>';
+}
+function clipPt(n,tx,ty){const cx=n.x+NW/2,cy=n.y+NH/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return [cx,cy];const s=Math.min(dx?(NW/2)/Math.abs(dx):Infinity,dy?(NH/2)/Math.abs(dy):Infinity);return [cx+dx*s,cy+dy*s]}
+function edgeSVG(e,d,sel,interactive){
+  const a=d.nodes.find(n=>n.id===e.from),b=d.nodes.find(n=>n.id===e.to);if(!a||!b)return '';
+  const [x1,y1]=clipPt(a,b.x+NW/2,b.y+NH/2),[x2,y2]=clipPt(b,a.x+NW/2,a.y+NH/2),mx=(x1+x2)/2,my=(y1+y2)/2;
+  const lab=e.label?'<rect class="elb" x="'+(mx-e.label.length*3.6-6)+'" y="'+(my-11)+'" width="'+(e.label.length*7.2+12)+'" height="22" rx="5"/><text class="et" x="'+mx+'" y="'+my+'" text-anchor="middle" dominant-baseline="middle">'+esc(e.label)+'</text>':'';
+  return '<g class="dedge'+(sel?' sel':'')+'"'+(interactive?' data-eid="'+esc(e.id)+'"':'')+'><line class="el'+(e.dashed?' dash':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" marker-end="url(#'+(sel?'arS':'ar')+')"/>'+(interactive?'<line class="ehit" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>':'')+lab+'</g>';
+}
+const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="am"/></marker><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="amS"/></marker></defs>';
+function diagramSVG(d){
+  if(!d?.nodes?.length)return '';const xs=d.nodes.map(n=>n.x),ys=d.nodes.map(n=>n.y);
+  const x0=Math.max(0,Math.min(...xs)-20),y0=Math.max(0,Math.min(...ys)-20),x1=Math.max(...xs)+NW+20,y1=Math.max(...ys)+NH+20;
+  return '<svg class="dro" viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" role="img" aria-label="Diagrama">'+DEFS+(d.edges||[]).map(e=>edgeSVG(e,d,false,false)).join('')+d.nodes.map(n=>nodeSVG(n,false,false)).join('')+'</svg>';
+}
+function drawDiagram(){
+  const svg=$('#dsvg');if(!svg)return;const d=ans.parts.diagram,s=ans.sel;
+  svg.innerHTML=DEFS+(d.edges.map(e=>edgeSVG(e,d,s?.type==='e'&&s.id===e.id,ans.editable)).join(''))+d.nodes.map(n=>nodeSVG(n,s?.type==='n'&&s.id===n.id,ans.connect===n.id)).join('')+
+    (d.nodes.length?'':'<text class="dt ph" x="500" y="310" text-anchor="middle">'+(ans.editable?'Comece adicionando um bloco acima':'Sem diagrama')+'</text>');
+  if(!ans.editable)return;
+  const lab=document.querySelector('.dlab'),inp=$('#dlab'),cur=s&&(s.type==='n'?d.nodes.find(n=>n.id===s.id):d.edges.find(e=>e.id===s.id));
+  if(lab){lab.hidden=!cur;$('#dlabT').textContent=s?.type==='e'?'Texto da seta':'Nome do bloco';if(cur&&document.activeElement!==inp)inp.value=cur.label||''}
+  const del=document.querySelector('[data-ddel]'),dash=document.querySelector('[data-ddash]'),con=document.querySelector('[data-dconn]');
+  if(del)del.disabled=!cur;if(dash){dash.disabled=s?.type!=='e';dash.setAttribute('aria-pressed',!!(s?.type==='e'&&cur?.dashed))}if(con)con.setAttribute('aria-pressed',ans.connect!=null);
+  const help=$('#dhelp');if(help)help.textContent=ans.connect===''?'Clique no bloco de origem.':ans.connect?'Agora clique no bloco de destino (ou no vazio para cancelar).':'Adicione blocos, arraste para posicionar, selecione um bloco ou seta para dar nome. Para ligar: “Conectar”, depois clique na origem e no destino.';
+}
+const svgPt=(svg,e)=>{if(!svg.createSVGPoint||!svg.getScreenCTM)return {x:e.clientX,y:e.clientY};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:e.clientX,y:e.clientY}};
+const nid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function addNode(kind){
+  const d=ans.parts.diagram,i=d.nodes.length;const n={id:nid(),kind,label:'',x:40+(i%5)*190,y:40+Math.floor(i/5)%6*100};d.nodes.push(n);ans.sel={type:'n',id:n.id};ans.connect=null;drawDiagram();saveDraft();setTimeout(()=>$('#dlab')?.focus(),0);
+}
+function delSel(){const d=ans.parts.diagram,s=ans.sel;if(!s)return;if(s.type==='n'){d.nodes=d.nodes.filter(n=>n.id!==s.id);d.edges=d.edges.filter(e=>e.from!==s.id&&e.to!==s.id)}else d.edges=d.edges.filter(e=>e.id!==s.id);ans.sel=null;drawDiagram();saveDraft()}
+function layoutDiagram(spec){
+  const nodes=[],map={};(spec.nodes||[]).slice(0,30).forEach((n,i)=>{const id=nid()+i;map[String(n.id??i)]=id;nodes.push({id,kind:DK.some(k=>k[0]===n.kind)?n.kind:'box',label:String(n.label||'').slice(0,60),x:40+(i%5)*190,y:40+Math.floor(i/5)*110})});
+  const edges=(spec.edges||[]).slice(0,60).map((e,i)=>({id:'e'+Date.now().toString(36)+i,from:map[String(e.from)],to:map[String(e.to)],label:String(e.label||'').slice(0,40),dashed:!!e.dashed})).filter(e=>e.from&&e.to&&e.from!==e.to);
+  return {nodes,edges};
+}
+document.addEventListener('pointerdown',e=>{
+  const svg=e.target.closest?.('#dsvg');if(!svg||!ans.editable)return;const d=ans.parts.diagram;
+  const g=e.target.closest('[data-nid]'),eg=e.target.closest('[data-eid]');
+  if(g){const n=d.nodes.find(x=>x.id===g.dataset.nid);if(!n)return;
+    if(ans.connect!=null){if(ans.connect===''){ans.connect=n.id}else if(ans.connect!==n.id){if(!d.edges.some(x=>x.from===ans.connect&&x.to===n.id)){const ed={id:'e'+Date.now().toString(36),from:ans.connect,to:n.id,label:'',dashed:false};d.edges.push(ed);ans.sel={type:'e',id:ed.id};saveDraft();setTimeout(()=>$('#dlab')?.focus(),0)}ans.connect=null}drawDiagram();return}
+    const pt=svgPt(svg,e);ans.drag={id:n.id,dx:pt.x-n.x,dy:pt.y-n.y,moved:false};ans.sel={type:'n',id:n.id};svg.setPointerCapture?.(e.pointerId);drawDiagram();e.preventDefault();return}
+  if(eg){ans.sel={type:'e',id:eg.dataset.eid};drawDiagram();return}
+  ans.sel=null;if(ans.connect!=null)ans.connect=ans.connect===''?null:'';drawDiagram();
+});
+document.addEventListener('pointermove',e=>{if(!ans.drag)return;const svg=$('#dsvg');if(!svg)return;const n=ans.parts.diagram.nodes.find(x=>x.id===ans.drag.id);if(!n)return;const pt=svgPt(svg,e);n.x=Math.max(0,Math.min(VW-NW,Math.round(pt.x-ans.drag.dx)));n.y=Math.max(0,Math.min(VH-NH,Math.round(pt.y-ans.drag.dy)));ans.drag.moved=true;drawDiagram()});
+document.addEventListener('pointerup',()=>{if(ans.drag){if(ans.drag.moved)saveDraft();ans.drag=null}});
+document.addEventListener('keydown',e=>{if(e.target.id==='dsvg'&&(e.key==='Delete'||e.key==='Backspace')&&ans.sel){e.preventDefault();delSel()}});
+document.addEventListener('input',e=>{if(e.target.id!=='dlab')return;const d=ans.parts.diagram,s=ans.sel;if(!s)return;const o=s.type==='n'?d.nodes.find(n=>n.id===s.id):d.edges.find(x=>x.id===s.id);if(o){o.label=e.target.value.slice(0,60);drawDiagram();saveDraft()}});
 
 /* ---------- IA: roadmap ---------- */
 const ROADMAP_PROMPT=(name,goal,level,prefs)=>'Você é um especialista em ensino de tecnologia. Monte o roadmap de estudo para o assunto "'+name+'".\nObjetivo do aluno: '+goal+'\nNível atual declarado: '+level+''+(prefs?'\nComo o aluno quer os exercícios: '+prefs+' (leve isso em conta ao definir itens que possam ser praticados desse jeito)':'')+'\n\nQuebre o assunto em itens pequenos e praticáveis com exercícios (um conceito ou habilidade por item, 15 a 35 itens no total), agrupados em módulos em ordem de aprendizado. Pule o que o nível declarado já cobre. Cada item pode ter pré-requisitos (ids de itens anteriores). Depois proponha de 2 a 6 COMBINAÇÕES: itens que juntam vários outros quando faz sentido praticá-los juntos (ex.: em SQL, WHERE + GROUP BY + HAVING).\nResponda APENAS com JSON: {"modulos":[{"nome":string,"itens":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","prereqs":["ids"]}]}],"combinacoes":[{"id":"slug-curto","nome":string,"descricao":string,"componentes":["ids de itens"]}]}';
@@ -1164,7 +1329,7 @@ async function generate(sid,mode,ids,extra){extra=String(extra||'').trim();
   if(mode==='learn'){const i=its[0];prompt+='MODO APRENDIZADO. O aluno está aprendendo este item:\n'+desc(i)+'\nDomínio estimado atual: '+(+i.mastery||0)+'/100.\nGere o PRÓXIMO exercício da progressão: abaixo de 30, introdutório e focado num único aspecto; de 30 a 70, intermediário; acima de 70, desafiador, com casos de borda'+(mastered.length?' e podendo combinar com itens que o aluno já domina: '+mastered.join(', '):'')+'. Ataque os pontos fracos apontados na última observação.'}
   else prompt+='MODO REVISÃO (repetição espaçada). Gere UM exercício que exija TODOS estes itens, sem dizer no enunciado quais técnicas ou conceitos usar:\n'+its.map(desc).join('\n')+'\nIntervalos maiores = itens mais consolidados = exercício mais exigente.';
   prompt+=(extra?'\nPEDIDO DO ALUNO PARA ESTE EXERCÍCIO (siga): '+extra:'');
-  prompt+='\nEvite repetir exercícios recentes: '+(recent.join('; ')||'nenhum')+'.\nEscolha o formato que melhor treina o item: escrever código ou comandos, query, explicar um conceito com as próprias palavras, projetar um sistema, analisar um cenário ou depurar um problema. A resposta deve caber num campo de texto. Quando o exercício envolver arquitetura, fluxos, componentes, integração ou modelagem, peça que o aluno inclua um diagrama em Mermaid (bloco ```mermaid) junto com o texto, e inclua um diagrama Mermaid também na resposta_referencia. Se, e somente se, o exercício for uma query SQL, inclua schema_sql (CREATE TABLE + INSERT compatíveis com SQLite, até 4 tabelas, até 15 linhas cada, com casos de borda) para o aluno executar; caso contrário, schema_sql vazio.\nResponda APENAS com JSON: {"titulo":string curto,"enunciado":string em português com todo o contexto necessário e o que exatamente deve ser entregue,"schema_sql":string,"resposta_referencia":string,"criterios":[strings: o que a correção deve verificar],"minutos_esperados":número}';
+  prompt+='\nEvite repetir exercícios recentes: '+(recent.join('; ')||'nenhum')+'.\nEscolha o formato que melhor treina o item: escrever código ou comandos, query, explicar um conceito com as próprias palavras, projetar um sistema, analisar um cenário ou depurar um problema. A resposta deve caber num campo de texto. Quando o exercício envolver arquitetura, fluxos, componentes, integração ou modelagem, peça que o aluno inclua um diagrama em Mermaid (bloco ```mermaid) junto com o texto, e inclua um diagrama Mermaid também na resposta_referencia. O aluno responde em abas (texto, código com destaque de sintaxe e um editor de diagramas com blocos de serviço, banco, fila, cache, usuário, sistema externo e setas com rótulo): em "formato" diga o formato principal esperado e, se for código, a "linguagem". Se, e somente se, o exercício for uma query SQL, inclua schema_sql (CREATE TABLE + INSERT compatíveis com SQLite, até 4 tabelas, até 15 linhas cada, com casos de borda) para o aluno executar; caso contrário, schema_sql vazio.\nResponda APENAS com JSON: {"titulo":string curto,"enunciado":string em português com todo o contexto necessário e o que exatamente deve ser entregue,"schema_sql":string,"resposta_referencia":string,"criterios":[strings: o que a correção deve verificar],"minutos_esperados":número,"formato":"texto|codigo|diagrama","linguagem":"sql|python|javascript|typescript|java|csharp|go|shell|yaml|dockerfile|outra ou vazio"}';
   try{
     let ex=null,err='';
     const M=await materialFor(its,mode==='learn'?60000:45000);if(!busy)return;const mat=M.text;
@@ -1180,7 +1345,7 @@ async function generate(sid,mode,ids,extra){extra=String(extra||'').trim();
     }
     if(!ex)throw new Error(err);
     perceived=null;clock=null;
-    await db.doc('exercises/e'+Date.now()).set({subject:sid,mode,items:ids,titulo:String(ex.titulo||'Exercício'),enunciado:String(ex.enunciado),schema_sql:String(ex.schema_sql||''),resposta_referencia:String(ex.resposta_referencia||''),criterios:(ex.criterios||[]).map(String),instructions:extra,material:mat.slice(0,20000),fonte:[...new Set(fonte)].join('; '),minutos_esperados:+ex.minutos_esperados||10,status:'pending',source:'pagina',elapsed:0,created:new Date().toISOString()});
+    await db.doc('exercises/e'+Date.now()).set({subject:sid,mode,items:ids,titulo:String(ex.titulo||'Exercício'),enunciado:String(ex.enunciado),schema_sql:String(ex.schema_sql||''),resposta_referencia:String(ex.resposta_referencia||''),formato:['texto','codigo','diagrama'].includes(ex.formato)?ex.formato:'',linguagem:String(ex.linguagem||'').toLowerCase().slice(0,20),criterios:(ex.criterios||[]).map(String),instructions:extra,material:mat.slice(0,20000),fonte:[...new Set(fonte)].join('; '),minutos_esperados:+ex.minutos_esperados||10,status:'pending',source:'pagina',elapsed:0,created:new Date().toISOString()});
     for(const i of its)if(mode==='learn'&&i.status==='novo')await db.doc('items/'+i.id).update({status:'aprendendo'});
     genMsg='';busy=false;
   }catch(e){if(!busy)return;genMsg='';busy=false;genErr=String(e.message||e.code||e)}
@@ -1194,7 +1359,7 @@ async function grade(ex){
     const s=subj(ex.subject)||{name:'',goal:''},ids=exItems(ex),learn=ex.mode==='learn';
     let cmp=null;if((ex.schema_sql||'').trim()){await getSQL();cmp=compare(ex.schema_sql,ex.solution,exRef(ex))}
     const its=ids.map(id=>itm(id)||{id,name:id});
-    const prompt='Você é um corretor rigoroso de "'+s.name+'". Corrija a resposta do aluno.'+(s.prefs?'\nPreferências de exercício do aluno para este assunto: '+s.prefs:'')+'\nDiagramas Mermaid na resposta (blocos ```mermaid) fazem parte dela: avalie a estrutura (componentes, relações, fluxos, responsabilidades), não a estética. Se a resposta sugerida envolver arquitetura, inclua nela um diagrama Mermaid.\n\nENUNCIADO:\n'+ex.enunciado+(ex.schema_sql?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+(ex.material?'\n\nTRECHOS DE LIVRO USADOS NO EXERCÍCIO (FONTE = base do item; APOIO = contexto adicional):\n'+ex.material:'')+'\n\nRESPOSTA DE REFERÊNCIA:\n'+exRef(ex)+'\n\nCRITÉRIOS:\n'+((ex.criterios||[]).join('\n')||'(não informados)')+'\n\nRESPOSTA DO ALUNO:\n'+ex.solution+((ex.hints||[]).length?'\n\nO aluno pediu '+ex.hints.length+' dica(s) durante o exercício:\n'+ex.hints.join('\n')+'\nConsidere isso: acertar com dica mostra menos domínio do que acertar sozinho.':'')+(ex.instructions?'\n\nPedido do aluno para este exercício: '+ex.instructions:'')+(ex.revealed?'\n\nO aluno pediu para ver a solução de referência antes de enviar.':'')+((ex.aiEdits||[]).length?'\n\nA pedido do aluno, a IA escreveu ou alterou a resposta '+ex.aiEdits.length+' vez(es): '+ex.aiEdits.join('; ')+'. Avalie o domínio do aluno levando isso em conta.':'')+((ex.rewrites||[]).length?'\n\nO enunciado foi reescrito a pedido do aluno ('+ex.rewrites.join('; ')+'); corrija pelo enunciado atual.':'')+
+    const prompt='Você é um corretor rigoroso de "'+s.name+'". Corrija a resposta do aluno.'+(s.prefs?'\nPreferências de exercício do aluno para este assunto: '+s.prefs:'')+'\nDiagramas Mermaid na resposta (blocos ```mermaid) fazem parte dela: avalie a estrutura (componentes, relações, fluxos, responsabilidades), não a estética. Se a resposta sugerida envolver arquitetura, inclua nela um diagrama Mermaid. A resposta pode ter partes: texto, código (em bloco ```) e um DIAGRAMA DESENHADO PELO ALUNO, descrito como componentes e conexões; avalie esse diagrama pela estrutura (componentes certos, responsabilidades, fluxos, sincronia e assincronia).\n\nENUNCIADO:\n'+ex.enunciado+(ex.schema_sql?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+(ex.material?'\n\nTRECHOS DE LIVRO USADOS NO EXERCÍCIO (FONTE = base do item; APOIO = contexto adicional):\n'+ex.material:'')+'\n\nRESPOSTA DE REFERÊNCIA:\n'+exRef(ex)+'\n\nCRITÉRIOS:\n'+((ex.criterios||[]).join('\n')||'(não informados)')+'\n\nRESPOSTA DO ALUNO:\n'+ex.solution+((ex.hints||[]).length?'\n\nO aluno pediu '+ex.hints.length+' dica(s) durante o exercício:\n'+ex.hints.join('\n')+'\nConsidere isso: acertar com dica mostra menos domínio do que acertar sozinho.':'')+(ex.instructions?'\n\nPedido do aluno para este exercício: '+ex.instructions:'')+(ex.revealed?'\n\nO aluno pediu para ver a solução de referência antes de enviar.':'')+((ex.aiEdits||[]).length?'\n\nA pedido do aluno, a IA escreveu ou alterou a resposta '+ex.aiEdits.length+' vez(es): '+ex.aiEdits.join('; ')+'. Avalie o domínio do aluno levando isso em conta.':'')+((ex.rewrites||[]).length?'\n\nO enunciado foi reescrito a pedido do aluno ('+ex.rewrites.join('; ')+'); corrija pelo enunciado atual.':'')+
     (cmp?'\n\nCOMPARAÇÃO AUTOMÁTICA DO RESULTADO DA QUERY: '+cmp.st+(cmp.msg?' ('+cmp.msg+')':'')+(cmp.rows!=null?' · aluno '+cmp.rows+' linhas, referência '+cmp.exp:''):'')+
     '\n\nUma resposta diferente da referência pode estar certa. Avalie cada item separadamente:\n'+its.map(i=>'- id "'+i.id+'": '+i.name+(learn?' · domínio atual '+(+i.mastery||0)+'/100 · notas anteriores: '+((i.history||[]).slice(-5).map(h=>h.grade).join(',')||'nenhuma'):'')).join('\n')+
     '\nEscala por item: 5 = correto e completo, com domínio claro; 4 = correto com pequenos deslizes; 3 = chegou lá com erros ou de forma frágil; 0-2 = errou o conceito. Não considere tempo nem dificuldade percebida.'+
@@ -1216,7 +1381,7 @@ async function grade(ex){
     }
     lastId=ex.id;
     await db.doc('exercises/'+ex.id).update({status:'graded',notas,finalGrades,changes,correta:!!r.correta,feedback:String(r.feedback||''),resposta_sugerida:String(r.resposta_sugerida||''),compare:cmp?.st||'',gradedAt:new Date().toISOString(),draft:''});
-    try{localStorage.removeItem('est-'+ex.id)}catch(e){}
+    try{localStorage.removeItem('est-'+ex.id);localStorage.removeItem('estp-'+ex.id)}catch(e){}
     busy=false;
   }catch(e){busy=false;lastId=null;fxKey='';if(route()==='exercicio'){renderEx($('#app'));const o=$('#out');if(o)o.innerHTML='<p class="msg err">A correção falhou: '+esc(e.message||e.code||e)+'. Tente “Corrigir agora”.</p>'}return}
   fxKey='';if(route()==='exercicio')renderEx($('#app'));
@@ -1259,6 +1424,12 @@ document.addEventListener('click',async ev=>{
   if(d.aact!==undefined){const a=asst.actions[+d.aact];if(a)asstAction(a);return}
   if(d.pfe){prefEdit=d.pfe;render();$('#pfv')?.focus();return}
   if(d.pfx!==undefined){prefEdit=null;render();return}
+  if(d.atab){showTab(d.atab);return}
+  if(d.dadd){addNode(d.dadd);return}
+  if(d.dconn!==undefined){ans.connect=ans.connect==null?'':null;ans.sel=null;drawDiagram();return}
+  if(d.ddel!==undefined){delSel();return}
+  if(d.ddash!==undefined){const e=ans.sel?.type==='e'&&ans.parts.diagram.edges.find(x=>x.id===ans.sel.id);if(e){e.dashed=!e.dashed;drawDiagram();saveDraft()}return}
+  if(d.dclear!==undefined){if(arm.has('dclear')){arm.delete('dclear');ans.parts.diagram={nodes:[],edges:[]};ans.sel=null;ans.connect=null;drawDiagram();saveDraft();el.textContent='Limpar tudo'}else{arm.add('dclear');el.textContent='Confirmar: limpar';setTimeout(()=>{if(arm.delete('dclear')&&el.isConnected)el.textContent='Limpar tudo'},4000)}return}
   if(d.insmd!==undefined){const ed=$('#ed');if(ed&&!ed.readOnly){ed.setRangeText(MD_TEMPLATE,ed.selectionStart,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'));ed.focus()}return}
   if(d.stab){const sid=route().slice(2);subTab[sid]=d.stab;render();return}
   if(d.mitem!==undefined){const id=d.mitem,sid=id?itm(id)?.subject:route().slice(2);if(!sid)return;matFilter[sid]={st:'todos',item:id};subTab[sid]='mat';if(d.goto||route()!=='a-'+sid){lastId=null;fxKey='';go('a-'+sid)}else render();return}
@@ -1285,14 +1456,14 @@ document.addEventListener('click',async ev=>{
   if(d.p){perceived=d.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
   if(d.next!==undefined){const e=exs.find(x=>x.id===lastId);const n=e&&nextFor(e.subject,e.mode);lastId=null;fxKey='';n?n.fn():go('inicio');return}
   if(!ex)return;
-  if(d.drop!==undefined){if(arm.has('drop')){arm.delete('drop');clock=null;await db.doc('exercises/'+ex.id).update({status:'discarded'});try{localStorage.removeItem('est-'+ex.id)}catch(e){}location.hash=backTo.slice(1)||'inicio'}else{arm.add('drop');el.textContent='Confirmar descarte';setTimeout(()=>{if(arm.delete('drop')&&el.isConnected)el.textContent='Descartar exercício'},4000)}return}
-  if(d.run!==undefined){const o=$('#out');try{await getSQL();const r=run(ex.schema_sql,$('#ed').value);o.innerHTML='<div class="card" style="padding:14px"><p class="small mut" style="margin:0 0 6px">'+plural(r.values.length,'linha','linhas')+'</p>'+tblHTML(r)+'</div>'}catch(e){o.innerHTML='<p class="msg err">'+esc(e.message||e)+'</p>'}return}
+  if(d.drop!==undefined){if(arm.has('drop')){arm.delete('drop');clock=null;await db.doc('exercises/'+ex.id).update({status:'discarded'});try{localStorage.removeItem('est-'+ex.id);localStorage.removeItem('estp-'+ex.id)}catch(e){}location.hash=backTo.slice(1)||'inicio'}else{arm.add('drop');el.textContent='Confirmar descarte';setTimeout(()=>{if(arm.delete('drop')&&el.isConnected)el.textContent='Descartar exercício'},4000)}return}
+  if(d.run!==undefined){const o=$('#out');try{await getSQL();const r=run(ex.schema_sql,ansQuery());o.innerHTML='<div class="card" style="padding:14px"><p class="small mut" style="margin:0 0 6px">'+plural(r.values.length,'linha','linhas')+'</p>'+tblHTML(r)+'</div>'}catch(e){o.innerHTML='<p class="msg err">'+esc(e.message||e)+'</p>'}return}
   if(d.send!==undefined){
-    const o=$('#out'),sol=$('#ed').value.trim();
+    const o=$('#out'),sol=ansCompose().trim();
     if(!sol){o.innerHTML='<p class="msg err">Escreva sua resposta antes de enviar.</p>';return}
     if(!perceived){o.innerHTML='<p class="msg err">Marque como foi: fácil, ok ou difícil.</p>';$('.seg')?.scrollIntoView({block:'nearest'});return}
     el.disabled=true;const secs=Math.round(elapsed());if(clock)clock.t0=null;clearInterval(tick);
-    try{await db.doc('exercises/'+ex.id).update({status:'submitted',solution:sol,perceived,secs,elapsed:secs,submittedAt:new Date().toISOString()})}catch(e){el.disabled=false;o.innerHTML='<p class="msg err">Não consegui salvar: '+esc(e.message||e.code)+'</p>';return}
+    try{await db.doc('exercises/'+ex.id).update({status:'submitted',solution:sol,answer:ansSnapshot(),perceived,secs,elapsed:secs,submittedAt:new Date().toISOString()})}catch(e){el.disabled=false;o.innerHTML='<p class="msg err">Não consegui salvar: '+esc(e.message||e.code)+'</p>';return}
     const fresh={...ex,status:'submitted',solution:sol,perceived,secs};perceived=null;if(sample)grade(fresh);return}
   if(d.grade!==undefined)grade(ex);
 });

@@ -12,6 +12,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **IA dentro do assunto**: barra "Peça algo à IA sobre…" na página do assunto, com sugestões ("deixe os exercícios mais práticos", "onde eu mais erro", "exercício estilo entrevista", "o que falta no roadmap"). Abre o assistente já no contexto do assunto.
 - Novas ferramentas do assistente: editar itens (nome, descrição, módulo), reagendar revisões, ler o histórico de exercícios, ler o trecho do livro ligado a um item para explicar o conceito, e pedidos pontuais para o próximo exercício (ex.: "estilo entrevista") sem mudar as preferências. Ao acrescentar uma preferência, o assistente mantém as que já existiam.
 - Mudanças que mexem no progresso (remover itens, marcar como já sabido, recomeçar itens) chegam como proposta com botão "Confirmar"; nada é aplicado sem o seu clique.
+- **Formatos de resposta em abas**: Texto, Código e Diagrama, que podem ser usados juntos (o envio junta tudo). A aba inicial segue o formato que a IA sugere para o exercício.
+  - **Código**: editor com destaque de sintaxe, números de linha e fechamento de parênteses (CodeMirror), com seletor de linguagem: SQL, JavaScript, TypeScript, Python, Java, C#, Kotlin, C/C++, Go, Rust, Ruby, Shell, YAML, Dockerfile, HTML/XML, CSS ou texto puro. Em exercícios de SQL, "Executar query" (e Ctrl+Enter) roda o código.
+  - **Diagrama**: editor visual para desenhar: blocos de serviço, banco de dados, fila, cache, usuário, sistema externo e nota; arrastar para posicionar; nomear blocos e setas; conectar origem e destino; seta tracejada para comunicação assíncrona; apagar e limpar. A correção recebe o diagrama como componentes e conexões, e ele aparece desenhado no resultado e no histórico.
+  - O rascunho das três abas é salvo e volta quando você sai e entra no exercício.
+- A IA do exercício enxerga as três partes e, a pedido, pode escrever na aba de texto ou de código e desenhar o diagrama (conta na nota).
 - **IA do exercício**: uma conversa ao lado do enunciado, que enxerga o seu rascunho e pode agir sobre o exercício: dar dica, explicar o conceito, revisar o rascunho sem entregar a resposta, reescrever o enunciado (mais claro, mais difícil, outro cenário), trocar por outro exercício, rodar queries nas tabelas do exercício, ler o livro ligado e, só a pedido explícito, mostrar a solução ou escrever na sua resposta. A conversa fica salva no exercício.
 - Impacto na nota: na revisão, dica e "IA escreveu na resposta" tiram 1 ponto de uma nota 4 ou 5; ver a solução limita a nota a 2. No aprendizado, ver a solução ou ter a resposta escrita pela IA impede marcar o item como dominado naquele exercício. A correção é informada de tudo isso e de reescritas do enunciado.
 - **Dúvida sobre a correção**: depois do resultado, pergunte por que algo está errado ou peça outro exemplo; as respostas ficam salvas no exercício.
@@ -19,6 +24,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Diagramas Mermaid**: blocos ```mermaid na resposta viram desenho ao vivo enquanto você escreve (botão "Inserir diagrama" com um modelo). A IA pede diagramas em exercícios de arquitetura, fluxos e modelagem, avalia a estrutura deles na correção e pode incluir diagrama na resposta sugerida. Diagramas também aparecem no resultado.
 
 ### Alterado
+- O botão "Inserir diagrama" (Mermaid) saiu: diagramas agora são desenhados na aba Diagrama. Blocos ```mermaid no texto continuam virando desenho.
 - Criar assunto por objetivo usa a mesma rotina do assistente.
 
 ## [1.1.0] - 2026-12-04

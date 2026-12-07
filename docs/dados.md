@@ -58,6 +58,9 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | material | string? | trechos de livro usados (até 20 mil caracteres), marcados como FONTE ou APOIO; enviados também na correção |
 | fonte | string? | rótulo "livro: capítulo · p. x–y" |
 | instructions | string? | pedido do aluno só para este exercício (via assistente) |
+| formato, linguagem | string? | formato principal sugerido pela IA (`texto`, `codigo`, `diagrama`) e linguagem do código |
+| answer | objeto? | resposta em partes: `{text, code, lang, diagram:{nodes:[{id,kind,label,x,y}], edges:[{id,from,to,label,dashed}]}}`; `solution` guarda a versão em texto de tudo junto |
+| draftAnswer | objeto? | rascunho em partes, salvo ao sair do exercício |
 | hints | string[]? | dicas dadas pela IA do exercício |
 | chat | array? | conversa com a IA do exercício: `[{role, content}]` (até 30) |
 | rewrites | string[]? | motivos das reescritas do enunciado |
