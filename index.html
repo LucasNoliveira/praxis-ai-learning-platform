@@ -1321,20 +1321,21 @@ const labsOf=sid=>labs.filter(l=>l.subject===sid).sort((a,b)=>(b.created||'').lo
 const LTYPES=[['auto','A IA escolhe o melhor formato'],['experimento','Experimento: viver o problema que o conceito resolve'],['miniprojeto','Mini-projeto guiado: você implementa uma parte, com testes'],['legado','Refatoração de código legado, com testes de proteção'],['livre','Livre: descreva o que quer']];
 const ROLE={pronto:'pronto',implementar:'você implementa',teste:'teste',doc:'roteiro',config:'configuração',legado:'legado'};
 const fsText=r=>{const p=r?.payload;if(p&&typeof p==='object'&&typeof p.content==='string')return p.content;if(typeof p==='string')return p;return (r?.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n')};
-const fsCall=async(tool,input)=>fsText(await mcp.callTool(LABSRV,tool,input));
+const fsCall=async(tool,input)=>{try{return fsText(await mcp.callTool(LABSRV,tool,input))}catch(e){if(e&&typeof e==='object'&&!e.tool)try{e.tool=tool}catch(_){}throw e}};
+const LAB_ROOT='C:\\projects\\personal\\playground';
+const normP=p=>String(p||'').replace(/[\/\\]+/g,'\\').replace(/\\$/,'').toLowerCase();
+const underP=(p,root)=>{const a=normP(p),b=normP(root);return !!b&&(a===b||a.startsWith(b+'\\'))};
+async function labAllowed(){const t=await fsCall('list_allowed_directories',{});return t.split('\n').map(x=>x.trim()).filter(x=>x&&!/^allowed directories/i.test(x)&&!/^read-only/i.test(x)&&/[\/\\]/.test(x))}
+async function labCheck(path){const dirs=await labAllowed();if(!dirs.some(d=>underP(path,d))){const e=new Error('wrong_root');e.code='wrong_root';e.dirs=dirs;e.want=path;throw e}}
 async function initLabs(){
   if(!mcp){labState='off';soft();return}
   try{const r=await mcp.listTools(LABSRV);const s=(r.servers||[]).find(x=>x.server===LABSRV);labState=s&&(s.tools||[]).length?'on':'off'}catch(e){labState='off'}
   soft();
 }
-async function labBaseDir(){
-  if(labBase)return labBase;const t=await fsCall('list_allowed_directories',{});
-  const dirs=t.split('\n').map(x=>x.trim()).filter(x=>x&&!/^allowed directories/i.test(x)&&!/^read-only/i.test(x)&&/[\/\\]/.test(x));
-  if(!dirs.length)throw new Error('O servidor playground não informou nenhuma pasta permitida.');labBase=dirs[0].replace(/[\/\\]+$/,'');return labBase;
-}
+async function labBaseDir(){const base=LAB_ROOT;await labCheck(base);labBase=base;return base}
 const sepOf=b=>b.includes('\\')?'\\':'/';
 const safeRel=p=>{const parts=String(p||'').replace(/\\/g,'/').split('/').filter(Boolean);if(!parts.length||parts.some(x=>x==='..'||x==='.'||/^[a-zA-Z]:$/.test(x)||/[<>:"|?*\u0000-\u001f]/.test(x)))return '';return parts.join('/')};
-const labErrMsg=e=>({server_not_connected:'O servidor playground não está rodando. Ele só funciona com a página aberta no Claude Desktop, depois da configuração.',not_in_manifest:'O acesso à pasta playground não foi permitido para esta página.',cancelled:'O Claude Desktop pede sua confirmação para a página gravar na pasta, e ela voltou cancelada: o aviso pode ter sido recusado, fechado ou ter ficado atrás de outra janela. Tente de novo e confirme quando o app perguntar.',approval_required:'O Claude Desktop precisa da sua aprovação para gravar na pasta. Tente de novo e confirme quando o app perguntar.'}[e?.code]||String(e?.message||e?.code||e));
+const labErrMsg=e=>e?.code==='wrong_root'?'O servidor playground está liberado só para '+((e.dirs||[]).join(', ')||'nenhuma pasta')+', e não para '+e.want+'. Isso acontece quando uma conversa com outras pastas conectadas fica ativa no Claude Desktop: ele repassa essas pastas ao servidor no lugar da playground. Feche o Claude Desktop pela bandeja do sistema, abra de novo e use os laboratórios antes de abrir conversas com outras pastas. Nada foi gravado.':(({server_not_connected:'O servidor playground não está rodando. Ele só funciona com a página aberta no Claude Desktop, depois da configuração.',not_in_manifest:'O acesso à pasta playground não foi permitido para esta página.',cancelled:'O Claude Desktop pede sua confirmação para a página gravar na pasta, e ela voltou cancelada: o aviso pode ter sido recusado, fechado ou ter ficado atrás de outra janela. Tente de novo e confirme quando o app perguntar.',approval_required:'O Claude Desktop precisa da sua aprovação para gravar na pasta. Tente de novo e confirme quando o app perguntar.'}[e?.code]||String(e?.message||e?.code||e))+(e?.tool?' (etapa: '+e.tool+')':''));
 async function createLab(sid,opt){
   const s=subj(sid);if(!s||!sample)return {error:'A IA não está disponível.'};if(busy)return {error:'A plataforma está ocupada com outra tarefa. Tente de novo em instantes.'};
   if(labState!=='on'||!mcp)return {error:'A pasta playground não está conectada. Veja a configuração na aba Laboratórios.'};
@@ -1383,7 +1384,9 @@ async function createLab(sid,opt){
 }
 async function writeLab(l,say){
   try{
-    const sep=sepOf(l.dir),abs=p=>l.dir+sep+p.split('/').join(sep),files=l.pending||[];if(!files.length)throw new Error('Não há arquivos guardados para gravar. Crie o laboratório de novo.');
+    const files=l.pending||[];if(!files.length)throw new Error('Não há arquivos guardados para gravar. Crie o laboratório de novo.');
+    const base=await labBaseDir();if(!underP(l.dir,base)){const dir=base+sepOf(base)+String(l.dir||'lab').split(/[\/\\]/).filter(Boolean).pop();await db.doc('labs/'+l.id).update({dir});l.dir=dir}
+    const sep=sepOf(l.dir),abs=p=>l.dir+sep+p.split('/').join(sep);
     say=say||(()=>{});say('Criando a pasta e gravando os arquivos no seu computador… confirme no Claude Desktop se ele perguntar.');
     await fsCall('create_directory',{path:l.dir});
     for(const d of [...new Set(files.map(f=>f.path.split('/').slice(0,-1).join('/')).filter(Boolean))].sort())await fsCall('create_directory',{path:abs(d)});
@@ -1400,6 +1403,7 @@ async function submitLab(l,notes,perc){
   if(busy||!sample)return;if(current()){go('exercicio');return}
   busy='labsub';labErr[l.subject]='';render();
   try{
+    await labCheck(l.dir);
     const SKIP=/(^|[\/\\])(node_modules|\.git|__pycache__|\.venv|venv|bin|obj|target|dist|build|\.idea|\.vscode|\.pytest_cache|coverage)([\/\\]|$)/;
     let paths=[];
     try{const t=await fsCall('directory_tree',{path:l.dir,excludePatterns:['node_modules','.git','__pycache__','.venv','venv','bin','obj','target','dist','build','.pytest_cache']});const tree=JSON.parse(t);const sep=sepOf(l.dir);
