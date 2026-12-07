@@ -15,11 +15,14 @@ Cada artefato tem o **próprio banco**. Publicar código não mexe nos dados.
 
 ## Fluxo de trabalho
 
-1. Ideia ou bug vira uma Issue no GitHub (ou uma linha em `BACKLOG.md`).
-2. Uma branch por mudança: `feat/nome-curto` ou `fix/nome-curto`.
-3. Publicar a branch no artefato de **teste** e validar.
-4. Se a mudança altera a estrutura dos dados: exportar backup de produção para `backups/` e escrever a migração em `docs/migracoes.md`.
-5. Merge na `main`, atualizar `CHANGELOG.md`, criar a tag (`vX.Y.Z`) e publicar em **produção**.
+Tudo acontece direto na `main`, sem branches.
+
+1. Ideia ou bug vira uma linha em `BACKLOG.md` (ou uma Issue no GitHub).
+2. A mudança é feita e commitada na `main`, com o `CHANGELOG.md` atualizado em "Não lançado".
+3. A versão é publicada no artefato de **teste** para validar.
+4. Se a mudança altera a estrutura dos dados: backup de produção em `backups/` e registro em `docs/migracoes.md`.
+5. Para lançar: a seção "Não lançado" do changelog vira a versão, cria-se a tag (`vX.Y.Z`) e publica-se em **produção**.
+6. `git push` e `git push --tags`.
 
 Versões seguem [SemVer](https://semver.org/lang/pt-BR/): MAJOR quando os dados precisam de migração, MINOR para funcionalidade nova, PATCH para correções.
 
