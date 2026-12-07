@@ -1387,8 +1387,13 @@ async function labExisting(dir){
     const walk=(ns,pre)=>{for(const n of ns||[]){const p=pre?pre+'/'+n.name:n.name;if(n.type==='directory'){dirs.add(p);walk(n.children,p)}else files.add(p)}};walk(Array.isArray(tree)?tree:[tree],'');return {ok:true,files,dirs}}
   catch(e){return {ok:false,files:new Set(),dirs:new Set()}}
 }
+const LAB_RETRY_MS=2500;
+async function fsWrite(tool,input,say,st){
+  for(let a=0;;a++){try{return await fsCall(tool,input)}catch(e){if(e?.code!=='cancelled'||a>=2||st.auto>=20)throw e;st.auto++;
+    say('Uma confirmação voltou cancelada. Tentando de novo em instantes… aprove o próximo aviso do Claude Desktop.');await new Promise(r=>setTimeout(r,LAB_RETRY_MS))}}
+}
 async function writeLab(l,say){
-  let done=0,total=(l.pending||[]).length;
+  let done=0,total=(l.pending||[]).length;const st={auto:0};
   try{
     const files=l.pending||[];if(!files.length)throw new Error('Não há arquivos guardados para gravar. Crie o laboratório de novo.');
     const base=await labBaseDir();if(!underP(l.dir,base)){const dir=base+sepOf(base)+String(l.dir||'lab').split(/[\/\\]/).filter(Boolean).pop();await db.doc('labs/'+l.id).update({dir});l.dir=dir}
@@ -1400,9 +1405,9 @@ async function writeLab(l,say){
     const leaves=need.filter(d=>!need.some(o=>o!==d&&o.startsWith(d+'/')));
     const steps=(have.ok||leaves.length?0:1)+leaves.length+todo.length;
     say('Gravando no seu computador: o Claude Desktop pede uma confirmação por gravação ('+steps+' agora). Aprove cada uma.');
-    if(!have.ok&&!leaves.length)await fsCall('create_directory',{path:l.dir});
-    for(const d of leaves)await fsCall('create_directory',{path:abs(d)});
-    for(const f of todo){await fsCall('write_file',{path:abs(f.path),content:f.content});done++;wrote.add(f.path);
+    if(!have.ok&&!leaves.length)await fsWrite('create_directory',{path:l.dir},say,st);
+    for(const d of leaves)await fsWrite('create_directory',{path:abs(d)},say,st);
+    for(const f of todo){await fsWrite('write_file',{path:abs(f.path),content:f.content},say,st);done++;wrote.add(f.path);
       await db.doc('labs/'+l.id).update({written:[...wrote]}).catch(()=>{});say('Gravando arquivos ('+done+' de '+files.length+')… aprove cada confirmação do Claude Desktop.')}
     await db.doc('labs/'+l.id).update({status:'pronto',pending:[],written:[],writtenAt:new Date().toISOString()});return {ok:true};
   }catch(e){await db.doc('labs/'+l.id).update({status:'gravando'}).catch(()=>{});return {ok:false,error:labErrMsg(e)+(done?' Já gravei '+done+' de '+total+' arquivos; ao continuar, sigo de onde parei.':'')}}
