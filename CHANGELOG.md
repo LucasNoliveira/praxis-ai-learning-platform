@@ -39,6 +39,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Diagramas Mermaid**: blocos ```mermaid na resposta viram desenho ao vivo enquanto você escreve (botão "Inserir diagrama" com um modelo). A IA pede diagramas em exercícios de arquitetura, fluxos e modelagem, avalia a estrutura deles na correção e pode incluir diagrama na resposta sugerida. Diagramas também aparecem no resultado.
 
 ### Alterado
+- O assistente parou de falhar com "invalid_request": ele oferecia 19 ferramentas ao Claude, que aceita no máximo 16. Ferramentas parecidas foram juntadas (o que vence hoje entra em list_subjects; sugerir e listar projetos viram projects; pedir um livro entra em open_page), sem perder nenhuma função, e a página respeita o limite que o Claude informar. A mensagem de erro agora mostra o detalhe.
 - O botão "Inserir diagrama" (Mermaid) saiu: diagramas agora são desenhados na aba Diagrama. Blocos ```mermaid no texto continuam virando desenho.
 - Criar assunto por objetivo usa a mesma rotina do assistente.
 

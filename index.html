@@ -1008,9 +1008,9 @@ function asstRules(){
   '- Ao criar um assunto: escreva um objetivo concreto a partir do pedido; escolha o nível (padrão "iniciante" se nada indicar); transforme tudo o que o aluno disser sobre COMO quer os exercícios em "prefs", escrito como instrução clara para quem gera exercícios.\n'+
   '- Mudanças permanentes no jeito dos exercícios vão em prefs (update_subject). Ao ACRESCENTAR uma preferência, leia as atuais com get_subject e grave a junção, sem perder o que já existia. Pedidos só para o próximo exercício vão em start_exercise.instructions, sem mexer em prefs.\n'+
   '- Remover itens, marcar como já sabido ou recomeçar itens mexe no progresso: use propose_changes, que mostra um botão para o aluno confirmar. Nunca diga que já removeu.\n- Não existe ferramenta para apagar um assunto inteiro; explique que é pelo menu ··· do assunto.\n'+
-  '- Para projetos práticos (construir algo que junte vários itens), use suggest_projects; para ver os que existem, list_projects.\n'+
+  '- Para projetos práticos (construir algo que junte vários itens), use projects com acao "sugerir"; para ver os que existem, acao "listar".\n'+
   '- Para mexer de verdade num conceito no computador do aluno (entender o problema que ele resolve, implementar uma classe num mini-projeto com testes, refatorar código legado), use create_lab.\n'+
-  '- Para explicar um conceito, use read_material quando o item tiver livro ligado, e baseie a explicação nele. Para entender onde o aluno erra, use get_history.\n- Para usar um livro (PDF ou EPUB), chame request_book: o aluno precisa escolher o arquivo.\n'+
+  '- Para explicar um conceito, use read_material quando o item tiver livro ligado, e baseie a explicação nele. Para entender onde o aluno erra, use get_history.\n- Para usar um livro (PDF ou EPUB), chame open_page com page livro_novo, livro_capitulos ou livro_referencia: o aluno precisa escolher o arquivo.\n'+
   '- Para começar um exercício, chame start_exercise; ele abre quando você terminar de responder.\n'+
   '- Responda em português, curto e direto: o que foi feito e um próximo passo útil. Texto simples, sem tabelas nem títulos.\n'+
   '\nHoje é '+today()+'. Assuntos do aluno: '+(subjects.map(s=>s.id+' = '+s.name).join('; ')||'nenhum')+'.'+(c?' O aluno está agora na página do assunto '+c.id+' ('+c.name+'); "este assunto" se refere a ele.':'');
@@ -1022,6 +1022,22 @@ function T(name,description,props,required,label,fn){
     try{const r=await fn(input||{},ctx);st.state='ok';return r}catch(e){st.state='err';throw e}finally{renderSteps()}}};
 }
 function asstTools(){
+  const all=asstToolsAll(),by=n=>all.find(t=>t.name===n),S={type:'string',description:'id do assunto (veja list_subjects)'};
+  const ls=by('list_subjects'),due=by('due_today'),sp=by('suggest_projects'),lp=by('list_projects'),op=by('open_page'),rb=by('request_book');
+  const out=all.filter(t=>![ls,due,sp,lp,op,rb].includes(t));
+  out.unshift({name:'list_subjects',description:'Lista os assuntos do aluno com progresso e, em vencendo_hoje, o que vence hoje para revisão em cada assunto e o próximo item para aprender.',inputSchema:ls.inputSchema,
+    execute:async(i,c)=>({assuntos:await ls.execute(i,c),vencendo_hoje:await due.execute({},c)})});
+  const ix=out.findIndex(t=>t.name==='create_lab');
+  out.splice(ix<0?out.length:ix,0,{name:'projects',description:'Projetos práticos de um assunto. acao "sugerir": a IA recomenda 3 projetos novos (use focus para o que o aluno quer construir). acao "listar": mostra os projetos existentes com status e etapas.',
+    inputSchema:{type:'object',properties:{subject_id:S,acao:{type:'string',enum:['sugerir','listar']},focus:{type:'string',description:'o que o aluno quer construir, se disse'}},required:['subject_id','acao']},
+    execute:(i,c)=>String(i.acao)==='listar'?lp.execute({subject_id:i.subject_id},c):sp.execute({subject_id:i.subject_id,focus:i.focus},c)});
+  const pages=[...op.inputSchema.properties.page.enum,'livro_novo','livro_capitulos','livro_referencia'];
+  out.push({name:'open_page',description:'Mostra ao aluno um botão para abrir uma página da plataforma. Para usar um livro (PDF ou EPUB) use page "livro_novo" (criar assunto a partir de um livro), "livro_capitulos" (mais capítulos do livro de um assunto) ou "livro_referencia" (livro de apoio para um assunto): o aluno escolhe o arquivo.',
+    inputSchema:{type:'object',properties:{page:{type:'string',enum:pages},subject_id:S},required:['page']},
+    execute:(i,c)=>{const p=String(i.page);if(p.startsWith('livro_'))return rb.execute({purpose:{livro_novo:'novo',livro_capitulos:'capitulos',livro_referencia:'referencia'}[p],subject_id:i.subject_id},c);return op.execute(i,c)}});
+  return out;
+}
+function asstToolsAll(){
   const S={type:'string',description:'id do assunto (veja list_subjects)'};
   return [
     T('list_subjects','Lista os assuntos do aluno com id, nome, objetivo, preferências de exercício e contagem de itens (dominados, aprendendo, a começar, vencidos hoje).',{},[],()=>'Consultando seus assuntos',
@@ -1075,7 +1091,7 @@ function asstTools(){
       async i=>{const p=String(i.purpose);const sid=p==='novo'?'':reqSid(i.subject_id);asst.actions.push({label:p==='novo'?'Escolher o livro':p==='capitulos'?'Escolher capítulos':'Escolher livro de referência',book:p,sid});return {ok:true}}),
   ];
 }
-const asstErr=e=>({rate_limited:'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.',not_granted:'O uso do Claude não foi permitido nesta página.',tools_unavailable:'Este app ainda não permite que a IA use as ferramentas da página.',prompt_too_large:'A conversa ficou grande demais. Clique em “Nova conversa”.',refused:'A IA recusou este pedido.',session_expired:'Sua sessão expirou. Entre de novo no Claude.'}[e?.code]||'Algo falhou ('+(e?.code||e?.message||e)+'). Tente de novo.');
+const asstErr=e=>({rate_limited:'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.',not_granted:'O uso do Claude não foi permitido nesta página.',tools_unavailable:'Este app ainda não permite que a IA use as ferramentas da página.',prompt_too_large:'A conversa ficou grande demais. Clique em “Nova conversa”.',refused:'A IA recusou este pedido.',session_expired:'Sua sessão expirou. Entre de novo no Claude.'}[e?.code]||'Algo falhou ('+(e?.code||e?.message||e)+(e?.code&&e?.message?': '+String(e.message).slice(0,160):'')+'). Tente de novo.');
 async function runAssistant(text){
   text=String(text||'').trim();if(!text||asst.running)return;
   if(!sample){asst.err='A IA não está disponível nesta visualização.';renderAsst();return}
@@ -1083,7 +1099,8 @@ async function runAssistant(text){
   Object.assign(asst,{steps:[],actions:[],err:'',after:null,live:'',draft:'',running:true,ctl:new AbortController()});renderAsst();
   const input=[{role:'user',content:asstRules()+'\n\nA conversa com o aluno começa abaixo.'},...asst.turns];
   try{
-    const r=await sample(input,{tools:asstTools(),signal:asst.ctl.signal,modelTier:'default',onText:({text})=>{asst.live=text;updLive()}});
+    const lim=await sample.limits?.().catch(()=>null),max=lim?.tools?.maxCount||16;
+    const r=await sample(input,{tools:asstTools().slice(0,max),signal:asst.ctl.signal,modelTier:'default',onText:({text})=>{asst.live=text;updLive()}});
     asst.turns.push({role:'assistant',content:r.text});
   }catch(e){
     if(e?.code==='cancelled'){asst.turns.push({role:'assistant',content:(e.text?e.text+'\n\n':'')+'(Interrompido.)'})}
