@@ -113,6 +113,24 @@ Projetos práticos de um assunto. `id` = hash do assunto com o título.
 | reviews | array (até 10) | `[{date, input, feedback, next[]}]` |
 | created, started, finished | ISO | |
 
+### `labs/<id>`
+Laboratórios gravados na pasta playground do computador do aluno.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| subject, items | | assunto e itens praticados |
+| title, type, summary, stack | string | type: `experimento` \| `miniprojeto` \| `legado` \| `livre` |
+| dir | string | caminho absoluto da pasta do laboratório |
+| files | array | `[{path, role, desc}]`; role: pronto, implementar, teste, doc, config, legado |
+| commands | objeto | `{preparar, rodar, testar}` |
+| objectives, criteria | string[] | |
+| minutes | number | tempo estimado |
+| guide | string | conteúdo do LAB.md |
+| reference | string | solução de referência dos arquivos a implementar (só para a revisão) |
+| request | string | pedido do aluno |
+| status | `pronto` \| `entregue` | |
+| exerciseId, notes, submittedAt | | entrega: vira um exercício `source: lab` corrigido pela IA |
+
 ### `meta/sobre`
 Resumo destas regras para o Claude seguir quando o pedido vem pelo chat.
 
