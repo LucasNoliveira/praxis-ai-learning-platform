@@ -137,6 +137,8 @@ details.h pre{background:var(--soft);padding:12px;border-radius:8px;font-size:14
 .hint{background:light-dark(#fff7e0,#2b2412);border:1px solid var(--mid);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap}.hint b{margin-right:4px}
 #hints{display:grid;gap:8px}#hints:empty{display:none}
 .qa{margin-top:18px;display:grid;gap:8px}.qa .bub{max-width:100%}
+.lcol{display:grid;gap:clamp(14px,2.4vw,28px);align-content:start}
+.xchat .xch{display:grid;gap:2px;margin-bottom:10px}.xchat h3{font-size:18px}.xchat .athread{max-height:min(40vh,380px)}
 .projs{display:grid;gap:12px;margin-top:14px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh)}.proj.seen{opacity:.7}
 .proj h4{font:600 15px "Inter Tight",Inter,sans-serif;margin:16px 0 6px}.proj ul{margin:0;padding-left:20px}
@@ -227,7 +229,10 @@ function finalGrade(q,ex){
   if(q>=4&&ex.secs>2*exp&&g>=4){g--;why.push('mais que o dobro do tempo esperado −1')}
   if(q===4&&ex.perceived==='facil'&&ex.secs<=exp){g=5;why.push('fácil e no tempo +1')}
   if(q>=4&&(ex.hints||[]).length&&g>=4){g--;why.push('usou dica −1')}
-  if(q>=3)g=Math.max(3,g);return {g,why};
+  if(q>=4&&(ex.aiEdits||[]).length&&g>=4){g--;why.push('IA escreveu na resposta −1')}
+  if(q>=3)g=Math.max(3,g);
+  if(ex.revealed&&g>2){g=2;why.push('viu a solução: nota máxima 2')}
+  return {g,why};
 }
 function schedule(t,g){
   let iv=t.interval||0,ef=t.ease||2.5,lapses=t.lapses||0;
@@ -382,7 +387,7 @@ const exitHTML=(label='Sair')=>'<button class="ghost sm" data-exit>← '+label+'
 function shell(head,body,foot){return '<div class="fx"><div class="fxh"><div class="fxhin">'+head+'</div></div>'+body+(foot?'<div class="fxf"><div class="fxfin">'+foot+'</div></div>':'')+'</div>'}
 function renderEx(app){
   const ex=current(),last=!ex&&lastId&&exs.find(e=>e.id===lastId&&e.status==='graded');
-  const key=[ex?.id,ex?.status,genMsg,genErr,last?.id,busy==='grade',!!sample,loaded].join('|');
+  const key=[ex?.id,ex?.status,(ex?.rewrites||[]).length,genMsg,genErr,last?.id,busy==='grade',!!sample,loaded].join('|');
   if(key===fxKey)return;fxKey=key;clearInterval(tick);
   if(genMsg&&!ex){app.innerHTML=shell(exitHTML('Cancelar')+'<div class="fxt"><b>Preparando exercício</b></div>','<div class="res"><div class="card empty"><div class="spin"></div><h2>'+esc(genMsg)+'</h2><p class="mut">A IA está montando o exercício e conferindo a resposta de referência.</p></div></div>');return}
   if(genErr&&!ex){app.innerHTML=shell(exitHTML('Voltar')+'<div class="fxt"><b>Exercício</b></div>','<div class="res"><div class="card empty"><h2>Não deu para gerar o exercício</h2><p class="msg err">'+esc(genErr)+'</p><p style="margin-top:16px"><button data-exit>Voltar</button></p></div></div>');return}
@@ -394,8 +399,8 @@ function renderEx(app){
   const draft=(()=>{try{return localStorage.getItem('est-'+ex.id)}catch(e){return null}})()??ex.draft??'';
   const head=exitHTML('Sair')+'<div class="fxt"><b>'+esc(ex.titulo||'Exercício')+'</b><span>'+esc(s?.name||'')+' · '+(ex.mode==='learn'?'Aprendizado':'Revisão')+' · ~'+esc(ex.minutos_esperados||'?')+' min</span></div><span class="timer" id="tm" title="Tempo ativo no exercício">0:00</span>'+
     '<details class="menu"><summary aria-label="Mais opções">···</summary><div class="pop"><button class="danger" data-drop>'+(arm.has('drop')?'Confirmar descarte':'Descartar exercício')+'</button></div></details>';
-  const body='<div class="fxb"><div class="card prob"><div class="tags"><span class="tag mode">'+(ex.mode==='learn'?'Aprendizado':'Revisão')+'</span>'+exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join('')+'</div><h2>'+esc(ex.titulo||'Exercício')+'</h2>'+(ex.instructions?'<p class="itag">Pedido: '+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+esc(ex.enunciado)+'</p>'+(ex.fonte?'<p class="src">Baseado em: '+esc(ex.fonte)+'</p>':'')+(hasSQL?'<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>':'')+'</div>'+
-    '<div class="ans"><textarea id="ed" class="code" spellcheck="false" aria-label="Sua resposta" placeholder="'+(hasSQL?'Escreva sua query. Ctrl+Enter executa.':'Escreva sua resposta: texto, código, comandos ou o desenho do sistema em tópicos.')+'"'+(pend&&!grading?'':' readonly')+'></textarea>'+(hasSQL&&pend?'<div><button class="sec" data-run>Executar query</button></div>':'')+'<div class="mdbar">'+(pend&&!grading?'<button type="button" class="sm ghost" data-insmd>Inserir diagrama</button><button type="button" class="sm ghost" data-hint'+(sample?'':' disabled')+'>'+((ex.hints||[]).length?'Pedir outra dica':'Pedir dica')+'</button>':'')+'</div><div id="hints">'+hintsHTML(ex)+'</div><div id="dgm" class="dgms" hidden></div><div id="out"></div>'+
+  const body='<div class="fxb"><div class="lcol"><div class="card prob"><div class="tags"><span class="tag mode">'+(ex.mode==='learn'?'Aprendizado':'Revisão')+'</span>'+exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join('')+'</div><h2>'+esc(ex.titulo||'Exercício')+'</h2>'+(ex.instructions?'<p class="itag">Pedido: '+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+esc(ex.enunciado)+'</p>'+(ex.fonte?'<p class="src">Baseado em: '+esc(ex.fonte)+'</p>':'')+(hasSQL?'<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>':'')+'</div>'+(pend&&!grading?'<div id="xchat" class="card xchat">'+xchatHTML(ex)+'</div>':'')+'</div>'+
+    '<div class="ans"><textarea id="ed" class="code" spellcheck="false" aria-label="Sua resposta" placeholder="'+(hasSQL?'Escreva sua query. Ctrl+Enter executa.':'Escreva sua resposta: texto, código, comandos ou o desenho do sistema em tópicos.')+'"'+(pend&&!grading?'':' readonly')+'></textarea>'+(hasSQL&&pend?'<div><button class="sec" data-run>Executar query</button></div>':'')+'<div class="mdbar">'+(pend&&!grading?'<button type="button" class="sm ghost" data-insmd>Inserir diagrama</button>':'')+'</div><div id="dgm" class="dgms" hidden></div><div id="out"></div>'+
     (!pend||grading?'<div class="card empty" style="padding:24px">'+(grading?'<div class="spin"></div><h2 style="font-size:20px">Corrigindo…</h2><p class="mut small" style="margin:0">A IA está avaliando cada item.</p>':'<h2 style="font-size:20px">Resposta enviada</h2><p class="mut small">A correção não terminou.</p><button data-grade'+(sample?'':' disabled')+'>Corrigir agora</button>'+(sample?'':'<p class="mut small">Ou peça no chat: “corrige meu exercício pendente”.</p>'))+'</div>':'')+'</div></div>';
   const foot=pend&&!grading?'<span class="small mut">Como foi?</span><span class="seg" role="group" aria-label="Como foi">'+[['facil','Fácil'],['ok','Ok'],['dificil','Difícil']].map(([v,l])=>'<button data-p="'+v+'" aria-pressed="'+(perceived===v)+'">'+l+'</button>').join('')+'</span><button data-send>Enviar para correção</button>':'';
   app.innerHTML=shell(head,body,foot);
@@ -1065,6 +1070,79 @@ function projHome(){
     return '<div class="lrow"><div><b>'+esc(p.title)+'</b><span class="mut small">'+esc(subj(p.subject).name)+' · '+pDone(p)+'/'+ms.length+' etapas'+(nx?' · próxima: '+esc(nx.t):'')+'</span></div><button class="sm sec" data-pgo="'+esc(p.id)+'">Abrir</button></div>'}).join('')+'</div>';
 }
 
+/* ---------- IA do exercício ---------- */
+const xc={id:null,running:false,ctl:null,live:'',steps:[],after:null,err:'',draft:'',chat:null};
+const xcReset=id=>{if(xc.id!==id)Object.assign(xc,{id,running:false,ctl:null,live:'',steps:[],after:null,err:'',draft:'',chat:null})};
+function xchatHTML(ex){
+  xcReset(ex.id);const hasSQL=!!(ex.schema_sql||'').trim(),chat=xc.chat||ex.chat||[];
+  const chips=['Me dá uma dica sem entregar a resposta','Explica o conceito por trás deste exercício','Revisa meu rascunho sem me dar a resposta','Reescreve o enunciado de um jeito mais claro','Quero outro exercício, mais prático',hasSQL?'Roda minha query e me diz o que está errado':''].filter(Boolean);
+  return '<div class="xch"><h3>IA do exercício</h3><span class="tiny mut">Peça dica, explicação, revisão do rascunho, outro enunciado, outro exercício…</span></div>'+
+  '<div class="athread" id="xcThread">'+chat.slice(-20).map(t=>'<div class="bub '+(t.role==='user'?'me':'ai')+'">'+esc(t.content)+'</div>').join('')+(xc.running?'<div class="bub ai" id="xcLive">'+(xc.live?esc(xc.live):'<span class="mut">Pensando…</span>')+'</div>':'')+'</div>'+
+  '<ul class="asteps" id="xcSteps"'+(xc.steps.length?'':' hidden')+'>'+xc.steps.map(s=>'<li class="'+s.state+'">'+esc(s.label)+(s.state==='err'?' (falhou)':'')+'</li>').join('')+'</ul>'+
+  (xc.err?'<p class="msg err small">'+esc(xc.err)+'</p>':'')+
+  '<form id="xcForm" class="ain"><textarea id="xcIn" rows="2" placeholder="Ex.: me dá uma dica; deixa mais difícil; troca o cenário para e-commerce" aria-label="Pedido para a IA do exercício"'+(xc.running?' disabled':'')+'>'+esc(xc.draft)+'</textarea>'+
+  (xc.running?'<button type="button" class="sec" data-xstop>Parar</button>':'<button'+(sample&&asst.toolsOk!==false?'':' disabled')+'>Enviar</button>')+'</form>'+
+  (!chat.length&&!xc.running?'<div class="achips">'+chips.map(t=>'<button type="button" class="sm sec" data-xc="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>':'')+
+  '<p class="tiny mut" style="margin:8px 0 0">Dicas, ver a solução ou a IA escrever na sua resposta ficam registrados e contam na nota.</p>';
+}
+function renderXchat(){
+  const box=document.querySelector('#xchat'),ex=current();if(!box||!ex)return;
+  const had=document.activeElement?.id==='xcIn';box.innerHTML=xchatHTML(ex);
+  const th=box.querySelector('#xcThread');if(th)th.scrollTop=th.scrollHeight;
+  if(had&&!xc.running)box.querySelector('#xcIn')?.focus();
+}
+const xcStep=(label,fn)=>async(...a)=>{const st={label,state:'run'};xc.steps.push(st);renderXchat();try{const r=await fn(...a);st.state='ok';return r}catch(e){st.state='err';throw e}finally{renderXchat()}};
+function xcTools(ex){
+  const sid=ex.subject,hasSQL=!!(ex.schema_sql||'').trim();
+  const save=u=>{Object.assign(ex,u);const c=current();if(c&&c!==ex&&c.id===ex.id)Object.assign(c,u);return db.doc('exercises/'+ex.id).update(u)};
+  const t=[
+    {name:'give_hint',description:'Registra uma dica dada ao aluno (conta na nota). Chame sempre que der uma dica e repita a dica na resposta. A dica não pode entregar a solução.',inputSchema:{type:'object',properties:{hint:{type:'string'}},required:['hint']},
+     execute:xcStep('Registrando a dica',async i=>{const h=String(i.hint||'').trim().slice(0,600);if(!h)throw new Error('Dica vazia.');await save({hints:[...(ex.hints||[]),h]});return {ok:true,dicas:ex.hints.length}})},
+    {name:'reveal_solution',description:'Mostra a solução de referência. Use SOMENTE se o aluno pedir explicitamente para ver a resposta/solução. Fica registrado e limita a nota.',inputSchema:{type:'object',properties:{}},
+     execute:xcStep('Abrindo a solução',async()=>{await save({revealed:true});return {resposta_referencia:exRef(ex)}})},
+    {name:'rewrite_exercise',description:'Reescreve o exercício atual (mais claro, mais difícil, mais fácil, outro cenário, mais prático...). Envie só os campos que mudam. Se mudar o problema, atualize também resposta_referencia e criterios. Para SQL, schema_sql deve ser SQLite válido e a resposta_referencia deve rodar nele.',
+     inputSchema:{type:'object',properties:{titulo:{type:'string'},enunciado:{type:'string'},schema_sql:{type:'string'},resposta_referencia:{type:'string'},criterios:{type:'array',items:{type:'string'}},minutos_esperados:{type:'number'},motivo:{type:'string'}},required:['motivo']},
+     execute:xcStep('Reescrevendo o exercício',async i=>{const u={};for(const k of ['titulo','enunciado','schema_sql','resposta_referencia'])if(typeof i[k]==='string'&&i[k].trim())u[k]=i[k].trim();
+       if(Array.isArray(i.criterios))u.criterios=i.criterios.map(String).slice(0,12);if(+i.minutos_esperados>0)u.minutos_esperados=Math.round(+i.minutos_esperados);if(!Object.keys(u).length)throw new Error('Nada para mudar.');
+       const sch=u.schema_sql??ex.schema_sql;if(String(sch||'').trim()&&(u.schema_sql||u.resposta_referencia)){await getSQL();run(sch,u.resposta_referencia??exRef(ex))}
+       u.rewrites=[...(ex.rewrites||[]),String(i.motivo||'').slice(0,200)];await save(u);fxKey='';renderEx($('#app'));return {ok:true,mudou:Object.keys(u).filter(k=>k!=='rewrites')}})},
+    {name:'new_exercise',description:'Descarta este exercício e abre outro novo sobre os mesmos itens (ou item_ids) quando você terminar de responder. instructions: como o aluno quer o novo exercício.',inputSchema:{type:'object',properties:{instructions:{type:'string'},item_ids:{type:'array',items:{type:'string'}}}},
+     execute:xcStep('Preparando outro exercício',async i=>{const ids=(Array.isArray(i.item_ids)&&i.item_ids.map(String).filter(x=>itm(x)?.subject===sid).length?i.item_ids.map(String).filter(x=>itm(x)?.subject===sid):exItems(ex)).slice(0,3);
+       const instr=String(i.instructions||'').trim().slice(0,600);xc.after=async()=>{ex.status='discarded';await db.doc('exercises/'+ex.id).update({status:'discarded'}).catch(()=>{});try{localStorage.removeItem('est-'+ex.id)}catch(e){}generate(sid,ex.mode||'review',ids,instr)};return {agendado:true,itens:ids.map(x=>itm(x)?.name)}})},
+    {name:'set_answer',description:'Escreve ou altera o texto da resposta do aluno no editor. Use SOMENTE quando o aluno pedir explicitamente que você escreva, complete, formate ou corrija a resposta dele. Fica registrado e conta na nota.',inputSchema:{type:'object',properties:{text:{type:'string',description:'texto completo que ficará no editor'},description:{type:'string',description:'o que você mudou, em poucas palavras'}},required:['text','description']},
+     execute:xcStep('Editando sua resposta',async i=>{const ed=$('#ed');if(!ed||ed.readOnly)throw new Error('O editor não está disponível.');ed.value=String(i.text||'');ed.dispatchEvent(new Event('input'));await save({aiEdits:[...(ex.aiEdits||[]),String(i.description||'edição').slice(0,200)]});return {ok:true}})},
+    {name:'read_material',description:'Lê os trechos de livro ligados aos itens deste exercício, para explicar com base no livro.',inputSchema:{type:'object',properties:{}},
+     execute:xcStep('Lendo o livro',async()=>{const M=await materialFor(exItems(ex).map(itm).filter(Boolean),20000);return M.text?{trechos:M.text}:{aviso:'Nenhum livro ligado a estes itens.'}})},
+  ];
+  if(hasSQL)t.push({name:'run_query',description:'Executa uma query SQLite nas tabelas deste exercício e devolve o resultado (até 30 linhas) ou o erro. Use para testar o rascunho do aluno ou mostrar um exemplo.',inputSchema:{type:'object',properties:{sql:{type:'string'}},required:['sql']},
+     execute:xcStep('Executando a query',async i=>{await getSQL();try{const r=run(ex.schema_sql,String(i.sql||''));return {colunas:r.columns,linhas:r.values.slice(0,30),total:r.values.length}}catch(e){return {erro:String(e.message||e)}}})});
+  return t;
+}
+async function runXchat(text){
+  const ex=current();text=String(text||'').trim();if(!ex||ex.status!=='pending'||!text||xc.running)return;xcReset(ex.id);
+  if(!sample){xc.err='A IA não está disponível nesta visualização.';renderXchat();return}
+  const s=subj(ex.subject)||{},draft=$('#ed')?.value||'',hasSQL=!!(ex.schema_sql||'').trim();
+  const chat=[...(xc.chat||ex.chat||[]),{role:'user',content:text}];ex.chat=chat;xc.chat=chat;
+  Object.assign(xc,{running:true,ctl:new AbortController(),live:'',steps:[],after:null,err:'',draft:''});renderXchat();
+  const rules='Você é o tutor de IA de um exercício que o aluno está resolvendo agora, no assunto “'+(s.name||'')+'” (objetivo: '+(s.goal||'')+').'+(s.prefs?' Preferências de exercício do aluno: '+s.prefs+'.':'')+
+    '\nModo: '+(ex.mode==='learn'?'aprendizado':'revisão')+'. Itens: '+exItems(ex).map(id=>itm(id)?.name||id).join(', ')+'.'+
+    '\n\nENUNCIADO:\n'+ex.enunciado+(hasSQL?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+'\n\nCRITÉRIOS: '+((ex.criterios||[]).join('; ')||'-')+
+    '\n\nRESPOSTA DE REFERÊNCIA (SECRETA: não revele, não descreva a solução e não escreva a resposta pelo aluno, a menos que ele peça explicitamente; nesse caso use reveal_solution ou set_answer):\n'+exRef(ex)+
+    ((ex.hints||[]).length?'\n\nDICAS JÁ DADAS:\n'+ex.hints.join('\n'):'')+'\n\nRASCUNHO ATUAL DO ALUNO:\n'+(draft.trim()||'(vazio)')+
+    '\n\nComo agir:\n- Você pode fazer o que o aluno pedir sobre este exercício. Explicar conceitos, revisar o rascunho apontando onde está o problema (sem escrever a solução) e tirar dúvidas: responda direto.\n- Dica: chame give_hint com o texto da dica e repita a dica na resposta. Cada dica nova vai um pouco além das anteriores.\n- Mudar o enunciado, a dificuldade ou o cenário: rewrite_exercise. Outro exercício: new_exercise.'+(hasSQL?' Testar a query do aluno ou um exemplo: run_query.':'')+
+    '\n- Ver a solução ou escrever na resposta do aluno só com pedido explícito, e avise que isso conta na nota.\n- Responda em português, curto e direto, em texto simples.';
+  try{
+    const r=await sample([{role:'user',content:rules+'\n\nA conversa com o aluno sobre este exercício começa abaixo.'},...chat.slice(-16)],{tools:xcTools(ex),signal:xc.ctl.signal,modelTier:'default',onText:({text})=>{xc.live=text;const el=document.querySelector('#xcLive');if(el)el.textContent=text;const th=document.querySelector('#xcThread');if(th)th.scrollTop=th.scrollHeight}});
+    chat.push({role:'assistant',content:r.text});
+  }catch(e){
+    if(e?.code==='cancelled')chat.push({role:'assistant',content:(e.text?e.text+'\n\n':'')+'(Interrompido.)'});
+    else{xc.err=asstErr(e);if(e?.text)chat.push({role:'assistant',content:e.text})}
+  }
+  ex.chat=chat.slice(-30);xc.chat=ex.chat;db.doc('exercises/'+ex.id).update({chat:ex.chat}).catch(()=>{});
+  xc.running=false;xc.live='';renderXchat();
+  if(xc.after){const f=xc.after;xc.after=null;f()}
+}
+
 /* ---------- IA: roadmap ---------- */
 const ROADMAP_PROMPT=(name,goal,level,prefs)=>'Você é um especialista em ensino de tecnologia. Monte o roadmap de estudo para o assunto "'+name+'".\nObjetivo do aluno: '+goal+'\nNível atual declarado: '+level+''+(prefs?'\nComo o aluno quer os exercícios: '+prefs+' (leve isso em conta ao definir itens que possam ser praticados desse jeito)':'')+'\n\nQuebre o assunto em itens pequenos e praticáveis com exercícios (um conceito ou habilidade por item, 15 a 35 itens no total), agrupados em módulos em ordem de aprendizado. Pule o que o nível declarado já cobre. Cada item pode ter pré-requisitos (ids de itens anteriores). Depois proponha de 2 a 6 COMBINAÇÕES: itens que juntam vários outros quando faz sentido praticá-los juntos (ex.: em SQL, WHERE + GROUP BY + HAVING).\nResponda APENAS com JSON: {"modulos":[{"nome":string,"itens":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","prereqs":["ids"]}]}],"combinacoes":[{"id":"slug-curto","nome":string,"descricao":string,"componentes":["ids de itens"]}]}';
 async function makeRoadmap(f){
@@ -1116,7 +1194,7 @@ async function grade(ex){
     const s=subj(ex.subject)||{name:'',goal:''},ids=exItems(ex),learn=ex.mode==='learn';
     let cmp=null;if((ex.schema_sql||'').trim()){await getSQL();cmp=compare(ex.schema_sql,ex.solution,exRef(ex))}
     const its=ids.map(id=>itm(id)||{id,name:id});
-    const prompt='Você é um corretor rigoroso de "'+s.name+'". Corrija a resposta do aluno.'+(s.prefs?'\nPreferências de exercício do aluno para este assunto: '+s.prefs:'')+'\nDiagramas Mermaid na resposta (blocos ```mermaid) fazem parte dela: avalie a estrutura (componentes, relações, fluxos, responsabilidades), não a estética. Se a resposta sugerida envolver arquitetura, inclua nela um diagrama Mermaid.\n\nENUNCIADO:\n'+ex.enunciado+(ex.schema_sql?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+(ex.material?'\n\nTRECHOS DE LIVRO USADOS NO EXERCÍCIO (FONTE = base do item; APOIO = contexto adicional):\n'+ex.material:'')+'\n\nRESPOSTA DE REFERÊNCIA:\n'+exRef(ex)+'\n\nCRITÉRIOS:\n'+((ex.criterios||[]).join('\n')||'(não informados)')+'\n\nRESPOSTA DO ALUNO:\n'+ex.solution+((ex.hints||[]).length?'\n\nO aluno pediu '+ex.hints.length+' dica(s) durante o exercício:\n'+ex.hints.join('\n')+'\nConsidere isso: acertar com dica mostra menos domínio do que acertar sozinho.':'')+(ex.instructions?'\n\nPedido do aluno para este exercício: '+ex.instructions:'')+
+    const prompt='Você é um corretor rigoroso de "'+s.name+'". Corrija a resposta do aluno.'+(s.prefs?'\nPreferências de exercício do aluno para este assunto: '+s.prefs:'')+'\nDiagramas Mermaid na resposta (blocos ```mermaid) fazem parte dela: avalie a estrutura (componentes, relações, fluxos, responsabilidades), não a estética. Se a resposta sugerida envolver arquitetura, inclua nela um diagrama Mermaid.\n\nENUNCIADO:\n'+ex.enunciado+(ex.schema_sql?'\n\nSCHEMA (SQLite):\n'+ex.schema_sql:'')+(ex.material?'\n\nTRECHOS DE LIVRO USADOS NO EXERCÍCIO (FONTE = base do item; APOIO = contexto adicional):\n'+ex.material:'')+'\n\nRESPOSTA DE REFERÊNCIA:\n'+exRef(ex)+'\n\nCRITÉRIOS:\n'+((ex.criterios||[]).join('\n')||'(não informados)')+'\n\nRESPOSTA DO ALUNO:\n'+ex.solution+((ex.hints||[]).length?'\n\nO aluno pediu '+ex.hints.length+' dica(s) durante o exercício:\n'+ex.hints.join('\n')+'\nConsidere isso: acertar com dica mostra menos domínio do que acertar sozinho.':'')+(ex.instructions?'\n\nPedido do aluno para este exercício: '+ex.instructions:'')+(ex.revealed?'\n\nO aluno pediu para ver a solução de referência antes de enviar.':'')+((ex.aiEdits||[]).length?'\n\nA pedido do aluno, a IA escreveu ou alterou a resposta '+ex.aiEdits.length+' vez(es): '+ex.aiEdits.join('; ')+'. Avalie o domínio do aluno levando isso em conta.':'')+((ex.rewrites||[]).length?'\n\nO enunciado foi reescrito a pedido do aluno ('+ex.rewrites.join('; ')+'); corrija pelo enunciado atual.':'')+
     (cmp?'\n\nCOMPARAÇÃO AUTOMÁTICA DO RESULTADO DA QUERY: '+cmp.st+(cmp.msg?' ('+cmp.msg+')':'')+(cmp.rows!=null?' · aluno '+cmp.rows+' linhas, referência '+cmp.exp:''):'')+
     '\n\nUma resposta diferente da referência pode estar certa. Avalie cada item separadamente:\n'+its.map(i=>'- id "'+i.id+'": '+i.name+(learn?' · domínio atual '+(+i.mastery||0)+'/100 · notas anteriores: '+((i.history||[]).slice(-5).map(h=>h.grade).join(',')||'nenhuma'):'')).join('\n')+
     '\nEscala por item: 5 = correto e completo, com domínio claro; 4 = correto com pequenos deslizes; 3 = chegou lá com erros ou de forma frágil; 0-2 = errou o conceito. Não considere tempo nem dificuldade percebida.'+
@@ -1128,7 +1206,7 @@ async function grade(ex){
       const it=itm(id),o=r.itens?.[id]||{};let q=Math.round(+o.nota);if(!(q>=0&&q<=5))q=0;notas[id]=q;if(!it)continue;
       const note=String(o.observacao||'').slice(0,300);const hrec={date:today(),grade:q,mode:ex.mode||'review',secs:Math.round(ex.secs||0),perceived:ex.perceived,exercise:ex.id};
       if(learn){
-        finalGrades[id]=q;const lv=Math.max(0,Math.min(100,Math.round(+o.nivel||0)));const prom=!!o.dominado&&q>=4;
+        finalGrades[id]=q;const lv=Math.max(0,Math.min(100,Math.round(+o.nivel||0)));const prom=!!o.dominado&&q>=4&&!ex.revealed&&!(ex.aiEdits||[]).length;
         changes[id]=prom?{promoted:true,due:addDays(today(),1),interval:1}:{mastery:lv};
         await db.doc('items/'+id).update(prom?{status:'revisao',mastery:100,interval:1,ease:2.5,due:addDays(today(),1),lastNote:note,history:[...(it.history||[]),hrec].slice(-40)}:{status:'aprendendo',mastery:lv,lastNote:note,history:[...(it.history||[]),hrec].slice(-40)});
       }else{
@@ -1171,7 +1249,8 @@ document.addEventListener('click',async ev=>{
   if(d.pst){const p=projects.find(x=>x.id===d.pst);if(!p||p.status===d.v)return;const u={status:d.v};if(d.v==='andamento'&&!p.started)u.started=new Date().toISOString();if(d.v==='concluido')u.finished=new Date().toISOString();Object.assign(p,u);projFilter[p.subject]=d.v;if(d.v==='andamento')projOpen[p.subject]=p.id;render();db.doc('projects/'+p.id).update(u).catch(()=>{});return}
   if(d.pgo){const p=projects.find(x=>x.id===d.pgo);if(!p)return;subTab[p.subject]='proj';projFilter[p.subject]=p.status;projOpen[p.subject]=p.id;go('a-'+p.subject);return}
   if(d.abs){askInSubject(d.abs);return}
-  if(d.hint!==undefined){const ex=current();if(ex)askHint(ex);return}
+  if(d.xc){xc.draft=d.xc;runXchat(d.xc);return}
+  if(d.xstop!==undefined){xc.ctl?.abort();return}
   if(d.asst!==undefined){openAsst();return}
   if(d.aclose!==undefined){closeAsst();return}
   if(d.astop!==undefined){asst.ctl?.abort();return}
@@ -1221,9 +1300,10 @@ document.addEventListener('change',e=>{const pm=e.target.dataset?.pms;if(pm){con
 document.addEventListener('dragover',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.add('over')}});
 document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.remove('over');pickBook(e.dataTransfer?.files?.[0])}});
-document.addEventListener('input',e=>{if(e.target.id==='asIn')asst.draft=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='asIn')asst.draft=e.target.value;if(e.target.id==='xcIn')xc.draft=e.target.value});
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();asst.open?closeAsst():openAsst();return}
+  if(e.target.id==='xcIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();runXchat(e.target.value);return}
   if(e.target.id==='asIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();runAssistant(e.target.value);return}
   if(e.key==='Escape'&&asst.open){closeAsst();return}
 });
@@ -1232,6 +1312,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const m of docu
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;if(!db)return;
   if(f.dataset.prf){const p=projects.find(x=>x.id===f.dataset.prf);if(p)reviewProject(p,f.elements.t.value);return}
+  if(f.id==='xcForm'){runXchat($('#xcIn')?.value);return}
   if(f.id==='abarF'){const v=$('#abarIn')?.value||'';askInSubject(v);return}
   if(f.id==='qaF'){const e=exs.find(x=>x.id===lastId);if(e)askQA(e,$('#qaIn')?.value);return}
   if(f.id==='asForm'){const t=$('#asIn')?.value||'';runAssistant(t);return}
