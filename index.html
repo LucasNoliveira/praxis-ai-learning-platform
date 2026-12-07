@@ -1382,17 +1382,30 @@ async function createLab(sid,opt){
     return w.ok?{lab_id:id,pasta:dir,arquivos:files.length}:{error:labErr[sid]};
   }catch(e){busy=false;labErr[sid]='Não deu para criar o laboratório: '+labErrMsg(e);labMsg[sid]='';render();return {error:labErr[sid]}}
 }
+async function labExisting(dir){
+  try{const t=await fsCall('directory_tree',{path:dir});const tree=JSON.parse(t);const files=new Set(),dirs=new Set();
+    const walk=(ns,pre)=>{for(const n of ns||[]){const p=pre?pre+'/'+n.name:n.name;if(n.type==='directory'){dirs.add(p);walk(n.children,p)}else files.add(p)}};walk(Array.isArray(tree)?tree:[tree],'');return {ok:true,files,dirs}}
+  catch(e){return {ok:false,files:new Set(),dirs:new Set()}}
+}
 async function writeLab(l,say){
+  let done=0,total=(l.pending||[]).length;
   try{
     const files=l.pending||[];if(!files.length)throw new Error('Não há arquivos guardados para gravar. Crie o laboratório de novo.');
     const base=await labBaseDir();if(!underP(l.dir,base)){const dir=base+sepOf(base)+String(l.dir||'lab').split(/[\/\\]/).filter(Boolean).pop();await db.doc('labs/'+l.id).update({dir});l.dir=dir}
     const sep=sepOf(l.dir),abs=p=>l.dir+sep+p.split('/').join(sep);
-    say=say||(()=>{});say('Criando a pasta e gravando os arquivos no seu computador… confirme no Claude Desktop se ele perguntar.');
-    await fsCall('create_directory',{path:l.dir});
-    for(const d of [...new Set(files.map(f=>f.path.split('/').slice(0,-1).join('/')).filter(Boolean))].sort())await fsCall('create_directory',{path:abs(d)});
-    let n=0;for(const f of files){await fsCall('write_file',{path:abs(f.path),content:f.content});n++;say('Gravando arquivos ('+n+' de '+files.length+')…')}
-    await db.doc('labs/'+l.id).update({status:'pronto',pending:[],writtenAt:new Date().toISOString()});return {ok:true};
-  }catch(e){await db.doc('labs/'+l.id).update({status:'gravando'}).catch(()=>{});return {ok:false,error:labErrMsg(e)}}
+    say=say||(()=>{});
+    const have=await labExisting(l.dir),wrote=new Set((l.written||[]).filter(p=>have.files.has(p)));
+    const todo=files.filter(f=>!wrote.has(f.path));done=files.length-todo.length;
+    const need=[...new Set(todo.map(f=>f.path.split('/').slice(0,-1).join('/')).filter(Boolean))].filter(d=>!have.dirs.has(d));
+    const leaves=need.filter(d=>!need.some(o=>o!==d&&o.startsWith(d+'/')));
+    const steps=(have.ok||leaves.length?0:1)+leaves.length+todo.length;
+    say('Gravando no seu computador: o Claude Desktop pede uma confirmação por gravação ('+steps+' agora). Aprove cada uma.');
+    if(!have.ok&&!leaves.length)await fsCall('create_directory',{path:l.dir});
+    for(const d of leaves)await fsCall('create_directory',{path:abs(d)});
+    for(const f of todo){await fsCall('write_file',{path:abs(f.path),content:f.content});done++;wrote.add(f.path);
+      await db.doc('labs/'+l.id).update({written:[...wrote]}).catch(()=>{});say('Gravando arquivos ('+done+' de '+files.length+')… aprove cada confirmação do Claude Desktop.')}
+    await db.doc('labs/'+l.id).update({status:'pronto',pending:[],written:[],writtenAt:new Date().toISOString()});return {ok:true};
+  }catch(e){await db.doc('labs/'+l.id).update({status:'gravando'}).catch(()=>{});return {ok:false,error:labErrMsg(e)+(done?' Já gravei '+done+' de '+total+' arquivos; ao continuar, sigo de onde parei.':'')}}
 }
 async function retryLab(l){
   if(busy||labState!=='on')return;busy='lab';labErr[l.subject]='';labMsg[l.subject]='';render();
@@ -1432,7 +1445,7 @@ function labCard(l,open){
   const its=(l.items||[]).map(itm).filter(Boolean),c=l.commands||{},ex=l.exerciseId&&exs.find(e=>e.id===l.exerciseId);
   const st=l.status==='gravando'?'gerado, falta gravar na pasta':l.status==='entregue'?(ex?.status==='graded'?'revisado':'em correção'):'pronto para fazer';
   let h='<article class="proj"><div class="ph2"><div><button class="linkbtn" data-lopen="'+esc(l.id)+'" aria-expanded="'+open+'">'+esc(l.title)+'</button><div class="tiny mut">'+esc([{experimento:'Experimento',miniprojeto:'Mini-projeto',legado:'Refatoração de legado',livre:'Livre'}[l.type],l.stack,'~'+l.minutes+' min',st].filter(Boolean).join(' · '))+'</div></div>'+
-    '<div class="ma">'+(l.status==='gravando'?'<button class="sm" data-lretry="'+esc(l.id)+'"'+(busy||labState!=='on'?' disabled':'')+'>'+(busy==='lab'?'Gravando…':'Tentar gravar de novo')+'</button>':'')+(l.status!=='gravando'&&ex?.status==='graded'?'<button class="sm sec" data-lres="'+esc(ex.id)+'">Ver revisão</button>':'')+(l.status!=='gravando'&&(l.status!=='entregue'||ex?.status==='graded')?'<button class="sm" data-lsub="'+esc(l.id)+'">'+(l.status==='entregue'?'Entregar de novo':'Entregar para revisão')+'</button>':'')+'</div></div>'+
+    '<div class="ma">'+(l.status==='gravando'?'<button class="sm" data-lretry="'+esc(l.id)+'"'+(busy||labState!=='on'?' disabled':'')+'>'+(busy==='lab'?'Gravando…':(l.written||[]).length?'Continuar gravando ('+(l.written||[]).length+' de '+((l.pending||[]).length||'?')+' feitos)':'Tentar gravar de novo')+'</button>':'')+(l.status!=='gravando'&&ex?.status==='graded'?'<button class="sm sec" data-lres="'+esc(ex.id)+'">Ver revisão</button>':'')+(l.status!=='gravando'&&(l.status!=='entregue'||ex?.status==='graded')?'<button class="sm" data-lsub="'+esc(l.id)+'">'+(l.status==='entregue'?'Entregar de novo':'Entregar para revisão')+'</button>':'')+'</div></div>'+
     '<p class="small" style="margin:8px 0 0">'+esc(l.summary)+'</p>'+(its.length?'<div class="tiny mut" style="margin-top:6px">Itens: '+esc(its.map(i=>i.name).join(', '))+'</div>':'')+
     (l.status==='gravando'?'<p class="tiny mut" id="labRetry'+esc(l.id)+'" style="margin:8px 0 0">O laboratório está guardado aqui; nada foi perdido. Ao gravar, confirme no Claude Desktop se ele perguntar.</p>':'')+'<div class="lpath"><code>'+esc(l.dir)+'</code>'+copyBtn(l.dir,'Copiar caminho')+copyBtn('code "'+l.dir+'"','Copiar “code”')+'</div>';
   if(labSub===l.id)h+='<form class="prevf" data-lsf="'+esc(l.id)+'" style="margin-top:12px"><label class="small"><b>Anotações para a revisão</b> <span class="mut">(opcional: cole a saída dos testes, tempos medidos, o que você observou)</span></label><textarea name="n" rows="5"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="small mut">Como foi?</span><span class="seg" role="group">'+[['facil','Fácil'],['ok','Ok'],['dificil','Difícil']].map(([v,t])=>'<button type="button" data-lp="'+v+'" aria-pressed="false">'+t+'</button>').join('')+'</span><button'+(busy?' disabled':'')+'>'+(busy==='labsub'?'Lendo seus arquivos…':'Enviar para a IA revisar')+'</button><button type="button" class="sm ghost" data-lsubx>Cancelar</button></div><p class="tiny mut" style="margin:0">A IA lê os arquivos da pasta (até 40, sem node_modules, .git e afins) e corrige como um exercício: conta no seu progresso.</p></form>';
