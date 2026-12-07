@@ -6,5 +6,4 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Página do item com o histórico completo de notas e observações
 - [ ] Editar nome, descrição, módulo e pré-requisitos de um item
 - [ ] Pedir à IA para expandir o roadmap de um assunto com novos itens
-- [ ] Livros: PDF escaneado (ler páginas como imagem), se fizer falta
 - [ ] Links de sites: importar pelo chat (o Claude lê a página e grava como fonte)
