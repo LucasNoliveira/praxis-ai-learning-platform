@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudos com revisão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: app de estudo calmo e objetivo; uma tarefa por tela
    IDEA: um painel de operação: Hoje diz o que fazer, o assunto é o mapa, o exercício é a bancada em modo foco
@@ -40,11 +40,7 @@ input,select,textarea{font:inherit;font-size:16px;border:1.5px solid var(--line)
 .live i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:560px){.brand{display:none}.live span{display:none}}
 </style>
-<header class="top" id="top"><div class="topin">
-  <a class="brand" href="#inicio">Estudos</a>
-  <nav class="nav" aria-label="Principal"><a href="#inicio" data-r="inicio">Hoje <span class="badge" id="navDue" hidden></span></a><a href="#assuntos" data-r="assuntos">Assuntos</a><a href="#historico" data-r="historico">Histórico</a></nav>
-  <button class="abtn" data-asst>Assistente<kbd>Ctrl K</kbd></button><a class="live" id="live" href="#exercicio" hidden><i></i><span>Exercício em andamento</span></a>
-</div></header>
+<header class="top side" id="top"><a class="brand" href="#inicio"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 19c4-1 6-4 8-8s4-6 8-7"/><circle cx="20" cy="4" r="1.5"/></svg></span>Estudos</a><nav class="nav" aria-label="Principal"><a href="#inicio" data-r="inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Hoje</span><span class="badge" id="navDue" hidden></span></a><a href="#assuntos" data-r="assuntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Assuntos</span></a><a href="#historico" data-r="historico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></a><button class="abtn navai" data-asst><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Assistente</span><kbd>Ctrl K</kbd></button></nav><div class="sideh" id="sideH">Assuntos</div><div class="sidesubs" id="sideSubs"></div><a class="live" id="live" href="#exercicio" hidden><i></i><span>Exercício em andamento</span></a></header>
 
 <style>
 .page{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,14px) 80px}
@@ -212,6 +208,125 @@ details.h pre{background:var(--soft);padding:12px;border-radius:8px;font-size:14
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-asm.js" defer></script>
+<style>
+/* ---------- v2: estúdio calmo ---------- */
+:root{--bg:light-dark(#f4f5f2,#101413);--card:light-dark(#fff,#181d1b);--ink:light-dark(#16201d,#e8eeeb);--mut:light-dark(#5f6b67,#9aa7a2);--line:light-dark(#e3e6e1,#2a322f);--soft:light-dark(#f1f3ef,#1f2624);
+--acc:light-dark(#0f766e,#5eead4);--onacc:light-dark(#fff,#0b2724);--accs:light-dark(#e6f0ee,#173a35);--acct:light-dark(#0f5f58,#7ff0dc);
+--due:light-dark(#b45309,#f5b45a);--dues:light-dark(#fef3c7,#3a2a12);--duet:light-dark(#92400e,#f8c77e);
+--red:light-dark(#b42318,#ff8a80);--ok:light-dark(#0f766e,#5eead4);--mid:light-dark(#b45309,#f5b45a);--sh:0 1px 2px rgba(16,24,20,.04)}
+h1,h2,h3,.big,.stat b,.score,.vmark,.brand{font-family:"Space Grotesk","Inter Tight",Inter,sans-serif!important}
+h1{letter-spacing:-.02em}
+button{border-radius:10px;border-color:var(--acc);background:var(--acc);color:var(--onacc)}
+button:hover{filter:brightness(1.06)}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}button.sec:hover{border-color:var(--acc);filter:none}
+button.ghost{border-color:transparent}button.ghost:hover{filter:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{border:1px solid light-dark(#dadfd9,#333c39);border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3px var(--accs)}
+.card,.items,.proj,.mat,.stat{border-radius:16px;box-shadow:none}
+a{color:inherit}
+.page a:not([class]){color:var(--acct)}
+.msg.err{background:light-dark(#fdecea,#3a1614);border-color:light-dark(#f5c2bd,#5c2420);color:var(--red)}
+
+/* shell: barra lateral */
+#top.side{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:30;background:var(--card);border-right:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;gap:4px;padding:22px 14px 16px;overflow-y:auto}
+#top.side[hidden]{display:none}
+#app{margin-left:248px;min-height:100vh}
+body.focus #app{margin-left:0}
+.side .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;padding:2px 10px 18px;text-decoration:none;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;flex:none}.logo svg{stroke:var(--onacc)}
+.side .nav{display:flex;flex-direction:column;gap:2px;overflow:visible;flex:none}
+.side .nav a,.side .navai,.sidesubs a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:500;color:light-dark(#3d4744,#c3ccc8);white-space:nowrap}
+.side .nav a:hover,.side .navai:hover,.sidesubs a:hover{background:var(--soft);color:var(--ink)}
+.side .nav a[aria-current=page],.sidesubs a[aria-current=page]{background:var(--accs);color:var(--acct);font-weight:600}
+.side .nav svg,.navai svg{flex:none}
+.side .navai{width:100%;border:0;background:transparent;justify-content:flex-start;font-weight:500}
+.side .navai kbd{margin-left:auto;font:500 11px Inter,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.side .badge{margin-left:auto;background:var(--due)}
+.sideh{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:20px 10px 6px}
+.sidesubs{display:flex;flex-direction:column;gap:2px}
+.sidesubs a span.nm{overflow:hidden;text-overflow:ellipsis}.sidesubs .n{margin-left:auto;font-size:12px;color:var(--mut)}
+.sidesubs a.add{color:var(--acct)}
+.sdot{width:8px;height:8px;border-radius:50%;flex:none}
+.side .live{margin-top:auto;justify-content:center;background:var(--acc);color:var(--onacc);border-radius:10px;min-height:44px}
+.side .live i{background:var(--onacc)}
+@media(max-width:900px){
+ #top.side{top:auto;right:0;width:auto;height:auto;flex-direction:row;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);overflow:visible;gap:0}
+ .side .brand,.sideh,.sidesubs{display:none}
+ .side .nav{flex-direction:row;flex:1}
+ .side .nav a,.side .navai{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:52px;font-size:12px;padding:4px 2px;position:relative}
+ .side .navai kbd{display:none}
+ .side .nav .badge{position:absolute;top:2px;left:calc(50% + 6px);margin:0}
+ .side .live{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+ .side .live span{display:inline}
+ #app{margin-left:0;padding-bottom:84px}
+ body.focus #app{padding-bottom:0}
+}
+.page{max-width:1240px;padding:clamp(22px,3.4vw,40px) clamp(16px,3.4vw,44px) 64px}
+
+/* Hoje */
+.hhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:22px}.hhead p{margin:0 0 4px;color:var(--mut);font-size:14px}.hhead h1{font-size:clamp(28px,3.4vw,34px)}
+.hero{background:light-dark(#13312d,#0f2a26);color:#f2f6f4;border-radius:20px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-bottom:24px}
+.hero h2{font-size:24px;color:#fff}.hero p{margin:6px 0 0;color:#c5d7d3;font-size:15px;line-height:1.5;max-width:60ch}
+.hring{position:relative;width:104px;height:104px;flex:none}.hring svg{display:block}.hring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.hring b{font:700 26px "Space Grotesk",sans-serif}.hring span{font-size:12px;color:#a9c4be}
+.hero .htx{flex:1 1 260px}
+.hpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hpills span{background:#24504a;border-radius:99px;padding:4px 10px;font-size:13px}
+.hero button,.hero .hbtn{background:#5eead4;border-color:#5eead4;color:#0b2724;min-height:48px;padding:0 22px;font-size:15px}
+.hero button:disabled{opacity:.6}
+.hgrid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.hmain{flex:999 1 520px;display:grid;gap:24px}.hside{flex:1 1 300px;display:grid;gap:24px}
+.qcard{padding:0;overflow:hidden}.qcard .ch{padding:18px 20px 6px;margin:0}
+.qrow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--line)}
+.qrow .qt{flex:1;min-width:0}.qrow b{display:block;font-size:15px}.qrow .mut{font-size:13px}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}.pill.due{background:var(--dues);color:var(--duet)}.pill.new{background:var(--accs);color:var(--acct)}
+.qempty{padding:6px 20px 18px;margin:0}
+.fc{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:14px}.fc i{flex:1;border-radius:6px 6px 2px 2px;background:light-dark(#b9d6d1,#24504a);min-height:3px}.fc i.t{background:var(--acc)}
+.fcl{display:flex;gap:8px;margin-top:6px;font-size:12px;color:var(--mut);text-align:center}.fcl span{flex:1}
+.sprog{display:grid;gap:14px}.sprog a{display:grid;gap:6px;text-decoration:none}.sprog .top2{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.sprog .top2 span:last-child{margin-left:auto;font-weight:400;color:var(--mut);font-size:13px}
+.hside .lrow{padding:10px 0}
+
+/* assunto */
+.stats{gap:12px}.stat{padding:14px 16px}
+.stabs{border-bottom:1px solid var(--line)}.stabs button[aria-selected=true]{border-bottom-color:var(--acc)}
+.tabs2 button[aria-selected=true],.dtools button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--accs);color:var(--acct);border-color:var(--acc)}
+.tag.mode{background:var(--accs);color:var(--acct);border-color:transparent}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;background:transparent;border:0}
+.it{grid-template-columns:22px minmax(0,1fr) auto;align-content:start;background:var(--card);border:1px solid var(--line)!important;border-radius:14px;padding:14px}
+.it:hover{border-color:light-dark(#b9d6d1,#2f5a54)!important}
+.it .meta{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.it .ia{grid-column:3;grid-row:1;align-self:start}
+.it .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .late{color:var(--duet);background:var(--dues);border-radius:99px;padding:1px 8px}
+.ring.revisao{border-color:var(--acc);background:var(--acc)}
+.d5,.d4{background:var(--acc)}.d0,.d1,.d2{background:var(--red)}
+.duetag{color:var(--duet)}.big.hot{color:var(--due)}
+a.scard:hover{border-color:var(--acc)}
+.b-rev{background:var(--acc)}
+@media(max-width:700px){.it{grid-template-columns:22px minmax(0,1fr) auto}}
+
+/* exercício */
+body.focus{background:var(--bg)}
+.fxh{background:var(--card)}
+.fxb{grid-template-columns:minmax(0,1fr) minmax(300px,400px);max-width:1440px}
+.fxb.solo{grid-template-columns:minmax(0,1fr);max-width:960px}
+.fxb .ans{position:static}
+.xside{position:sticky;top:76px}
+.xside .xchat{display:flex;flex-direction:column}
+.prob{padding:clamp(18px,2.4vw,26px)}
+.timer{background:var(--soft);border-radius:8px}
+.fxf .fxfin>button:last-child{min-height:46px;padding:0 22px}
+.bub.me{background:var(--accs);color:var(--ink)}
+@media(max-width:1000px){.fxb{grid-template-columns:1fr}.xside{position:static}}
+/* correções */
+div.ch{display:flex!important;justify-content:space-between;align-items:baseline;gap:10px!important;padding:0;border-top:0;cursor:auto;font-weight:inherit!important}
+div.ch:hover{background:none}
+.live[hidden]{display:none!important}
+.hmain .ashome{margin:0}
+.it>.ring{align-self:start;margin-top:3px}
+@media(max-width:600px){.qrow{flex-wrap:wrap;gap:6px 12px;padding:14px 16px}.qrow .qt{flex:1 1 calc(100% - 30px)}.qrow .pill{margin-left:22px}.qrow button{margin-left:auto}.hero{gap:18px}.hero button{width:100%}}
+
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -287,7 +402,7 @@ const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 function render(){
   const r=route(),app=$('#app');
   if(r!=='exercicio'){pauseClock(true);fxKey=''}
-  $('#top').hidden=r==='exercicio';
+  $('#top').hidden=r==='exercicio';document.body.classList.toggle('focus',r==='exercicio');if(loaded)sideSubs(r);
   document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r||(a.dataset.r==='assuntos'&&(r==='novo'||r.startsWith('a-')))));
   const due=items.filter(isDue).length;$('#navDue').hidden=!due;$('#navDue').textContent=due;$('#live').hidden=!current()||r==='exercicio';
   if(r==='exercicio'){if(!loaded){app.innerHTML='<div class="page"><p class="mut">Carregando…</p></div>';fxKey='';return}return renderEx(app)}
@@ -302,19 +417,43 @@ function render(){
 function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
 /* ---------- páginas ---------- */
+const SCOL=['#2563EB','#0F766E','#B45309','#7C3AED','#DB2777','#0891B2','#65A30D','#9333EA'];
+const scol=id=>{const i=subjects.findIndex(s=>s.id===id);return SCOL[(i<0?0:i)%SCOL.length]};
+const sdot=id=>'<span class="sdot" style="background:'+scol(id)+'" aria-hidden="true"></span>';
+function sideSubs(r){
+  const el=document.getElementById('sideSubs');if(!el)return;
+  const html=subjects.map(s=>{const d=dueOf(s.id).length;return '<a href="#a-'+esc(s.id)+'"'+(r==='a-'+s.id?' aria-current="page"':'')+'>'+sdot(s.id)+'<span class="nm">'+esc(s.name)+'</span>'+(d?'<span class="n">'+d+'</span>':'')+'</a>'}).join('')+
+    '<a class="add" href="#novo"'+(r==='novo'?' aria-current="page"':'')+'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo assunto</a>';
+  if(el.innerHTML!==html)el.innerHTML=html;
+}
 function pgHome(){
   if(!subjects.length)return '<div class="page">'+asstHome()+'<div class="card empty"><h2>Comece criando um assunto</h2><p class="mut">Descreva o que você quer aprender e a IA monta um roadmap com os itens, do básico às combinações.</p><button data-nav="novo">Criar assunto</button></div></div>';
-  const due=items.filter(isDue),ex=current();
-  const dueSubs=subjects.map(s=>({s,d:dueOf(s.id)})).filter(x=>x.d.length);
+  const due=items.filter(isDue),ex=current(),h=new Date().getHours();
+  const dueSubs=subjects.map(s=>({s,d:dueOf(s.id)})).filter(x=>x.d.length).sort((a,b)=>b.d.length-a.d.length);
   const learn=subjects.map(s=>({s,i:nextLearn(s.id)})).filter(x=>x.i);
-  return '<div class="page"><div class="ph"><div><p class="mut" style="margin:0 0 4px">'+esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+'</p><h1>Hoje</h1></div></div>'+asstHome()+
-  (ex?'<div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><b>Você tem um exercício em andamento</b><div class="mut small">'+esc(ex.titulo)+' · '+esc(subj(ex.subject)?.name||'')+'</div></div><button data-nav="exercicio">Continuar exercício</button></div>':'')+
-  '<div class="grid2"><div class="card"><div class="ch"><h2>Revisões</h2></div><div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px"><span class="big'+(due.length?' hot':'')+'">'+due.length+'</span><span class="mut">'+(due.length?(due.length===1?'item vence hoje':'itens vencem hoje'):'nada para revisar hoje')+'</span></div>'+
-  dueSubs.map(x=>'<div class="lrow"><div><b>'+esc(x.s.name)+'</b><span class="mut small">'+esc(x.d.slice(0,3).map(i=>i.name).join(', '))+(x.d.length>3?' e mais '+(x.d.length-3):'')+'</span></div><button class="sm" data-rev="'+esc(x.s.id)+'"'+(ex?' disabled title="Termine o exercício em andamento"':'')+'>Revisar '+x.d.length+'</button></div>').join('')+
-  (due.length?'':'<p class="mut small" style="margin:0">As revisões aparecem aqui quando um item vence.</p>')+'</div>'+
-  '<div class="card"><div class="ch"><h2>Continuar aprendendo</h2></div>'+(learn.length?learn.map(x=>'<div class="lrow"><div><b>'+esc(x.i.name)+'</b><span class="mut small">'+esc(x.s.name)+(x.i.status==='aprendendo'?' · domínio '+(+x.i.mastery||0)+'%':' · novo')+'</span></div><button class="sm sec" data-learn="'+esc(x.i.id)+'"'+(ex?' disabled title="Termine o exercício em andamento"':'')+'>Estudar</button></div>').join(''):'<p class="mut small" style="margin:0">Todos os itens já estão em revisão.</p>')+'</div></div>'+
-  '<div class="ch" style="margin-top:34px"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="card">'+subjects.map(s=>{const c=counts(s.id);return '<div class="lrow" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px"><a href="#a-'+esc(s.id)+'" style="text-decoration:none"><b>'+esc(s.name)+'</b><span class="mut small">'+c.rev+' de '+c.n+' dominados</span></a><div>'+barHTML(c)+'</div></div>'}).join('')+'</div>'+
-  projHome()+'<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>';
+  const td=new Date().toDateString(),done=exs.filter(e=>e.status==='graded'&&e.created&&new Date(e.created).toDateString()===td).length;
+  const total=done+due.length,pct=total?done/total:0,C=2*Math.PI*44;
+  const dis=ex?' disabled title="Termine o exercício em andamento"':'';
+  let hero;
+  if(ex)hero='<div class="htx"><h2>Exercício em andamento</h2><p>'+esc(ex.titulo||'Exercício')+' · '+esc(subj(ex.subject)?.name||'')+'</p></div><button data-nav="exercicio">Continuar exercício</button>';
+  else{
+    const btn=dueSubs.length?'<button data-rev="'+esc(dueSubs[0].s.id)+'">Revisar '+esc(dueSubs[0].s.name)+' ('+dueSubs[0].d.length+')</button>':learn.length?'<button data-learn="'+esc(learn[0].i.id)+'">Estudar '+esc(learn[0].i.name)+'</button>':'';
+    const txt=due.length?plural(due.length,'revisão vencendo','revisões vencendo')+(learn.length?' e '+plural(learn.length,'item novo para aprender','itens novos para aprender'):'')+'. Comece pelo assunto com mais revisões.':learn.length?'Nenhuma revisão hoje. Bom momento para avançar em itens novos.':'Tudo em dia. Volte amanhã para as próximas revisões.';
+    hero='<div class="hring"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="'+done+' de '+total+' feitos hoje"><circle cx="52" cy="52" r="44" fill="none" stroke="#24504a" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#5eead4" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'" transform="rotate(-90 52 52)"/></svg><div><b>'+done+'/'+total+'</b><span>feitos hoje</span></div></div>'+
+      '<div class="htx"><h2>Sessão de hoje</h2><p>'+txt+'</p><div class="hpills"><span>'+plural(due.length,'revisão','revisões')+'</span><span>'+plural(learn.length,'novo','novos')+'</span>'+(done?'<span>'+plural(done,'exercício feito','exercícios feitos')+'</span>':'')+'</div></div>'+btn;
+  }
+  const rows=dueSubs.map(x=>'<div class="qrow">'+sdot(x.s.id)+'<div class="qt"><b>'+esc(x.s.name)+'</b><span class="mut">'+esc(x.d.slice(0,3).map(i=>i.name).join(', '))+(x.d.length>3?' e mais '+(x.d.length-3):'')+'</span></div><span class="pill due">'+plural(x.d.length,'revisão','revisões')+'</span><button class="sm" data-rev="'+esc(x.s.id)+'"'+dis+'>Revisar '+x.d.length+'</button></div>').join('')+
+    learn.map(x=>'<div class="qrow">'+sdot(x.s.id)+'<div class="qt"><b>'+esc(x.i.name)+'</b><span class="mut">'+esc(x.s.name)+(x.i.status==='aprendendo'?' · domínio '+(+x.i.mastery||0)+'%':'')+'</span></div><span class="pill new">'+(x.i.status==='aprendendo'?'aprendendo':'novo')+'</span><button class="sm sec" data-learn="'+esc(x.i.id)+'"'+dis+'>Estudar</button></div>').join('');
+  const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()+k);const ds=iso(d);return {l:k?d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''):'Hoje',n:items.filter(i=>i.status==='revisao'&&i.due&&(k?i.due===ds:i.due<=ds)).length}});
+  const mx=Math.max(1,...days.map(d=>d.n));
+  return '<div class="page"><div class="hhead"><div><p>'+esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+'</p><h1>'+(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'</h1></div></div>'+
+  '<section class="hero" aria-label="Sessão de hoje">'+hero+'</section>'+
+  '<div class="hgrid"><div class="hmain">'+asstHome()+
+  '<section class="card qcard"><div class="ch"><h2>Fila de hoje</h2></div>'+(rows||'<p class="mut small qempty">Nada na fila. As revisões aparecem aqui quando um item vence.</p>')+'</section></div>'+
+  '<aside class="hside"><section class="card"><div class="ch" style="margin:0"><h2>Próximos 7 dias</h2><span class="mut small">revisões</span></div><div class="fc" role="img" aria-label="'+esc(days.map(d=>d.l+': '+d.n).join(', '))+'">'+days.map((d,k)=>'<i'+(k?'':' class="t"')+' style="height:'+Math.round(d.n/mx*100)+'%"></i>').join('')+'</div><div class="fcl">'+days.map(d=>'<span>'+esc(d.l)+'</span>').join('')+'</div></section>'+
+  '<section class="card"><div class="ch"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="sprog">'+subjects.map(s=>{const c=counts(s.id);return '<a href="#a-'+esc(s.id)+'"><span class="top2">'+sdot(s.id)+'<span>'+esc(s.name)+'</span><span>'+c.rev+'/'+c.n+'</span></span>'+barHTML(c)+'</a>'}).join('')+'</div></section>'+
+  projHome()+'</aside></div>'+
+  '<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>';
 }
 function pgSubjects(){
   return '<div class="page"><div class="ph"><h1>Assuntos</h1><button data-nav="novo">Novo assunto</button></div>'+(subjects.length?'<div class="cards">'+subjects.map(s=>{const c=counts(s.id);
@@ -421,9 +560,9 @@ function renderEx(app){
   const draft=(()=>{try{return localStorage.getItem('est-'+ex.id)}catch(e){return null}})()??ex.draft??'';
   const head=exitHTML('Sair')+'<div class="fxt"><b>'+esc(ex.titulo||'Exercício')+'</b><span>'+esc(s?.name||'')+' · '+(ex.mode==='learn'?'Aprendizado':'Revisão')+' · ~'+esc(ex.minutos_esperados||'?')+' min</span></div><span class="timer" id="tm" title="Tempo ativo no exercício">0:00</span>'+
     '<details class="menu"><summary aria-label="Mais opções">···</summary><div class="pop"><button class="danger" data-drop>'+(arm.has('drop')?'Confirmar descarte':'Descartar exercício')+'</button></div></details>';
-  const body='<div class="fxb"><div class="lcol"><div class="card prob"><div class="tags"><span class="tag mode">'+(ex.mode==='learn'?'Aprendizado':'Revisão')+'</span>'+exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join('')+'</div><h2>'+esc(ex.titulo||'Exercício')+'</h2>'+(ex.instructions?'<p class="itag">Pedido: '+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+esc(ex.enunciado)+'</p>'+(ex.fonte?'<p class="src">Baseado em: '+esc(ex.fonte)+'</p>':'')+(hasSQL?'<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>':'')+'</div>'+(pend&&!grading?'<div id="xchat" class="card xchat">'+xchatHTML(ex)+'</div>':'')+'</div>'+
+  const body='<div class="fxb'+(pend&&!grading?'':' solo')+'"><div class="lcol"><div class="card prob"><div class="tags"><span class="tag mode">'+(ex.mode==='learn'?'Aprendizado':'Revisão')+'</span>'+exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join('')+'</div><h2>'+esc(ex.titulo||'Exercício')+'</h2>'+(ex.instructions?'<p class="itag">Pedido: '+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+esc(ex.enunciado)+'</p>'+(ex.fonte?'<p class="src">Baseado em: '+esc(ex.fonte)+'</p>':'')+(hasSQL?'<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>':'')+'</div>'+
     '<div class="ans">'+answerHTML(ex,pend&&!grading)+'<div id="out"></div>'+
-    (!pend||grading?'<div class="card empty" style="padding:24px">'+(grading?'<div class="spin"></div><h2 style="font-size:20px">Corrigindo…</h2><p class="mut small" style="margin:0">A IA está avaliando cada item.</p>':'<h2 style="font-size:20px">Resposta enviada</h2><p class="mut small">A correção não terminou.</p><button data-grade'+(sample?'':' disabled')+'>Corrigir agora</button>'+(sample?'':'<p class="mut small">Ou peça no chat: “corrige meu exercício pendente”.</p>'))+'</div>':'')+'</div></div>';
+    (!pend||grading?'<div class="card empty" style="padding:24px">'+(grading?'<div class="spin"></div><h2 style="font-size:20px">Corrigindo…</h2><p class="mut small" style="margin:0">A IA está avaliando cada item.</p>':'<h2 style="font-size:20px">Resposta enviada</h2><p class="mut small">A correção não terminou.</p><button data-grade'+(sample?'':' disabled')+'>Corrigir agora</button>'+(sample?'':'<p class="mut small">Ou peça no chat: “corrige meu exercício pendente”.</p>'))+'</div>':'')+'</div></div>'+(pend&&!grading?'<aside class="xside" aria-label="IA do exercício"><div id="xchat" class="card xchat">'+xchatHTML(ex)+'</div></aside>':'')+'</div>';
   const foot=pend&&!grading?'<span class="small mut">Como foi?</span><span class="seg" role="group" aria-label="Como foi">'+[['facil','Fácil'],['ok','Ok'],['dificil','Difícil']].map(([v,l])=>'<button data-p="'+v+'" aria-pressed="'+(perceived===v)+'">'+l+'</button>').join('')+'</span><button data-send>Enviar para correção</button>':'';
   app.innerHTML=shell(head,body,foot);
   initAnswer(ex,pend&&!grading);
@@ -1088,8 +1227,8 @@ function postProj(){
 }
 function projHome(){
   const act=projects.filter(p=>p.status==='andamento'&&subj(p.subject));if(!act.length)return '';
-  return '<div class="ch" style="margin-top:34px"><h2>Projetos em andamento</h2></div><div class="card">'+act.map(p=>{const ms=p.milestones||[],nx=ms.find(m=>!m.done);
-    return '<div class="lrow"><div><b>'+esc(p.title)+'</b><span class="mut small">'+esc(subj(p.subject).name)+' · '+pDone(p)+'/'+ms.length+' etapas'+(nx?' · próxima: '+esc(nx.t):'')+'</span></div><button class="sm sec" data-pgo="'+esc(p.id)+'">Abrir</button></div>'}).join('')+'</div>';
+  return '<section class="card"><div class="ch"><h2>Projetos em andamento</h2></div>'+act.map(p=>{const ms=p.milestones||[],nx=ms.find(m=>!m.done);
+    return '<div class="lrow"><div><b>'+esc(p.title)+'</b><span class="mut small">'+esc(subj(p.subject).name)+' · '+pDone(p)+'/'+ms.length+' etapas'+(nx?' · próxima: '+esc(nx.t):'')+'</span></div><button class="sm sec" data-pgo="'+esc(p.id)+'">Abrir</button></div>'}).join('')+'</section>';
 }
 
 /* ---------- IA do exercício ---------- */

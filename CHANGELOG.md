@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Novo visual** ("estúdio calmo"): fundo claro neutro, verde-petróleo para ação, âmbar só para o que está vencendo, títulos em Space Grotesk. Funciona no tema claro e no escuro.
+  - Navegação numa **barra lateral** com Hoje, Assuntos, Histórico, Assistente e a lista dos seus assuntos com as revisões de cada um; no celular ela vira uma barra embaixo.
+  - **Hoje** reorganizado: cartão "Sessão de hoje" com o progresso do dia e um botão para começar, fila do dia com prazos, previsão de revisões dos próximos 7 dias e progresso por assunto.
+  - **Roadmap** do assunto em cartões por módulo.
+  - **Exercício**: enunciado e resposta na coluna principal e a IA do exercício fixa à direita.
 - **Assistente de IA**: caixa na tela Hoje e janela flutuante em qualquer tela (botão "Assistente" ou Ctrl+K). Você escreve o pedido ("quero estudar arquitetura de software com exercícios práticos de projetar sistemas") e a IA executa usando as ferramentas da plataforma: listar e detalhar assuntos, criar assunto com roadmap, ajustar objetivo e preferências, acrescentar itens, ver o que vence hoje, iniciar exercício, buscar materiais, analisar progresso, abrir páginas e pedir um livro. Mostra os passos ao vivo, tem botão Parar e termina com botões de atalho. Não apaga nada.
 - **Projetos por assunto** (aba "Projetos"): a IA recomenda 3 projetos práticos (pequeno, médio e de portfólio) com base no objetivo, no roadmap, no que você já domina, nos pontos fracos recentes, nas preferências e nos livros do assunto, com um campo opcional "o que você quer construir". Cada projeto traz por que combina com você, itens do roadmap que pratica, entregáveis, etapas, stack sugerida, critérios de qualidade e desafios extras.
 - Projetos têm status (sugerido, em andamento, concluído, descartado), etapas para marcar e **revisão da IA**: cole o que fez (texto, código, decisões, diagramas Mermaid) e a IA dá feedback, próximos passos e marca as etapas que o envio mostra como feitas.
