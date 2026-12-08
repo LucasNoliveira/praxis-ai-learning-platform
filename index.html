@@ -40,7 +40,7 @@ input,select,textarea{font:inherit;font-size:16px;border:1.5px solid var(--line)
 .live i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:560px){.brand{display:none}.live span{display:none}}
 </style>
-<header class="top side" id="top"><a class="brand" href="#inicio" aria-label="praxis, ir para Hoje"><svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M22 52V26a12 12 0 1 1 12 12h-3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 33l-5 5 5 5" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>praxis</span></a><nav class="nav" aria-label="Principal"><a href="#inicio" data-r="inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Hoje</span><span class="badge" id="navDue" hidden></span></a><a href="#assuntos" data-r="assuntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Assuntos</span></a><a href="#projetos" data-r="projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Projetos</span></a><a href="#historico" data-r="historico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></a><button class="abtn navai" data-asst><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Assistente</span><kbd>Ctrl K</kbd></button></nav><div class="sideh" id="sideH">Assuntos</div><div class="sidesubs" id="sideSubs"></div><div class="sidefoot"><a class="live" id="live" href="#exercicio" hidden><i></i><span>Exercício em andamento</span></a><div class="theme" role="group" aria-label="Tema"><button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Tema automático" title="Automático (segue o sistema)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Tema claro" title="Claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Tema escuro" title="Escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
+<header class="top side" id="top"><a class="brand" href="#inicio" aria-label="praxis, ir para Hoje"><svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M22 52V26a12 12 0 1 1 12 12h-3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 33l-5 5 5 5" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>praxis</span></a><button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-controls="top" aria-label="Recolher barra lateral" title="Recolher barra lateral (Ctrl+\)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="chev" d="M15 10l-2 2 2 2"/></svg></button><nav class="nav" aria-label="Principal"><a href="#inicio" data-r="inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Hoje</span><span class="badge" id="navDue" hidden></span></a><a href="#assuntos" data-r="assuntos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Assuntos</span></a><a href="#projetos" data-r="projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Projetos</span></a><a href="#historico" data-r="historico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></a><button class="abtn navai" data-asst><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Assistente</span><kbd>Ctrl K</kbd></button></nav><div class="sideh" id="sideH">Assuntos</div><div class="sidesubs" id="sideSubs"></div><div class="sidefoot"><a class="live" id="live" href="#exercicio" hidden><i></i><span>Exercício em andamento</span></a><div class="theme" role="group" aria-label="Tema"><button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Tema automático" title="Automático (segue o sistema)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Tema claro" title="Claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Tema escuro" title="Escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
 
 <style>
 .page{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,14px) 80px}
@@ -427,6 +427,60 @@ html.amodal-open{overflow:hidden}
 .gmap .ch{flex-wrap:wrap;row-gap:2px}
 .gpgrid>*{min-width:0}
 </style>
+<style>
+/* barra lateral recolhível (só no computador) */
+#top.side,#app{transition:width .18s ease,margin-left .18s ease,padding .18s ease}
+@media (prefers-reduced-motion:reduce){#top.side,#app{transition:none}}
+.sidetog{position:absolute;top:24px;right:12px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--mut)}
+.sidetog:hover{background:var(--soft);color:var(--ink);filter:none}
+.sidetog:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (min-width:901px){
+ html.side-c #top.side{width:68px;padding:18px 10px 16px;overflow-x:hidden}
+ html.side-c #app{margin-left:68px}
+ html.side-c body.focus #app{margin-left:0}
+ html.side-c .side .brand{padding:2px 0 8px;justify-content:center}
+ html.side-c .side .brand>span{display:none}
+ html.side-c .sidetog{position:static;margin:0 auto 10px}
+ html.side-c .sidetog .chev{transform:rotate(180deg);transform-origin:14px 12px}
+ html.side-c .side .nav a,html.side-c .side .navai,html.side-c .sidesubs a{justify-content:center;padding:0;position:relative}
+ html.side-c .side .nav a>span:not(.badge),html.side-c .side .navai>span,html.side-c .sidesubs .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ html.side-c .side .navai kbd{display:none}
+ html.side-c .side .nav .badge{position:absolute;top:3px;right:6px;margin:0;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+ html.side-c .sideh{font-size:0;padding:14px 0 6px;margin:0 8px;border-bottom:1px solid var(--line)}
+ html.side-c .sidesubs{padding-top:6px}
+ html.side-c .sidesubs .sdot{width:10px;height:10px;min-width:10px}
+ html.side-c .sidesubs .n{position:absolute;top:4px;right:8px;font-size:10px;font-weight:600;color:var(--due)}
+ html.side-c .sidefoot .theme{flex-direction:column}
+ html.side-c .side .live{padding:0}
+ html.side-c .side .live span{display:none}
+}
+@media (max-width:900px){.sidetog{display:none}}
+
+/* projetos: controles */
+.seg2{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:10px;padding:3px;margin:0 0 14px}
+.seg2 button{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:13px;font-weight:500}
+.seg2 button:hover{color:var(--ink);filter:none}
+.seg2 button[aria-checked=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg2 .cn{margin-left:4px;font-size:12px;color:var(--mut);font-weight:500}
+.pfbar{margin:20px 0 0}.pfbar .seg2{margin:0}
+.gsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.pick{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:500}
+.pick:hover{border-color:var(--acc);filter:none}
+.pick[aria-pressed=true]{border-color:var(--acc);background:var(--accs);color:var(--acct);font-weight:600}
+.pick .ck{flex:none}
+.gsel .sm[aria-pressed=true] .sdot{box-shadow:none}
+#gpSaved.ok{color:var(--ok);font-weight:600}
+.gmap h2{margin:0}.gsub{margin:2px 0 14px}
+.prevwrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.prevwrap>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acct)}
+.prevwrap[open]>summary{margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+.proj.sk{display:grid;gap:10px}
+.proj.sk i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 0%,var(--line) 50%,var(--soft) 100%);background-size:200% 100%;animation:skm 1.2s linear infinite}
+.proj.sk i:first-child{width:45%;height:16px}.proj.sk i:nth-child(2){width:85%}.proj.sk i:nth-child(3){width:65%}
+@keyframes skm{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.proj.sk i{animation:none}}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -523,8 +577,8 @@ const scol=id=>{const i=subjects.findIndex(s=>s.id===id);return SCOL[(i<0?0:i)%S
 const sdot=id=>'<span class="sdot" style="background:'+scol(id)+'" aria-hidden="true"></span>';
 function sideSubs(r){
   const el=document.getElementById('sideSubs');if(!el)return;
-  const html=subjects.map(s=>{const d=dueOf(s.id).length;return '<a href="#a-'+esc(s.id)+'"'+(r==='a-'+s.id?' aria-current="page"':'')+'>'+sdot(s.id)+'<span class="nm">'+esc(s.name)+'</span>'+(d?'<span class="n">'+d+'</span>':'')+'</a>'}).join('')+
-    '<a class="add" href="#novo"'+(r==='novo'?' aria-current="page"':'')+'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo assunto</a>';
+  const html=subjects.map(s=>{const d=dueOf(s.id).length;return '<a href="#a-'+esc(s.id)+'" title="'+esc(s.name)+(d?' · '+d+' para revisar':'')+'"'+(r==='a-'+s.id?' aria-current="page"':'')+'>'+sdot(s.id)+'<span class="nm">'+esc(s.name)+'</span>'+(d?'<span class="n">'+d+'</span>':'')+'</a>'}).join('')+
+    '<a class="add" href="#novo" title="Novo assunto"'+(r==='novo'?' aria-current="page"':'')+'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nm">Novo assunto</span></a>';
   if(el.innerHTML!==html)el.innerHTML=html;
 }
 function pgHome(){
@@ -1382,12 +1436,11 @@ function projCard(p,open){
     (p.status!=='descartado'?'<button class="sm ghost" data-pst="'+esc(p.id)+'" data-v="descartado">Descartar</button>':'')+'</div></div>';
   const bar=ms.length&&p.status!=='sugerido'?'<div class="bar" style="margin-top:8px"><i class="b-rev" style="width:'+(100*nd/ms.length)+'%"></i></div>':'';
   const list=(t,a)=>a?.length?'<h4>'+t+'</h4><ul class="small">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
-  let body=(p.scope==='global'||route()==='projetos'?gpTags(p):'')+'<p class="small" style="margin:8px 0 0">'+esc(p.summary)+'</p>'+(its.length?'<div class="tiny mut" style="margin-top:6px">Pratica: '+esc(its.map(i=>i.name).join(', '))+'</div>':'');
-  if(open)body+=(p.why?'<p class="small"><b>Por que este projeto:</b> '+esc(p.why)+'</p>':'')+gpTargets(p)+list('Entregáveis',p.deliverables)+
-    (ms.length?'<h4>Etapas</h4><div class="pms">'+ms.map((m,i)=>'<label><input type="checkbox" data-pms="'+esc(p.id)+'" data-i="'+i+'"'+(m.done?' checked':'')+'><span>'+esc(m.t)+'</span></label>').join('')+'</div>':'')+
-    list('Stack sugerida',p.stack)+list('Como saber se ficou bom',p.criteria)+list('Desafios extras',p.stretch)+
+  let body=(p.scope==='global'||route()==='projetos'?gpTags(p):'')+'<p class="small" style="margin:8px 0 0">'+esc(p.summary)+'</p>'+(its.length&&!(open&&p.scope==='global')?'<div class="tiny mut" style="margin-top:6px">Pratica: '+esc(its.map(i=>i.name).join(', '))+'</div>':'');
+  if(open)body+=(p.why?'<p class="small"><b>Por que este projeto:</b> '+esc(p.why)+'</p>':'')+gpTargets(p)+    (ms.length?'<h4>Etapas</h4><div class="pms">'+ms.map((m,i)=>'<label><input type="checkbox" data-pms="'+esc(p.id)+'" data-i="'+i+'"'+(m.done?' checked':'')+'><span>'+esc(m.t)+'</span></label>').join('')+'</div>':'')+
+    '<div class="pgrid">'+[list('Entregáveis',p.deliverables),list('Stack sugerida',p.stack),list('Como saber se ficou bom',p.criteria),list('Desafios extras',p.stretch)].filter(Boolean).map(x=>'<div>'+x+'</div>').join('')+'</div>'+
     ((p.reviews||[]).length?'<h4>Revisões da IA</h4>'+p.reviews.slice().reverse().map((r,i)=>'<details class="prev"'+(i===0?' open':'')+'><summary class="small">'+esc(fmtD(r.date.slice(0,10)))+'</summary><p class="small" style="white-space:pre-wrap">'+esc(r.feedback)+'</p>'+(r.next?.length?'<ul class="small">'+r.next.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<details><summary class="tiny">Ver o que você enviou</summary><pre class="small" style="white-space:pre-wrap">'+esc(r.input)+'</pre><div class="dgms pdg" data-pid="'+esc(p.id)+'" data-ri="'+(p.reviews.length-1-i)+'" hidden></div></details></details>').join(''):'')+
-    (p.status!=='descartado'?'<h4>Pedir revisão</h4><form class="prevf" data-prf="'+esc(p.id)+'"><textarea name="t" class="code" rows="5" placeholder="Descreva o que você fez, cole trechos de código, decisões de arquitetura ou um diagrama em ```mermaid. A IA não abre links: cole o conteúdo." aria-label="Envio para revisão"'+(projBusy?' disabled':'')+'></textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button'+(sample&&!projBusy?'':' disabled')+'>'+(projBusy?'Revisando…':'Pedir revisão da IA')+'</button><span class="tiny mut">A IA marca as etapas que o envio mostra como feitas.</span></div></form>':'');
+    (p.status!=='descartado'?(p.status==='sugerido'?'<details class="prevwrap"><summary>Já começou? Peça uma revisão da IA</summary>':'<h4>Pedir revisão</h4>')+'<form class="prevf" data-prf="'+esc(p.id)+'"><textarea name="t" class="code" rows="5" placeholder="Descreva o que você fez, cole trechos de código, decisões de arquitetura ou um diagrama em ```mermaid. A IA não abre links: cole o conteúdo." aria-label="Envio para revisão"'+(projBusy?' disabled':'')+'></textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button'+(sample&&!projBusy?'':' disabled')+'>'+(projBusy?'Revisando…':'Pedir revisão da IA')+'</button><span class="tiny mut">A IA marca as etapas que o envio mostra como feitas.</span></div></form>'+(p.status==='sugerido'?'</details>':''):'');
   return '<article class="proj'+(p.status==='descartado'?' seen':'')+'">'+head+bar+body+'</article>';
 }
 function pgProjects(s){
@@ -1397,7 +1450,7 @@ function pgProjects(s){
   '<label class="small" for="projFocus" style="display:block;margin-bottom:6px">O que você quer construir? (opcional)</label><input id="projFocus" placeholder="Ex.: algo para o portfólio, com fila de mensagens; ou um sistema de reservas" style="margin-bottom:10px">'+
   '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button data-psug="'+esc(s.id)+'"'+(sample&&!busy&&itemsOf(s.id).length?'':' disabled')+'>'+(run?'Pensando em projetos…':'Sugerir projetos')+'</button><span class="mut small">'+esc(run?projMsg[s.id]||'':projMsg[s.id]||'')+'</span></div>'+
   (projErr[s.id]?'<p class="msg err">'+esc(projErr[s.id])+'</p>':'')+'</div>'+
-  '<div class="chips" role="group" aria-label="Filtro de projetos">'+['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>'<button class="sm '+(f===k?'':'sec')+'" data-pf="'+k+'">'+PST[k]+' ('+cnt(k)+')</button>').join('')+'</div>'+
+  '<div class="pfbar">'+segHTML('Filtro de projetos',['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>[k,PST[k]+' <span class="cn">'+cnt(k)+'</span>']),f,'data-pf')+'</div>'+
   (list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen[s.id]===p.id)).join('')+'</div>':
   '<div class="card empty" style="margin-top:14px"><h2>'+(all.length?'Nada aqui':'Nenhum projeto ainda')+'</h2><p class="mut">'+(all.length?'Troque o filtro acima.':'Peça sugestões: a IA monta projetos que juntam vários itens do roadmap num trabalho de verdade.')+'</p></div>');
 }
@@ -1410,6 +1463,7 @@ function projHome(){
     return '<div class="lrow"><div><b>'+esc(p.title)+'</b><span class="mut small">'+esc(pSubjName(p))+' · '+pDone(p)+'/'+ms.length+' etapas'+(nx?' · próxima: '+esc(nx.t):'')+'</span></div><button class="sm sec" data-pgo="'+esc(p.id)+'">Abrir</button></div>'}).join('')+'</section>';
 }
 
+const segHTML=(label,opts,cur,attr)=>'<div class="seg2" role="radiogroup" aria-label="'+esc(label)+'">'+opts.map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(cur===k)+'" '+attr+'="'+esc(k)+'">'+l+'</button>').join('')+'</div>';
 /* ---------- projetos globais ---------- */
 const GP='_global';
 let profile={priorities:'',limits:''},gpSel=null,gpSize='auto';
@@ -1440,7 +1494,7 @@ function gpSaveProfile(){
   const pr=document.querySelector('#gpPri')?.value,li=document.querySelector('#gpLim')?.value;const u={};
   if(pr!=null&&pr.trim()!==(profile.priorities||''))u.priorities=pr.trim().slice(0,1500);
   if(li!=null&&li.trim()!==(profile.limits||''))u.limits=li.trim().slice(0,1500);
-  if(!Object.keys(u).length)return;Object.assign(profile,u);db.doc('settings/profile').set({...profile}).catch(()=>{});
+  if(!Object.keys(u).length)return;Object.assign(profile,u);db.doc('settings/profile').set({...profile}).then(()=>{const el=document.querySelector('#gpSaved');if(el){el.textContent='Salvo.';el.classList.add('ok');setTimeout(()=>{const e2=document.querySelector('#gpSaved');if(e2){e2.textContent='Ficam salvos e valem para as próximas sugestões.';e2.classList.remove('ok')}},2200)}}).catch(()=>{});
 }
 async function gpPropose(focusIn){
   if(!sample)return {error:'A IA não está disponível.'};if(busy)return {error:'A plataforma está ocupada com outra tarefa. Tente de novo em instantes.'};
@@ -1495,9 +1549,9 @@ function gpMapHTML(maps){
   if(!maps.length)return '';
   const row=m=>{const w=m.weak.slice(0,4).map(x=>x.i.name),g=m.strong.slice(0,3).map(x=>x.i.name);
     return '<div class="grow"><div class="gh"><a href="#a-'+esc(m.sid)+'">'+sdot(m.sid)+esc(m.s.name)+'</a><span class="glv '+m.level+'">'+GLV[m.level]+'</span></div>'+
-    '<div class="bar"><i class="b-rev" style="width:'+m.dom+'%"></i></div><div class="tiny mut">'+m.dom+'% de domínio · '+m.rev+'/'+m.n+' itens'+(m.ga!=null?' · nota média '+m.ga.toFixed(1).replace('.',','):'')+'</div>'+
+    '<div class="bar" role="img" aria-label="'+m.dom+'% de domínio"><i class="b-rev" style="width:'+m.dom+'%"></i></div><div class="tiny mut">'+m.dom+'% de domínio · '+m.rev+'/'+m.n+' itens'+(m.ga!=null?' · nota média '+m.ga.toFixed(1).replace('.',','):'')+'</div>'+
     (g.length?'<div class="tiny"><b class="gok">Fortes:</b> '+esc(g.join(', '))+'</div>':'')+(w.length?'<div class="tiny"><b class="gbad">Fracos:</b> '+esc(w.join(', '))+(m.weak.length>4?' e mais '+(m.weak.length-4):'')+'</div>':'')+'</div>'};
-  return '<section class="card gmap"><div class="ch"><h2>Seu mapa</h2><span class="tiny mut">o que a IA enxerga, a partir das suas notas e falhas</span></div><div class="grows">'+maps.map(row).join('')+'</div>'+
+  return '<section class="card gmap"><h2>Seu mapa</h2><p class="tiny mut gsub">O que a IA enxerga, a partir das suas notas e falhas.</p><div class="grows">'+maps.map(row).join('')+'</div>'+
     (profile.diag?.text?'<p class="small gdiag"><b>Leitura da IA</b> <span class="mut">('+esc(fmtD(profile.diag.date))+')</span><br>'+esc(profile.diag.text)+'</p>':'')+'</section>';
 }
 function pgGP(){
@@ -1505,18 +1559,18 @@ function pgGP(){
   const list0=projects.filter(p=>p.scope==='global'||subj(p.subject)).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
   const f=projFilter._all||(list0.some(p=>p.status==='andamento')?'andamento':'sugerido'),cnt=k=>list0.filter(p=>p.status===k).length,list=list0.filter(p=>p.status===f);
   const form='<section class="card matsearch gform"><div class="ch" style="margin-bottom:8px"><h2>Projeto integrador</h2></div><p class="small mut" style="margin:0 0 12px">A IA cruza os assuntos que você escolher, mira nos seus pontos fracos e usa os fortes como base, dentro das suas prioridades e limitações.</p>'+
-    (all.length?'<div class="small" style="margin-bottom:6px"><b>Assuntos</b></div><div class="chips gsel" role="group" aria-label="Assuntos do projeto">'+all.map(x=>'<button type="button" class="sm '+(sel.has(x)?'':'sec')+'" data-gpsub="'+esc(x)+'" aria-pressed="'+sel.has(x)+'">'+sdot(x)+esc(subj(x).name)+'</button>').join('')+'</div>':'<p class="small mut">Crie um assunto com itens para começar.</p>')+
+    (all.length?'<div class="small" style="margin-bottom:6px"><b>Assuntos</b> <span class="mut">'+sel.size+' de '+all.length+'</span></div><div class="gsel" role="group" aria-label="Assuntos do projeto">'+all.map(x=>'<button type="button" class="pick" data-gpsub="'+esc(x)+'" aria-pressed="'+sel.has(x)+'">'+(sel.has(x)?'<svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>':sdot(x))+esc(subj(x).name)+'</button>').join('')+'</div>':'<p class="small mut">Crie um assunto com itens para começar.</p>')+
     '<div class="g2"><div><label class="small" for="gpPri"><b>O que é prioridade agora?</b></label><textarea id="gpPri" rows="3" placeholder="Ex.: preciso melhorar CI/CD e arquitetura para a vaga que quero; Docker já está ok">'+esc(profile.priorities||'')+'</textarea></div>'+
     '<div><label class="small" for="gpLim"><b>Limitações e contexto</b></label><textarea id="gpLim" rows="3" placeholder="Ex.: umas 6 h por semana, Windows, sem gastar com cloud, já uso GitHub">'+esc(profile.limits||'')+'</textarea></div></div>'+
-    '<span class="tiny mut" style="display:block;margin:-2px 0 10px">Ficam salvos e valem para as próximas sugestões.</span>'+
+    '<span class="tiny mut" id="gpSaved" role="status" style="display:block;margin:-2px 0 14px">Ficam salvos e valem para as próximas sugestões.</span>'+
     '<label class="small" for="gpFocus" style="display:block;margin-bottom:6px"><b>Algo específico?</b> <span class="mut">(opcional)</span></label><input id="gpFocus" placeholder="Ex.: uma API com deploy automático; algo que eu possa mostrar em entrevista" style="margin-bottom:10px">'+
-    '<div class="chips" role="group" aria-label="Tamanho" style="margin:0 0 12px">'+GSZ.map(([k,l])=>'<button type="button" class="sm '+(gpSize===k?'':'sec')+'" data-gpsz="'+k+'" aria-pressed="'+(gpSize===k)+'">'+l+'</button>').join('')+'</div>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button data-gpgo'+(sample&&!busy&&sel.size?'':' disabled')+'>'+(run?'Cruzando seus assuntos…':'Sugerir projetos')+'</button><span class="mut small">'+esc(projMsg[GP]||'')+'</span></div>'+
+    '<div class="small" style="margin-bottom:6px"><b>Tamanho</b></div>'+segHTML('Tamanho',GSZ,gpSize,'data-gpsz')+
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button data-gpgo'+(sample&&!busy&&sel.size?'':' disabled')+'>'+(run?'Cruzando seus assuntos…':'Sugerir projetos')+'</button><span class="mut small" role="status">'+esc(run?'Leva uns 30 segundos.':projMsg[GP]||(!sample?'A IA não está disponível aqui.':!sel.size?'Escolha pelo menos um assunto.':''))+'</span></div>'+
     (projErr[GP]?'<p class="msg err">'+esc(projErr[GP])+'</p>':'')+'</section>';
   return '<div class="page"><div class="ph"><div><h1>Projetos</h1><p class="mut" style="margin:4px 0 0">Todos os seus projetos, e projetos que juntam vários assuntos.</p></div></div>'+
     '<div class="gpgrid">'+form+gpMapHTML(maps)+'</div>'+
-    '<div class="chips" role="group" aria-label="Filtro de projetos">'+['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>'<button class="sm '+(f===k?'':'sec')+'" data-pf="'+k+'">'+PST[k]+' ('+cnt(k)+')</button>').join('')+'</div>'+
-    (list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen._all===p.id)).join('')+'</div>':
+    '<div class="pfbar">'+segHTML('Filtro de projetos',['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>[k,PST[k]+' <span class="cn">'+cnt(k)+'</span>']),f,'data-pf')+'</div>'+
+    (run?'<div class="projs"><div class="proj sk" aria-hidden="true"><i></i><i></i><i></i></div></div>':'')+(list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen._all===p.id)).join('')+'</div>':run?'':
     '<div class="card empty" style="margin-top:14px"><h2>'+(list0.length?'Nada aqui':'Nenhum projeto ainda')+'</h2><p class="mut">'+(list0.length?'Troque o filtro acima.':'Peça sugestões acima: a IA monta projetos que juntam seus assuntos e miram no que você mais precisa melhorar.')+'</p></div>')+'</div>';
 }
 
@@ -2225,6 +2279,20 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='exFocus'){exU(e.target.dataset.exsid).focus=e.target.value}});
 document.addEventListener('keydown',e=>{if(e.target.id==='exFocus'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();expandPropose(e.target.dataset.exsid)}});
+
+/* ---------- barra lateral recolhível ---------- */
+const SIDE_KEY='praxis-side';
+function setSide(c,save){
+  document.documentElement.classList.toggle('side-c',!!c);
+  const b=document.getElementById('sideTog');
+  if(b){const l=c?'Expandir barra lateral':'Recolher barra lateral';b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',l);b.title=l+' (Ctrl+\\)'}
+  // no modo recolhido, cada atalho mostra o nome ao passar o mouse
+  document.querySelectorAll('#top .nav a,#top .navai').forEach(a=>{const t=a.querySelector('span')?.textContent||'';if(c)a.title=t;else a.removeAttribute('title')});
+  if(save)try{localStorage.setItem(SIDE_KEY,c?'1':'0')}catch(e){}
+}
+try{setSide(localStorage.getItem(SIDE_KEY)==='1',false)}catch(e){setSide(false,false)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sideTog')){e.preventDefault();setSide(!document.documentElement.classList.contains('side-c'),true)}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='\\'){e.preventDefault();setSide(!document.documentElement.classList.contains('side-c'),true)}});
 
 }
 </script>

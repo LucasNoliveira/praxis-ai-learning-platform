@@ -87,6 +87,7 @@ A produção ainda não tem `host:playground`. Ele entra no lançamento da 1.2.0
 
 ### Telas
 - **Hoje:** saudação, cartão "Sessão de hoje" com anel de progresso do dia (feitos / feitos + vencendo) e botão que começa pelo assunto com mais revisões. Também tem a caixa do assistente, a "Fila de hoje" (revisões por assunto e próximos itens para aprender), a previsão de revisões dos próximos 7 dias, o progresso por assunto e os projetos em andamento.
+- **Barra lateral:** no computador, recolhível para uma coluna de ícones (botão ao lado do logo ou Ctrl+\\; salvo em `localStorage` na chave `praxis-side`). No celular vira a barra de baixo.
 - **Projetos (global):** formulário "Projeto integrador" (assuntos, prioridades, limitações, pedido, tamanho), "Seu mapa" com domínio, nível, pontos fortes e fracos de cada assunto e a última leitura da IA, e a lista de todos os projetos (globais e por assunto) com filtro de status.
 - **Assuntos:** cartões com objetivo, barra de progresso e revisões vencendo.
 - **Página do assunto:** objetivo, preferências de exercício, barra "Peça algo à IA sobre…", números (dominados, aprendendo, a começar) e abas **Roadmap**, **Materiais**, **Projetos**, **Laboratórios** e **Livros de referência**. O roadmap mostra cartões por módulo, com status, histórico de notas e próxima revisão. O menu "···" de cada item tem: Já sei, Criar laboratório, Materiais sobre o item e Remover.

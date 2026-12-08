@@ -5,6 +5,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Barra lateral recolhível** (computador): o botão ao lado do logo, ou Ctrl+\\, recolhe a barra para uma coluna de ícones. Os assuntos viram pontos coloridos com o número de revisões, e o nome aparece ao passar o mouse. A escolha fica salva neste navegador.
+- **Projetos, ajustes de UI/UX**:
+  - O filtro de status e o tamanho viraram controles segmentados (escolha única), separados visualmente dos botões de ação.
+  - A escolha de assuntos mostra um check e o contador "3 de 3", em vez de parecer um botão principal.
+  - Prioridades e limitações confirmam "Salvo" ao sair do campo.
+  - O botão "Sugerir projetos" diz por que está desabilitado; enquanto a IA trabalha, aparece um esqueleto de cartão e "Leva uns 30 segundos".
+  - No cartão aberto, as etapas vêm logo depois do que o projeto fortalece; entregáveis, stack, critérios e desafios ficam numa grade; em projeto ainda sugerido, "Pedir revisão" fica recolhido; "Pratica" some no integrador aberto, porque repetiria "fortalece" e "base".
 - **Projetos globais** (nova aba "Projetos" na barra lateral): a IA cruza todos os seus assuntos e sugere **projetos integradores** que atacam seus pontos fracos usando os fortes como base (ex.: fraco em CI/CD e arquitetura, forte em Docker → um projeto em que o Docker sustenta e a energia vai para o pipeline e o desenho).
   - **Seu mapa**: para cada assunto, domínio, nota média recente, nível (forte, em construção, fraco, não começado), pontos fortes e fracos, calculados pelas notas, falhas e facilidade de cada item. É exatamente o que a IA recebe. A "Leitura da IA" resume o que ela viu e o que priorizar.
   - Você escolhe os assuntos, escreve as **prioridades** e as **limitações** (tempo, máquina, custo), que ficam salvas para as próximas sugestões, e o tamanho (variados, fim de semana, algumas semanas, portfólio).
