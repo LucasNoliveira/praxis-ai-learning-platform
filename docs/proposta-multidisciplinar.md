@@ -4,6 +4,47 @@ Investigação de 8 de dezembro de 2026. O objetivo é que a praxis sirva para h
 
 ---
 
+> **Status:** ideia para o futuro, sem data. Não é o foco agora.
+
+## 0. Decisão de 8/12/2026: blocos combinados pela IA, não perfis fixos
+
+A meta é poder criar **qualquer** assunto (química, teologia, mecânica, música, hardware, JavaScript, sistemas distribuídos…) sem prever cada área. Em vez dos perfis fixos descritos na seção 4.1, a plataforma terá **blocos de prática**, e a IA monta uma **receita do assunto** quando ele é criado:
+
+- **Tipos de exercício**, escolhidos de um catálogo: explicar, resolver problema, código, comparar, analisar texto ou fonte, ordenar etapas, desenhar diagrama, traduzir, cálculo…
+- **Ferramentas ligadas:** editor de código, rodar JavaScript na página, fórmulas (KaTeX), partitura e som (abcjs + áudio), linha do tempo, imagens com oclusão, voz (tts e ditado), laboratório.
+- **Quanto de memorização**, ou seja, a quantidade de cartões por item.
+
+O aluno vê a receita e pode ajustá-la, como já faz com as preferências.
+
+| Assunto | Receita provável |
+|---|---|
+| JavaScript | A de hoje, mais rodar o código na página |
+| Sistemas distribuídos | A de hoje: diagramas, projetar, laboratórios |
+| Hardware | Diagramas de componentes, explicar funcionamento, cartões de termos, problemas |
+| Mecânica | Fórmulas, problemas com cálculo, diagramas de forças |
+| Química | Fórmulas e equações, estequiometria, cartões de nomenclatura, mecanismos como etapas |
+| Teologia | Análise de textos e fontes, comparar tradições, argumentar, cartões de conceitos |
+| Música | Partitura na tela, tocar som para treinar o ouvido, cartões de teoria |
+
+### Regras para não estragar o que existe
+
+1. A plataforma atual vira a receita **"tecnologia"**, **idêntica** à de hoje: mesmos prompts e mesmas telas. Todo assunto existente recebe essa receita automaticamente.
+2. Só **adições** nos dados, sem migração.
+3. **Testes no repositório antes de mexer**, incluindo um teste de que um assunto de tecnologia gera exatamente o mesmo prompt de antes.
+4. Tudo passa pelo artefato de **teste**; a produção só recebe com aprovação e backup.
+5. **Um bloco por vez**, desligado por padrão nos assuntos antigos.
+
+### Ordem
+
+1. **Fundação, sem mudança visível:** testes no repositório e divisão do `index.html` em arquivos.
+2. **Receita do assunto**, com a atual virando "tecnologia", e os primeiros exercícios genéricos (analisar texto, resolver problema, comparar).
+3. **Blocos de maior alcance:** fórmulas, cartões com FSRS e rodar JavaScript.
+4. **Blocos específicos**, conforme a necessidade: partitura e som, imagens, voz, linha do tempo, notas.
+
+O resto deste documento continua valendo nas partes técnicas: cartões, FSRS, voz, imagens, notas, dados e riscos. Onde ele fala em "perfis", leia "receitas montadas a partir dos blocos".
+
+---
+
 ## 1. Resumo
 
 A plataforma foi feita em torno de uma unidade de prática: **um item do roadmap → um exercício gerado pela IA, de 5 a 20 minutos, corrigido pela IA**. Isso funciona bem para habilidades (programar, projetar sistemas, resolver problemas), mas tem três limites para outras áreas:
