@@ -100,7 +100,7 @@ Materiais recomendados. `id` = hash do assunto com a URL (ou com o título, se n
 | created | ISO | |
 
 ### `projects/<id>`
-Projetos práticos de um assunto. `id` = hash do assunto com o título.
+Projetos práticos de um assunto ou globais (integradores). `id` = hash do assunto (ou `_global`) com o título.
 
 | Campo | Tipo | Notas |
 |---|---|---|
@@ -113,6 +113,20 @@ Projetos práticos de um assunto. `id` = hash do assunto com o título.
 | focus | string | pedido do aluno ao gerar |
 | reviews | array (até 10) | `[{date, input, feedback, next[]}]` |
 | created, started, finished | ISO | |
+| scope | `global` | só em projetos integradores; nesses, `subject` = `_global` |
+| subjects | string[] | assuntos que o projeto integrador junta |
+| targets | array | `[{id, how}]`: pontos fracos que o projeto fortalece e o que exige de cada um |
+| base | string[] | itens fortes usados como apoio |
+| priorities, limits | string | prioridades e limitações do aluno no momento da sugestão |
+
+### `settings/profile`
+Perfil global do aluno para os projetos integradores.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| priorities | string | o que é prioridade agora |
+| limits | string | limitações e contexto (tempo, máquina, custo) |
+| diag | objeto | `{text, date}`: última leitura da IA sobre o mapa de habilidades |
 
 ### `labs/<id>`
 Laboratórios gravados na pasta playground do computador do aluno.

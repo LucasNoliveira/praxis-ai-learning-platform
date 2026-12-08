@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Projetos globais** (nova aba "Projetos" na barra lateral): a IA cruza todos os seus assuntos e sugere **projetos integradores** que atacam seus pontos fracos usando os fortes como base (ex.: fraco em CI/CD e arquitetura, forte em Docker → um projeto em que o Docker sustenta e a energia vai para o pipeline e o desenho).
+  - **Seu mapa**: para cada assunto, domínio, nota média recente, nível (forte, em construção, fraco, não começado), pontos fortes e fracos, calculados pelas notas, falhas e facilidade de cada item. É exatamente o que a IA recebe. A "Leitura da IA" resume o que ela viu e o que priorizar.
+  - Você escolhe os assuntos, escreve as **prioridades** e as **limitações** (tempo, máquina, custo), que ficam salvas para as próximas sugestões, e o tamanho (variados, fim de semana, algumas semanas, portfólio).
+  - Cada projeto mostra os assuntos que junta, "O que este projeto fortalece" (cada ponto fraco e o que o projeto exige dele) e "Usa como base". As etapas dão mais apoio onde você é fraco. A revisão da IA comenta o progresso nesses pontos fracos.
+  - A aba reúne também os projetos de cada assunto; a aba Projetos do assunto mostra os integradores que o incluem. O assistente sugere e lista projetos globais (ferramenta `projects` sem assunto).
 - **Expandir com IA** (botão no roadmap do assunto): você escolhe a direção (um tema específico, aprofundar, ampliar ou preencher lacunas) e, se quiser, descreve o que quer acrescentar ("otimização de queries"). A IA analisa o roadmap inteiro, o que você domina e seus pontos fracos, e devolve uma proposta: cada item com descrição, o motivo e de quais itens ele depende (novos ou existentes). Você marca o que entra; itens repetidos são descartados. Os itens adicionados aparecem marcados como "sugerido pela IA", com o motivo, até você começar a estudá-los.
   - O assistente usa o mesmo fluxo: ao pedir "quero aprender otimização de queries", ele mostra o botão "Ver proposta", que abre a proposta para você escolher.
 - A plataforma agora se chama **praxis** (do grego *práxis*, a prática), sempre em minúsculas: na barra lateral e no título da página.

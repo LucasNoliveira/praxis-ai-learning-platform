@@ -87,6 +87,7 @@ A produção ainda não tem `host:playground`. Ele entra no lançamento da 1.2.0
 
 ### Telas
 - **Hoje:** saudação, cartão "Sessão de hoje" com anel de progresso do dia (feitos / feitos + vencendo) e botão que começa pelo assunto com mais revisões. Também tem a caixa do assistente, a "Fila de hoje" (revisões por assunto e próximos itens para aprender), a previsão de revisões dos próximos 7 dias, o progresso por assunto e os projetos em andamento.
+- **Projetos (global):** formulário "Projeto integrador" (assuntos, prioridades, limitações, pedido, tamanho), "Seu mapa" com domínio, nível, pontos fortes e fracos de cada assunto e a última leitura da IA, e a lista de todos os projetos (globais e por assunto) com filtro de status.
 - **Assuntos:** cartões com objetivo, barra de progresso e revisões vencendo.
 - **Página do assunto:** objetivo, preferências de exercício, barra "Peça algo à IA sobre…", números (dominados, aprendendo, a começar) e abas **Roadmap**, **Materiais**, **Projetos**, **Laboratórios** e **Livros de referência**. O roadmap mostra cartões por módulo, com status, histórico de notas e próxima revisão. O menu "···" de cada item tem: Já sei, Criar laboratório, Materiais sobre o item e Remover.
 - **Exercício (modo foco):** tela cheia sem navegação, com "Sair" (salva o rascunho e pausa o cronômetro), título, cronômetro de tempo ativo e menu para descartar. O enunciado e a resposta ficam na coluna principal e a IA do exercício fica à direita. No rodapé: "Como foi?" (fácil, ok, difícil) e "Enviar para correção".
@@ -120,6 +121,8 @@ A página busca no **Exa** (documentação oficial, artigos, vídeos, livros, cu
 ### Projetos
 A IA recomenda 3 projetos (pequeno, médio e de portfólio) a partir do objetivo, do roadmap, do domínio, dos pontos fracos, das preferências e dos livros. Cada projeto tem entregáveis, etapas, stack, critérios e desafios extras. O status vai de sugerido a andamento, concluído ou descartado. A "revisão da IA" recebe o que o aluno fez e devolve feedback.
 
+**Projetos integradores (página Projetos):** a plataforma calcula um mapa de habilidades de todos os assuntos (função `skillMap`: domínio, nota média recente, falhas e facilidade de cada item → pontos fortes, fracos e nível do assunto). A IA recebe o mapa, as prioridades e as limitações do aluno e propõe projetos que unem assuntos, atacam de 2 a 4 pontos fracos e usam os fortes como base, com etapas mais guiadas onde o aluno é fraco.
+
 ### Laboratórios (funcionalidade mais recente)
 A IA monta um **projeto real na máquina do aluno**, em `C:\projects\personal\playground`, para usar ferramentas de verdade (Docker, IDE, testes). Os tipos são:
 - **Experimento:** viver o problema que o conceito resolve, lado a lado com a solução.
@@ -144,7 +147,8 @@ O detalhe completo está em `docs/dados.md`. Resumo das coleções:
 - `exercises/e<timestamp>`: subject, mode (`learn` | `review`), items, titulo, enunciado, schema_sql, resposta_referencia, criterios, minutos_esperados, status (`pending` | `submitted` | `graded` | `discarded`), source (`pagina` | `chat` | `lab`), elapsed, draft, answer `{text, code, lang, diagram}`, draftAnswer, solution, perceived, notas, finalGrades, changes, correta, feedback, resposta_sugerida, material, fonte, instructions, formato, linguagem, hints, chat, rewrites, revealed, aiEdits, qa, labId.
 - `chunks/<subjectId>--c<n>`: trechos de livro (até ~80 mil caracteres) com text, resumo e conceitos. São grandes: nunca assinar com `onSnapshot`.
 - `resources/<id>`: materiais recomendados (url, título, tipo, nível, por quê, itens, verified, status).
-- `projects/<id>`: projetos (milestones, status, reviews…).
+- `projects/<id>`: projetos (milestones, status, reviews…). Os integradores têm `scope: global`, `subject: _global`, subjects, targets e base.
+- `settings/profile`: prioridades, limitações e a última leitura da IA (projetos integradores).
 - `labs/<id>`: laboratórios (dir, files, commands, guide, reference, status `gravando` | `pronto` | `entregue`, pending com o conteúdo dos arquivos ainda não gravados, written com os já gravados, exerciseId).
 - `meta/sobre`: resumo das regras para o Claude seguir quando o pedido vem pelo chat.
 

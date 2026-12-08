@@ -21,6 +21,7 @@ It runs as a **Claude artifact**: a single page (`index.html`) with its own data
 - **Assistant (Ctrl+K).** Ask in plain language ("I want to study software architecture with hands-on system design exercises"). It acts through the platform's own tools, and anything that changes progress waits for your confirmation.
 - **Recommended materials.** Web search through the Exa connector. The AI picks the best links and explains why each one is worth it.
 - **Projects.** Three project ideas per subject (small, medium and portfolio), with milestones and AI review of what you built.
+- **Cross-subject projects.** A global Projects page maps your strengths and weak spots across every subject and suggests projects that combine them: your strong skills carry the project while it targets what you need to improve, within your stated priorities and limits.
 - **Labs.** The AI writes a real project to a folder on your computer through a local MCP server: an experiment, a guided mini-project with tests, or a legacy refactoring. When you hand it in, the AI reads your files and grades them.
 - **Reference books.** Attach a book to any subject. Exercises then draw on the relevant chapters.
 
