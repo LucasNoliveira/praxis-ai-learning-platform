@@ -8,7 +8,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | Campo | Tipo | Notas |
 |---|---|---|
 | name | string | |
-| icon | string? | nome de um ícone da lista `ICONS` (ex.: `database`, `box`); vazio = ponto colorido |
+| icon | string? | ícone geral da lista `ICONS` (ex.: `database`) ou logo de tecnologia com prefixo `si:` (ex.: `si:docker`, lista `TECH`); vazio = ponto colorido |
 | goal | string | objetivo descrito pelo usuário |
 | level | string | iniciante, básico, intermediário, avançado |
 | created | YYYY-MM-DD | |

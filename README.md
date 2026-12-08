@@ -92,3 +92,7 @@ ENVIRONMENTS.md           artifact ids, links and declared capabilities
 ```
 
 The docs inside `docs/` and the changelog are written in Portuguese.
+
+## Credits
+
+Technology logos come from [Simple Icons](https://simpleicons.org) (CC0 1.0). Each logo is a trademark of its owner, shown only to label a subject.
