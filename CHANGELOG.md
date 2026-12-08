@@ -39,6 +39,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Diagramas Mermaid**: blocos ```mermaid na resposta viram desenho ao vivo enquanto você escreve (botão "Inserir diagrama" com um modelo). A IA pede diagramas em exercícios de arquitetura, fluxos e modelagem, avalia a estrutura deles na correção e pode incluir diagrama na resposta sugerida. Diagramas também aparecem no resultado.
 
 ### Alterado
+- **Assistente revisado**:
+  - O texto da resposta ao vivo ficava quase invisível (branco sobre fundo claro); agora aparece normal.
+  - O botão de fechar (agora um X) não fica mais em cima de "Nova conversa".
+  - Negrito, itálico, listas e código nas respostas aparecem formatados, não com os símbolos.
+  - O título mostra o assunto aberto ("Assistente · Docker"), e as sugestões se adaptam a ele e aos seus assuntos.
+  - Os passos aparecem ao vivo durante a execução e, no fim, ficam recolhidos em "N passos" acima da resposta; passos internos não aparecem.
+  - Depois de um erro, "Tentar de novo" reenvia o pedido; a mensagem é amigável e o detalhe técnico fica recolhido.
+  - Tab não sai mais da janela, Esc e o X devolvem o foco ao botão que abriu, e a página de fundo não rola com o assistente aberto.
+  - No celular, o assistente ocupa a tela inteira, com o campo de texto embaixo.
+  - A caixa de texto cresce conforme você escreve.
 - O assistente parou de falhar com "invalid_request": ele oferecia 19 ferramentas ao Claude, que aceita no máximo 16. Ferramentas parecidas foram juntadas (o que vence hoje entra em list_subjects; sugerir e listar projetos viram projects; pedir um livro entra em open_page), sem perder nenhuma função, e a página respeita o limite que o Claude informar. A mensagem de erro agora mostra o detalhe.
 - O botão "Inserir diagrama" (Mermaid) saiu: diagramas agora são desenhados na aba Diagrama. Blocos ```mermaid no texto continuam virando desenho.
 - Criar assunto por objetivo usa a mesma rotina do assistente.

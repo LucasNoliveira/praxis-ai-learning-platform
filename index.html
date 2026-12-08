@@ -337,6 +337,44 @@ div.ch:hover{background:none}
 [hidden]{display:none!important}
 
 </style>
+<style>
+/* assistente v2 */
+html.amodal-open{overflow:hidden}
+.asth{align-items:center;margin-bottom:12px}
+.asth h2{font-size:20px;margin:0;min-width:0}
+.asth .actx{color:var(--mut);font-weight:500}
+.asth-act{display:flex;align-items:center;gap:4px;flex:none}
+.aclose{position:static;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--mut)}
+.aclose:hover{background:var(--soft);color:var(--ink)}
+.abox{padding:clamp(16px,2.4vw,22px)}
+.athread{gap:10px;align-content:start}
+.bub.md{white-space:normal;line-height:1.55}
+.bub.md p{margin:0 0 .55em}.bub.md p:last-child{margin-bottom:0}
+.bub.md ul,.bub.md ol{margin:.15em 0 .6em;padding-left:1.25em}.bub.md li{margin:.15em 0}.bub.md li:last-child{margin-bottom:0}
+.bub.md>*:last-child{margin-bottom:0}
+.bub code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:var(--card);border:1px solid var(--line);padding:0 5px;border-radius:5px}
+.bub.alive{color:var(--ink)}
+.athread .asteps{margin:0}
+.asum{font-size:13px;color:var(--mut);justify-self:start}
+.asum summary{cursor:pointer;padding:2px 0}
+.asum summary:hover{color:var(--ink)}
+.asum .asteps{margin:6px 0 2px;font-size:13px}
+.aerr{display:grid;gap:8px;justify-items:start;margin:0 0 10px}
+.aerr details{font-size:12px;color:var(--mut)}.aerr summary{cursor:pointer}
+.aerr code{display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.ain textarea{resize:none;min-height:46px;overflow-y:auto}
+.ahint{margin:8px 0 0}
+@media(max-width:600px){
+ .amodal{padding:0;place-items:stretch}
+ .abox{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none;padding:14px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+ .abox .asbody{flex:1;min-height:0;display:flex;flex-direction:column}
+ .abox .asst{flex:1;min-height:0;display:flex;flex-direction:column}
+ .abox .athread{flex:1;max-height:none;min-height:0}
+ .abox .ain{margin-top:auto}
+ .ahint{display:none}
+ .asth-act [data-anew]{padding:0 8px}
+}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1091,12 +1129,12 @@ function asstToolsAll(){
       async i=>{const p=String(i.purpose);const sid=p==='novo'?'':reqSid(i.subject_id);asst.actions.push({label:p==='novo'?'Escolher o livro':p==='capitulos'?'Escolher capítulos':'Escolher livro de referência',book:p,sid});return {ok:true}}),
   ];
 }
-const asstErr=e=>({rate_limited:'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.',not_granted:'O uso do Claude não foi permitido nesta página.',tools_unavailable:'Este app ainda não permite que a IA use as ferramentas da página.',prompt_too_large:'A conversa ficou grande demais. Clique em “Nova conversa”.',refused:'A IA recusou este pedido.',session_expired:'Sua sessão expirou. Entre de novo no Claude.'}[e?.code]||'Algo falhou ('+(e?.code||e?.message||e)+(e?.code&&e?.message?': '+String(e.message).slice(0,160):'')+'). Tente de novo.');
+const asstErr=e=>({rate_limited:'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.',not_granted:'O uso do Claude não foi permitido nesta página.',tools_unavailable:'Este app ainda não permite que a IA use as ferramentas da página.',prompt_too_large:'A conversa ficou grande demais. Clique em “Nova conversa”.',refused:'A IA recusou este pedido.',session_expired:'Sua sessão expirou. Entre de novo no Claude.'}[e?.code]||'Algo deu errado ao falar com o Claude. Tente de novo.');
 async function runAssistant(text){
   text=String(text||'').trim();if(!text||asst.running)return;
-  if(!sample){asst.err='A IA não está disponível nesta visualização.';renderAsst();return}
+  if(!sample){asst.err='A IA não está disponível nesta visualização.';asst.errDetail='';renderAsst();return}
   asst.turns.push({role:'user',content:text});asst.turns=asst.turns.slice(-12);
-  Object.assign(asst,{steps:[],actions:[],err:'',after:null,live:'',draft:'',running:true,ctl:new AbortController()});renderAsst();
+  Object.assign(asst,{steps:[],actions:[],err:'',errDetail:'',after:null,live:'',draft:'',running:true,ctl:new AbortController()});renderAsst();
   const input=[{role:'user',content:asstRules()+'\n\nA conversa com o aluno começa abaixo.'},...asst.turns];
   try{
     const lim=await sample.limits?.().catch(()=>null),max=lim?.tools?.maxCount||16;
@@ -1104,43 +1142,70 @@ async function runAssistant(text){
     asst.turns.push({role:'assistant',content:r.text});
   }catch(e){
     if(e?.code==='cancelled'){asst.turns.push({role:'assistant',content:(e.text?e.text+'\n\n':'')+'(Interrompido.)'})}
-    else{asst.err=asstErr(e);if(e?.text)asst.turns.push({role:'assistant',content:e.text})}
+    else{asst.err=asstErr(e);asst.errDetail=[e?.code,e?.message].filter(Boolean).join(': ').slice(0,300);if(e?.text)asst.turns.push({role:'assistant',content:e.text})}
   }
   asst.running=false;asst.live='';renderAsst();
   if(asst.after){const f=asst.after;asst.after=null;closeAsst();f()}
 }
-function asstPanel(){
-  const ex=['Quero estudar arquitetura de software com exercícios práticos de projetar sistemas','O que eu tenho para revisar hoje?','Busque materiais para me aprofundar em SQL','Como estou indo em SQL?'];
-  const thread=asst.turns.slice(-8).map((t,i,a)=>{const last=i===a.length-1&&t.role==='assistant';return '<div class="bub '+(t.role==='user'?'me':'ai')+'">'+esc(t.content)+'</div>'}).join('');
-  const steps=asst.steps.length?'<ul class="asteps" id="asSteps">'+stepsHTML()+'</ul>':'<ul class="asteps" id="asSteps" hidden></ul>';
-  return '<div class="asst"><div class="asth"><h2>Assistente</h2>'+(asst.turns.length&&!asst.running?'<button class="sm ghost" data-anew>Nova conversa</button>':'')+'</div>'+
-  (asst.toolsOk===false?'<p class="msg small">Este app do Claude ainda não permite que a IA use as ferramentas da página. Use os botões da plataforma ou peça pelo chat.</p>':'')+
-  '<div class="athread" id="asThread">'+thread+(asst.running?'<div class="bub ai live" id="asLive">'+(asst.live?esc(asst.live):'<span class="mut">Pensando…</span>')+'</div>':'')+'</div>'+steps+
-  (asst.err?'<p class="msg err small">'+esc(asst.err)+'</p>':'')+
-  (!asst.running&&asst.actions.length?'<div class="aacts">'+asst.actions.map((a,i)=>'<button class="sm'+(a.danger?' danger sec':'')+'" data-aact="'+i+'">'+esc(a.label)+'</button>').join('')+'</div>':'')+
-  '<form class="ain" id="asForm"><textarea id="asIn" rows="2" placeholder="O que você quer estudar ou fazer? Ex.: crie um assunto de Docker com exercícios práticos de deploy" aria-label="Pedido para o assistente"'+(asst.running?' disabled':'')+'>'+esc(asst.draft)+'</textarea>'+
-  (asst.running?'<button type="button" class="sec" data-astop>Parar</button>':'<button'+(sample&&asst.toolsOk!==false?'':' disabled')+'>Enviar</button>')+'</form>'+
-  (!asst.turns.length&&!asst.running?'<div class="achips">'+ex.map(t=>'<button type="button" class="sm sec" data-aex="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>':'')+
-  '<p class="tiny mut" style="margin:8px 0 0">Enter envia, Shift+Enter quebra linha. Abra de qualquer tela com Ctrl+K.</p></div>';
+function mdLite(t){
+  const inl=x=>x.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?!\w)/g,'$1<em>$2</em>');
+  let out='',list=null;
+  for(const l of esc(String(t||'')).split('\n')){
+    const m=l.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)$/);
+    if(m){const k=m[1]?'ol':'ul';if(list!==k){if(list)out+='</'+list+'>';out+='<'+k+'>';list=k}out+='<li>'+inl(m[2])+'</li>';continue}
+    if(list){out+='</'+list+'>';list=null}
+    if(l.trim())out+='<p>'+inl(l)+'</p>';
+  }
+  if(list)out+='</'+list+'>';return out;
 }
-const stepsHTML=()=>asst.steps.map(s=>'<li class="'+s.state+'">'+esc(s.label)+(s.state==='err'?' (falhou)':'')+'</li>').join('');
-function renderSteps(){const el=document.querySelector('#asSteps');if(el){el.hidden=!asst.steps.length;el.innerHTML=stepsHTML()}}
-function updLive(){const el=document.querySelector('#asLive');if(el)el.textContent=asst.live;const th=document.querySelector('#asThread');if(th)th.scrollTop=th.scrollHeight}
+const ASTEP_HIDE=['Preparando atalho'];
+const asVisSteps=()=>asst.steps.filter(s=>!ASTEP_HIDE.includes(s.label));
+function asstChips(){
+  const c=ctxSubject();
+  if(c)return ['O que eu tenho para revisar em '+c.name+'?','Onde eu mais erro em '+c.name+'?','Busque materiais para me aprofundar em '+c.name,'Sugira um projeto prático de '+c.name];
+  if(!subjects.length)return ['Quero estudar arquitetura de software com exercícios práticos de projetar sistemas','Quero aprender SQL do zero com exercícios de análise de dados','Crie um assunto de Docker focado em deploy'];
+  const top=[...subjects].sort((a,b)=>dueOf(b.id).length-dueOf(a.id).length)[0];
+  return ['O que eu tenho para revisar hoje?','Como estou indo em '+top.name+'?','Busque materiais para me aprofundar em '+top.name,'Quero estudar um assunto novo'];
+}
+function asstPanel(){
+  const c=ctxSubject(),vis=asVisSteps(),turns=asst.turns.slice(-8);
+  const lastAi=!asst.running&&turns.length&&turns[turns.length-1].role==='assistant'?turns.length-1:-1;
+  const sum=lastAi>=0&&vis.length?'<details class="asum"><summary>'+vis.length+(vis.length===1?' passo':' passos')+'</summary><ul class="asteps">'+vis.map(s=>'<li class="'+s.state+'">'+esc(s.label)+(s.state==='err'?' (falhou)':'')+'</li>').join('')+'</ul></details>':'';
+  const thread=turns.map((t,i)=>(i===lastAi?sum:'')+(t.role==='user'?'<div class="bub me">'+esc(t.content)+'</div>':'<div class="bub ai md">'+mdLite(t.content)+'</div>')).join('');
+  const live=asst.running?'<ul class="asteps" id="asSteps"'+(vis.length?'':' hidden')+'>'+stepsHTML()+'</ul><div class="bub ai md alive" id="asLive">'+(asst.live?mdLite(asst.live):'<span class="mut">Pensando…</span>')+'</div>':'';
+  const canRetry=asst.err&&!asst.running&&asst.turns.length&&asst.turns[asst.turns.length-1].role==='user';
+  const ph=c?'Peça algo sobre '+c.name+'…':'Peça algo: um assunto novo, o que revisar, materiais…';
+  return '<div class="asst"><div class="asth"><h2>Assistente'+(c?'<span class="actx"> · '+esc(c.name)+'</span>':'')+'</h2><div class="asth-act">'+
+    (asst.turns.length&&!asst.running?'<button class="sm ghost" data-anew>Nova conversa</button>':'')+
+    (asst.open?'<button class="ghost aclose" data-aclose aria-label="Fechar assistente" title="Fechar (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>':'')+'</div></div>'+
+  (asst.toolsOk===false?'<p class="msg small">Este app do Claude ainda não permite que a IA use as ferramentas da página. Use os botões da plataforma ou peça pelo chat.</p>':'')+
+  '<div class="athread" id="asThread" role="log" aria-live="polite" aria-busy="'+(asst.running?'true':'false')+'">'+thread+live+'</div>'+
+  (asst.err?'<div class="msg err small aerr"><span>'+esc(asst.err)+'</span>'+(asst.errDetail?'<details><summary>Detalhes</summary><code>'+esc(asst.errDetail)+'</code></details>':'')+(canRetry?'<button type="button" class="sm sec" data-aretry>Tentar de novo</button>':'')+'</div>':'')+
+  (!asst.running&&asst.actions.length?'<div class="aacts">'+asst.actions.map((a,i)=>'<button class="sm'+(a.danger?' danger sec':'')+'" data-aact="'+i+'">'+esc(a.label)+'</button>').join('')+'</div>':'')+
+  '<form class="ain" id="asForm"><textarea id="asIn" rows="1" placeholder="'+esc(ph)+'" aria-label="Pedido para o assistente"'+(asst.running?' disabled':'')+'>'+esc(asst.draft)+'</textarea>'+
+  (asst.running?'<button type="button" class="sec" data-astop>Parar</button>':'<button'+(sample&&asst.toolsOk!==false?'':' disabled')+'>Enviar</button>')+'</form>'+
+  (!asst.turns.length&&!asst.running?'<div class="achips">'+asstChips().map(t=>'<button type="button" class="sm sec" data-aex="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>':'')+
+  '<p class="tiny mut ahint">Enter envia · Shift+Enter quebra linha · Ctrl+K abre e fecha</p></div>';
+}
+function asFit(t){if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,200)+'px'}
+const stepsHTML=()=>asVisSteps().map(s=>'<li class="'+s.state+'">'+esc(s.label)+(s.state==='err'?' (falhou)':'')+'</li>').join('');
+function renderSteps(){const el=document.querySelector('#asSteps');if(el){el.hidden=!asVisSteps().length;el.innerHTML=stepsHTML()}}
+function updLive(){const el=document.querySelector('#asLive');if(el)el.innerHTML=mdLite(asst.live)||'<span class="mut">Pensando…</span>';const th=document.querySelector('#asThread');if(th)th.scrollTop=th.scrollHeight}
 const asstHome=()=>'<div id="asHome" class="card ashome">'+(asst.open?'<p class="mut small" style="margin:0">O assistente está aberto na janela flutuante.</p>':asstPanel())+'</div>';
 function renderAsst(){
   const had=document.activeElement?.id==='asIn';
   const box=asst.open?document.querySelector('#asModal .asbody'):document.querySelector('#asHome');
   if(!box)return;box.innerHTML=asstPanel();
   const th=box.querySelector('#asThread');if(th)th.scrollTop=th.scrollHeight;
-  const ta=box.querySelector('#asIn');if(ta&&(had||asst.open)&&!asst.running)ta.focus();
+  const ta=box.querySelector('#asIn');asFit(ta);if(ta&&(had||asst.open)&&!asst.running)ta.focus();
 }
 function openAsst(){
   if(route()==='inicio'&&!asst.open){document.querySelector('#asIn')?.focus();document.querySelector('#asHome')?.scrollIntoView({block:'nearest'});return}
-  asst.open=true;let m=document.querySelector('#asModal');
-  if(!m){m=document.createElement('div');m.id='asModal';m.className='amodal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Assistente');m.innerHTML='<div class="abox"><button class="sm ghost aclose" data-aclose aria-label="Fechar">Fechar</button><div class="asbody"></div></div>';document.body.appendChild(m)}
+  asst.prevFocus=document.activeElement;asst.open=true;document.documentElement.classList.add('amodal-open');let m=document.querySelector('#asModal');
+  if(!m){m=document.createElement('div');m.id='asModal';m.className='amodal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Assistente');m.innerHTML='<div class="abox"><div class="asbody"></div></div>';document.body.appendChild(m)}
   m.hidden=false;renderAsst();const h=document.querySelector('#asHome');if(h)h.innerHTML=asstHome().replace(/^<div[^>]*>|<\/div>$/g,'');
 }
-function closeAsst(){if(!asst.open)return;if(document.activeElement?.closest?.('#asModal'))document.activeElement.blur();asst.open=false;const m=document.querySelector('#asModal');if(m){m.hidden=true;m.querySelector('.asbody').innerHTML=''}render()}
+function closeAsst(){if(!asst.open)return;if(document.activeElement?.closest?.('#asModal'))document.activeElement.blur();asst.open=false;document.documentElement.classList.remove('amodal-open');const m=document.querySelector('#asModal');if(m){m.hidden=true;m.querySelector('.asbody').innerHTML=''}render();const pf=asst.prevFocus;asst.prevFocus=null;if(pf&&pf.isConnected&&pf!==document.body)pf.focus();else document.querySelector('.side [data-asst]')?.focus()}
 async function applyChanges(a){
   const {sid,rm=[],known=[],restart=[]}=a.apply;
   for(const id of known)if(itm(id))await db.doc('items/'+id).update({status:'revisao',mastery:100,interval:1,ease:2.5,due:addDays(today(),1)});
@@ -1885,6 +1950,17 @@ render();
   initMcp().then(initLabs);
   db.collection('exercises').orderBy('created','desc').limit(80).onSnapshot(s=>{exs=s.docs.map(d=>({id:d.id,...d.data()}));mark('e')},fail);
 })();
+document.addEventListener('keydown',e=>{
+  if(!asst.open||e.key!=='Tab')return;
+  const f=[...document.querySelectorAll('#asModal button:not([disabled]),#asModal textarea:not([disabled]),#asModal a[href],#asModal summary')].filter(x=>x.getClientRects().length);
+  if(!f.length)return;const a=f[0],z=f[f.length-1],cur=document.activeElement;
+  if(!cur||!cur.closest('#asModal')){e.preventDefault();a.focus()}
+  else if(e.shiftKey&&cur===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&cur===z){e.preventDefault();a.focus()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='asIn')asFit(e.target)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aretry]');if(!b)return;const t=asst.turns[asst.turns.length-1];if(t&&t.role==='user'){asst.turns.pop();asst.err='';asst.errDetail='';runAssistant(t.content)}});
+
 }
 </script>
 </body>
