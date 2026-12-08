@@ -496,6 +496,27 @@ html.amodal-open{overflow:hidden}
 <style>
 .g2{grid-template-columns:1fr!important;gap:4px}
 </style>
+<style>
+.gform{display:grid;gap:16px}
+.gform .gfh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gform h2{margin:0}.gform h2:focus{outline:none}
+.gintro{margin:-10px 0 0}
+.gfield{display:grid;gap:6px}
+.glab{font-size:14px;font-weight:600;color:var(--ink)}.glab .mut{font-weight:400}
+.gform textarea,.gform input{margin:0!important;padding:10px 12px!important;font-size:15px;min-height:0}
+.gform textarea{min-height:64px}
+.gform .seg2{margin:0;justify-self:start}
+.gsaved{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-8px}
+.gprof{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--soft);border-radius:10px;padding:12px 14px}
+.gprof dl{margin:0;display:grid;gap:8px;min-width:0}
+.gprof dt{font-size:12px;color:var(--mut);font-weight:600}
+.gprof dd{margin:2px 0 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.gact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px}
+.gnone{margin:18px 2px}
+.gprof .linkbtn,.gsaved .linkbtn{font-size:14px;font-weight:600;color:var(--acct);flex:none}
+.gnew{margin:0 0 -6px}
+.page .ph{gap:12px;flex-wrap:wrap}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1507,7 +1528,7 @@ function projHome(){
 const segHTML=(label,opts,cur,attr)=>'<div class="seg2" role="radiogroup" aria-label="'+esc(label)+'">'+opts.map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(cur===k)+'" '+attr+'="'+esc(k)+'">'+l+'</button>').join('')+'</div>';
 /* ---------- projetos globais ---------- */
 const GP='_global';
-let profile={priorities:'',limits:''},gpSel=null,gpSize='auto';
+let profile={priorities:'',limits:''},gpSel=null,gpSize='auto',gpOpen=false,gpEditProf=false;
 const pk=p=>{const r=route();return r==='projetos'?'_all':r.startsWith('a-')?r.slice(2):p.subject};
 const pSubjName=p=>p.scope==='global'?(p.subjects||[]).map(x=>subj(x)?.name).filter(Boolean).join(' + ')||'Vários assuntos':(subj(p.subject)?.name||'');
 const gpAll=()=>subjects.filter(s=>itemsOf(s.id).length).map(s=>s.id);
@@ -1575,7 +1596,7 @@ async function gpPropose(focusIn){
     }
     projMsg[GP]=added?plural(added,'projeto novo sugerido','projetos novos sugeridos')+'.':'A IA não trouxe nada novo desta vez. Tente outro pedido ou outras prioridades.';
   }catch(e){projErr[GP]=e?.code==='rate_limited'?'Você atingiu o limite de uso do Claude por agora. Tente mais tarde.':'Não deu para sugerir projetos: '+(e?.message||e?.code||e);projMsg[GP]=''}
-  busy=false;if(added)projFilter._all='sugerido';render();return {added,error:projErr[GP]||''};
+  busy=false;if(added){projFilter._all='sugerido';gpOpen=false;projOpen._all=null}render();return {added,error:projErr[GP]||''};
 }
 function gpTags(p){
   const ids=p.scope==='global'?(p.subjects||[]):[p.subject];
@@ -1599,20 +1620,29 @@ function pgGP(){
   const all=gpAll(),sel=new Set(gpSids()),run=busy==='gproj',maps=skillMap(all);
   const list0=projects.filter(p=>p.scope==='global'||subj(p.subject)).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
   const f=projFilter._all||(list0.some(p=>p.status==='andamento')?'andamento':'sugerido'),cnt=k=>list0.filter(p=>p.status===k).length,list=list0.filter(p=>p.status===f);
-  const form='<section class="card matsearch gform"><div class="ch" style="margin-bottom:8px"><h2>Projeto integrador</h2></div><p class="small mut" style="margin:0 0 12px">A IA cruza os assuntos que você escolher, mira nos seus pontos fracos e usa os fortes como base, dentro das suas prioridades e limitações.</p>'+
-    (all.length?'<div class="small" style="margin-bottom:6px"><b>Assuntos</b> <span class="mut">'+sel.size+' de '+all.length+'</span></div><div class="gsel" role="group" aria-label="Assuntos do projeto">'+all.map(x=>'<button type="button" class="pick" data-gpsub="'+esc(x)+'" aria-pressed="'+sel.has(x)+'">'+(sel.has(x)?'<svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>':sdot(x))+esc(subj(x).name)+'</button>').join('')+'</div>':'<p class="small mut">Crie um assunto com itens para começar.</p>')+
-    '<div class="g2"><div><label class="small" for="gpPri"><b>O que é prioridade agora?</b></label><textarea id="gpPri" rows="3" placeholder="Ex.: preciso melhorar CI/CD e arquitetura para a vaga que quero; Docker já está ok">'+esc(profile.priorities||'')+'</textarea></div>'+
-    '<div><label class="small" for="gpLim"><b>Limitações e contexto</b></label><textarea id="gpLim" rows="3" placeholder="Ex.: umas 6 h por semana, Windows, sem gastar com cloud, já uso GitHub">'+esc(profile.limits||'')+'</textarea></div></div>'+
-    '<span class="tiny mut" id="gpSaved" role="status" style="display:block;margin:-2px 0 14px">Ficam salvos e valem para as próximas sugestões.</span>'+
-    '<label class="small" for="gpFocus" style="display:block;margin-bottom:6px"><b>Algo específico?</b> <span class="mut">(opcional)</span></label><input id="gpFocus" placeholder="Ex.: uma API com deploy automático; algo que eu possa mostrar em entrevista" style="margin-bottom:10px">'+
-    '<div class="small" style="margin-bottom:6px"><b>Tamanho</b></div>'+segHTML('Tamanho',GSZ,gpSize,'data-gpsz')+
-    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button data-gpgo'+(sample&&!busy&&sel.size?'':' disabled')+'>'+(run?'Cruzando seus assuntos…':'Sugerir projetos')+'</button><span class="mut small" role="status">'+esc(run?'Leva uns 30 segundos.':projMsg[GP]||(!sample?'A IA não está disponível aqui.':!sel.size?'Escolha pelo menos um assunto.':''))+'</span></div>'+
+  // sem projetos, o gerador é o próprio estado vazio; com projetos, fica recolhido atrás de um botão
+  const open=!list0.length||gpOpen||run;
+  const hasProf=!!(profile.priorities||profile.limits),editP=gpEditProf||!hasProf;
+  const CK='<svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  const prof=editP?
+    '<div class="gfield"><label class="glab" for="gpPri">O que é prioridade agora?</label><textarea id="gpPri" rows="2" placeholder="Ex.: preciso melhorar CI/CD e arquitetura para a vaga que quero; Docker já está ok">'+esc(profile.priorities||'')+'</textarea></div>'+
+    '<div class="gfield"><label class="glab" for="gpLim">Limitações e contexto</label><textarea id="gpLim" rows="2" placeholder="Ex.: umas 6 h por semana, Windows, sem gastar com cloud, já uso GitHub">'+esc(profile.limits||'')+'</textarea></div>'+
+    '<div class="gsaved"><span class="tiny mut" id="gpSaved" role="status">Ficam salvos e valem para as próximas sugestões.</span>'+(hasProf?'<button type="button" class="linkbtn small" data-gpedit="0">Pronto</button>':'')+'</div>'
+   :'<div class="gprof"><dl><div><dt>Prioridade</dt><dd>'+esc(profile.priorities||'não definida')+'</dd></div><div><dt>Limitações</dt><dd>'+esc(profile.limits||'não definidas')+'</dd></div></dl><button type="button" class="linkbtn small" data-gpedit="1">Editar</button></div>';
+  const form='<section class="card gform" id="gpForm" aria-labelledby="gpTitle"><div class="gfh"><h2 id="gpTitle" tabindex="-1">'+(list0.length?'Novo projeto integrador':'Seu primeiro projeto integrador')+'</h2>'+(list0.length&&!run?'<button type="button" class="sm ghost" data-gpnew="0">Cancelar</button>':'')+'</div>'+
+    '<p class="small mut gintro">A IA cruza os assuntos escolhidos, mira nos seus pontos fracos e usa os fortes como base.</p>'+
+    (all.length?'<div class="gfield"><div class="glab">Assuntos <span class="mut">'+sel.size+' de '+all.length+'</span></div><div class="gsel" role="group" aria-label="Assuntos do projeto">'+all.map(x=>'<button type="button" class="pick" data-gpsub="'+esc(x)+'" aria-pressed="'+sel.has(x)+'">'+(sel.has(x)?CK:sdot(x))+esc(subj(x).name)+'</button>').join('')+'</div></div>':'<p class="small mut">Crie um assunto com itens para começar.</p>')+
+    prof+
+    '<div class="gfield"><label class="glab" for="gpFocus">Algo específico? <span class="mut">(opcional)</span></label><input id="gpFocus" placeholder="Ex.: uma API com deploy automático; algo para mostrar em entrevista"></div>'+
+    '<div class="gfield"><div class="glab">Tamanho</div>'+segHTML('Tamanho',GSZ,gpSize,'data-gpsz')+'</div>'+
+    '<div class="gact"><button data-gpgo'+(sample&&!busy&&sel.size?'':' disabled')+'>'+(run?'Cruzando seus assuntos…':'Sugerir projetos')+'</button><span class="mut small" role="status">'+esc(run?'Leva uns 30 segundos.':projMsg[GP]||(!sample?'A IA não está disponível aqui.':!sel.size?'Escolha pelo menos um assunto.':''))+'</span></div>'+
     (projErr[GP]?'<p class="msg err">'+esc(projErr[GP])+'</p>':'')+'</section>';
-  return '<div class="page"><div class="ph"><div><h1>Projetos</h1><p class="mut" style="margin:4px 0 0">Todos os seus projetos, e projetos que juntam vários assuntos.</p></div></div>'+
-    '<div class="gpgrid">'+form+gpMapHTML(maps)+'</div>'+
-    '<div class="pfbar">'+segHTML('Filtro de projetos',['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>[k,PST[k]+' <span class="cn">'+cnt(k)+'</span>']),f,'data-pf')+'</div>'+
-    (run?'<div class="projs"><div class="proj sk" aria-hidden="true"><i></i><i></i><i></i></div></div>':'')+(list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen._all===p.id)).join('')+'</div>':run?'':
-    '<div class="card empty" style="margin-top:14px"><h2>'+(list0.length?'Nada aqui':'Nenhum projeto ainda')+'</h2><p class="mut">'+(list0.length?'Troque o filtro acima.':'Peça sugestões acima: a IA monta projetos que juntam seus assuntos e miram no que você mais precisa melhorar.')+'</p></div>')+'</div>';
+  const sk=run?'<div class="projs"><div class="proj sk" aria-hidden="true"><i></i><i></i><i></i></div></div>':'';
+  return '<div class="page"><div class="ph"><div><h1>Projetos</h1><p class="mut" style="margin:4px 0 0">'+(list0.length?plural(list0.length,'projeto','projetos')+', de um assunto ou juntando vários.':'Projetos que juntam seus assuntos e miram no que você precisa melhorar.')+'</p></div>'+
+      (list0.length&&!open?'<button data-gpnew="1">Novo projeto integrador</button>':'')+'</div>'+
+    (open?'<div class="gpgrid">'+form+gpMapHTML(maps)+'</div>':'')+
+    (list0.length?(!open&&projMsg[GP]?'<p class="msg ok gnew" role="status">'+esc(projMsg[GP])+' Estão em Sugerido.</p>':'')+'<div class="pfbar">'+segHTML('Filtro de projetos',['andamento','sugerido','concluido','descartado'].filter(k=>k!=='descartado'||cnt(k)).map(k=>[k,PST[k]+' <span class="cn">'+cnt(k)+'</span>']),f,'data-pf')+'</div>'+sk+
+      (list.length?'<div class="projs">'+list.map(p=>projCard(p,projOpen._all===p.id)).join('')+'</div>':run?'':'<p class="mut small gnone">Nenhum projeto '+esc(PST[f].toLowerCase())+'.</p>'):sk)+'</div>';
 }
 
 /* ---------- IA do exercício ---------- */
@@ -2195,6 +2225,8 @@ document.addEventListener('click',async ev=>{
   if(d.psug){suggestProjects(d.psug);return}
   if(d.gpsub!=null){const all=gpAll();if(!gpSel)gpSel=new Set(all);if(gpSel.has(d.gpsub))gpSel.delete(d.gpsub);else gpSel.add(d.gpsub);render();return}
   if(d.gpgo!=null){gpPropose();return}
+  if(d.gpnew!=null){gpOpen=d.gpnew==='1';projErr[GP]='';projMsg[GP]='';render();if(gpOpen){const h=document.querySelector('#gpTitle');h?.scrollIntoView({block:'start',behavior:'smooth'});h?.focus({preventScroll:true})}return}
+  if(d.gpedit!=null){if(d.gpedit==='0')gpSaveProfile();gpEditProf=d.gpedit==='1';render();if(gpEditProf)document.querySelector('#gpPri')?.focus();return}
   if(d.gpsz){gpSize=d.gpsz;render();return}
   if(d.pf){const sid=route()==='projetos'?'_all':route().slice(2);projFilter[sid]=d.pf;projOpen[sid]=null;render();return}
   if(d.popen){const p=projects.find(x=>x.id===d.popen);if(!p)return;const k=pk(p);projOpen[k]=projOpen[k]===p.id?null:p.id;render();return}

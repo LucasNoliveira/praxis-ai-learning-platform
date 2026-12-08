@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Página Projetos reorganizada**: a lista de projetos vem primeiro; o gerador fica atrás do botão "Novo projeto integrador" (aberto sozinho só quando ainda não há projetos). Prioridades e limitações, depois de preenchidas, aparecem como um resumo com "Editar", em vez de duas caixas de texto grandes toda vez. Depois de sugerir, o painel fecha e um aviso diz quantos projetos novos chegaram. Sem projetos no filtro escolhido, uma linha discreta substitui o cartão vazio.
 - **Fixar no mesmo dia** (*successive relearning*): quando você erra um item numa revisão (nota 0–2), ele volta no fim da fila de hoje numa **variação curta** (3 a 5 min), num cenário diferente e mirando o ponto fraco que a correção apontou, até você acertar uma vez, no máximo 3 tentativas.
   - Na tela de resultado, o cartão "Vamos fixar … hoje" explica o ciclo, com "Tentar agora mesmo" (quando ainda há outras revisões) e "Deixar para amanhã". Com nota 3, a oferta é opcional: "Reforçar hoje".
   - A fila de Hoje mostra o item depois das revisões ("errou hoje, tentativa 2 de 3"), e o roadmap marca "Fixar hoje".
