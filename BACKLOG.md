@@ -8,3 +8,81 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Links de sites: importar pelo chat (o Claude lê a página e grava como fonte)
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 - [ ] Qualquer assunto (química, teologia, música, hardware…): blocos de prática combinados pela IA numa "receita do assunto", sem mudar o que existe. Plano completo em `docs/proposta-multidisciplinar.md` (seção 0)
+
+## Ciência da aprendizagem
+
+Melhorias tiradas da comparação da praxis com as técnicas de estudo com mais evidência. A base já está alinhada: prática de recuperação (você produz a resposta, não só reconhece), repetição espaçada, dificuldade desejável (correção rigorosa, ver a solução limita a nota), aprendizado por domínio (pré-requisitos), feedback elaborado e transferência (projetos e laboratórios). Os itens abaixo estão em ordem de impacto.
+
+Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), com variações curtas até acertar uma vez, e a evolução do domínio no resultado do modo aprendizado ("Domínio 40% → 65%"). Ver o CHANGELOG.
+
+### 1. Revisão intercalada (*interleaving*)
+- [ ] **Problema hoje.** A revisão pega os 3 primeiros itens vencidos do mesmo assunto (`dueOf(sid).slice(0,3)` em `generate`), quase sempre do mesmo módulo. O aprendizado avança um item por vez. E o exercício mostra nas etiquetas quais itens está cobrando, o que entrega a resposta para "qual técnica usar aqui?".
+- **Evidência.** Problemas misturados exigem *discriminar* qual conceito se aplica, e isso melhora muito o desempenho em provas tardias, apesar de parecer mais difícil durante a prática (Rohrer e Taylor, 2007; Kornell e Bjork, 2008; Brunmair e Richter, 2019, meta-análise).
+- **Proposta.**
+  - Ao montar uma revisão, escolher itens vencidos de **módulos diferentes** quando houver, e às vezes de **assuntos diferentes** que se tocam (ex.: SQL + Docker num cenário de deploy de banco).
+  - Novo formato de exercício **"qual abordagem?"**: um cenário em que o aluno decide qual técnica usar antes de aplicar ("esta query está lenta: índice, reescrita ou estatística?").
+  - Na revisão, **esconder as etiquetas dos itens** até o envio. Elas aparecem no resultado.
+  - Sessão mista opcional em Hoje: "Revisão misturada (10 min)" com itens vencidos de todos os assuntos.
+- **Onde mexer.** `generate` (escolha de ids e prompt do modo revisão), `renderEx` (etiquetas), `pgHome` (botão da sessão mista), `nextFor`.
+- **Pronto quando.** Revisões com 2+ itens vêm de módulos diferentes sempre que possível; o enunciado não revela os itens; existe o botão de sessão mista; os testes de regressão cobrem a escolha dos itens.
+
+### 2. Exemplos resolvidos que vão sumindo (*worked examples* + *fading*)
+- [ ] **Problema hoje.** O modo aprendizado começa direto com exercício, mesmo com domínio 0%. Para quem é novato no tema, isso gera carga cognitiva alta e tentativa e erro.
+- **Evidência.** Efeito do exemplo resolvido (Sweller e Cooper, 1985); exemplos que vão sumindo passo a passo (Renkl e Atkinson, 2003). Para quem já domina, o exemplo atrapalha: efeito de reversão pela expertise (Kalyuga et al., 2003).
+- **Proposta.** Usar o `mastery` do item para decidir o formato no modo aprendizado:
+  - **0 a 25%:** exemplo resolvido completo e comentado, seguido de um problema gêmeo para o aluno resolver.
+  - **25 a 50%:** exemplo com 1 ou 2 passos em branco para completar.
+  - **acima de 50%:** exercício sem apoio (como hoje).
+  - O aluno pode pular para "sem exemplo" se quiser.
+- **Onde mexer.** Prompt do modo `learn` em `generate` (novo campo `exemplo` no JSON: passos com `oculto: true/false`), `renderEx` (bloco "Exemplo resolvido" antes do enunciado, com os passos ocultos como campos), correção considerando os passos preenchidos.
+- **Pronto quando.** Itens novos começam com exemplo resolvido; a transição para sem apoio acontece pelo domínio; o histórico registra o formato usado.
+
+### 3. Confiança antes da correção (calibração e hipercorreção)
+- [ ] **Problema hoje.** O "Como foi?" (fácil, ok, difícil) só ajusta a nota. Não existe medida de quanto o aluno *acha* que acertou.
+- **Evidência.** Erros cometidos com alta confiança, quando corrigidos, são retidos melhor (efeito de hipercorreção: Butterfield e Metcalfe, 2001). Metacognição mal calibrada ("acho que sei e não sei") é um dos maiores riscos no estudo autônomo (Dunlosky e Rawson, 2012).
+- **Proposta.**
+  - Antes de enviar, perguntar "Quão seguro você está?" (escala de 4: chutei, inseguro, razoável, certeza).
+  - No resultado, destacar quando houve **certeza e erro**: "Você tinha certeza e errou: preste atenção nesta correção".
+  - **Painel de calibração** (no Histórico ou no "Seu mapa" dos projetos): confiança média × acerto real por assunto, apontando onde o aluno superestima o que sabe.
+  - Itens com erro de alta confiança entram como ponto fraco com peso maior no `skillMap` e no "fixar no mesmo dia".
+- **Onde mexer.** Rodapé do exercício (junto do "Como foi?"), `exercises.confidence`, `history[].conf`, `renderResult`, `skillMap`, nova seção no Histórico.
+- **Pronto quando.** A confiança é registrada em todo exercício; o resultado sinaliza erro com certeza; existe um gráfico de calibração por assunto.
+
+### 4. Agendador: considerar o atraso e, depois, migrar para FSRS
+- [ ] **Problema hoje.** `schedule(t,g)` calcula o próximo intervalo sobre o intervalo **planejado** (`t.interval`), não sobre o tempo que **realmente passou** desde a última revisão. Acertar um item com 10 dias de atraso é evidência forte de memória, e o sistema ignora isso. O SM-2 também não tem meta de retenção.
+- **Evidência.** O FSRS (Free Spaced Repetition Scheduler, de Jarrett Ye), adotado pelo Anki como agendador moderno, modela estabilidade e probabilidade de lembrar, leva o atraso em conta e permite escolher a retenção desejada (ex.: 90%). Em comparações com dados reais de revisões, prevê o esquecimento melhor que o SM-2.
+- **Proposta em duas etapas.**
+  - **Etapa 1 (pequena):** em `schedule`, usar `dias desde lastReview` quando for maior que o intervalo planejado e a nota for 4 ou mais, com um bônus limitado (ex.: no máximo o dobro). Registrar `lastReview` com data real.
+  - **Etapa 2:** implementar o FSRS (estabilidade, dificuldade e retrievability por item), com meta de retenção configurável (padrão 90%) e conversão dos itens atuais (intervalo e facilidade → estabilidade inicial). Mostrar "chance de lembrar hoje" no item.
+- **Onde mexer.** `schedule`, campos novos em `items` (`stability`, `difficulty`), migração registrada em `docs/migracoes.md` com backup antes.
+- **Pronto quando.** Etapa 1: revisões atrasadas e certas ganham intervalo maior, com teste. Etapa 2: agendamento FSRS com meta de retenção, dados antigos convertidos sem perda.
+
+### 5. Pré-teste antes de estudar (*pretesting*)
+- [ ] **Problema hoje.** O primeiro contato com um item novo já é o exercício do modo aprendizado.
+- **Evidência.** Tentar responder antes de estudar melhora o aprendizado posterior, mesmo errando quase tudo (Kornell, Hays e Bjork, 2009; Richland, Kornell e Kao, 2009). O erro prepara a atenção para a explicação.
+- **Proposta.** Ao começar um item novo, 1 ou 2 perguntas rápidas (múltipla escolha ou resposta curta, 1 minuto), **sem nota e sem afetar o domínio**, seguidas da explicação e do primeiro exercício. Opção de pular.
+- **Onde mexer.** `generate` no modo `learn` quando `status==='novo'` (novo modo `pretest` ou bloco no mesmo exercício), `renderEx`, histórico com `mode: 'pretest'` fora das médias.
+- **Pronto quando.** Itens novos começam com pré-teste opcional; ele não entra em nota, domínio, `skillMap` nem agendamento.
+
+### 6. Autoexplicação e perguntas de "por quê"
+- [ ] **Problema hoje.** Os exercícios focam em produzir a solução. Raramente pedem para explicar por que ela funciona ou o que mudaria em outro cenário.
+- **Evidência.** Autoexplicação (Chi et al., 1989, 1994) e interrogação elaborativa ("por que isso é verdade?") têm evidência moderada (Dunlosky et al., 2013) e ajudam a transferir o conhecimento para situações novas.
+- **Proposta.**
+  - De vez em quando (ex.: 1 a cada 4 exercícios de um item em revisão), gerar um exercício de explicação: "explique por que…", "o que aconteceria se…", "compare A e B".
+  - Depois de um acerto no modo aprendizado, pergunta curta opcional: "Explique com suas palavras por que sua resposta funciona". A IA comenta lacunas na explicação.
+  - Combina bem com assuntos conceituais (arquitetura, sistemas distribuídos, teologia, história).
+- **Onde mexer.** Prompt de `generate` (formato "explicação" com frequência controlada), `renderResult` (campo opcional de autoexplicação), correção.
+- **Pronto quando.** Exercícios de explicação aparecem numa frequência definida; a autoexplicação opcional é corrigida e registrada no histórico.
+
+### Referências
+- Dunlosky, J. et al. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1).
+- Rawson, K. A. e Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*.
+- Rohrer, D. e Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*.
+- Brunmair, M. e Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning. *Psychological Bulletin*.
+- Sweller, J. e Cooper, G. (1985). The use of worked examples as a substitute for problem solving. *Cognition and Instruction*.
+- Renkl, A. e Atkinson, R. (2003). Structuring the transition from example study to problem solving. *Educational Psychologist*.
+- Kalyuga, S. et al. (2003). The expertise reversal effect. *Educational Psychologist*.
+- Butterfield, B. e Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *Journal of Experimental Psychology: Learning, Memory, and Cognition*.
+- Kornell, N., Hays, M. J. e Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*.
+- Chi, M. T. H. et al. (1994). Eliciting self-explanations improves understanding. *Cognitive Science*.
+- FSRS: github.com/open-spaced-repetition (algoritmo e comparações com o SM-2).
