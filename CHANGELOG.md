@@ -5,6 +5,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Expandir com IA** (botão no roadmap do assunto): você escolhe a direção (um tema específico, aprofundar, ampliar ou preencher lacunas) e, se quiser, descreve o que quer acrescentar ("otimização de queries"). A IA analisa o roadmap inteiro, o que você domina e seus pontos fracos, e devolve uma proposta: cada item com descrição, o motivo e de quais itens ele depende (novos ou existentes). Você marca o que entra; itens repetidos são descartados. Os itens adicionados aparecem marcados como "sugerido pela IA", com o motivo, até você começar a estudá-los.
+  - O assistente usa o mesmo fluxo: ao pedir "quero aprender otimização de queries", ele mostra o botão "Ver proposta", que abre a proposta para você escolher.
 - A plataforma agora se chama **praxis** (do grego *práxis*, a prática), sempre em minúsculas: na barra lateral e no título da página.
 - Logo da praxis na barra lateral: o "p" desenhado como um ciclo que volta ao começo, nas cores da plataforma. Arquivo em `assets/logo-mark.svg`.
 - Seletor de tema no rodapé da barra lateral, com ícones: Automático (segue o tema do Claude), Claro ou Escuro. A escolha fica salva neste navegador e vale mesmo quando o Claude troca de tema.

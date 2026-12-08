@@ -375,6 +375,33 @@ html.amodal-open{overflow:hidden}
  .asth-act [data-anew]{padding:0 8px}
 }
 </style>
+<style>
+/* expandir roadmap */
+.expand{margin:0 0 22px;padding:20px 22px;border-color:var(--acc)}
+.expand .ch{margin-bottom:10px}
+.exmodes{display:flex;flex-wrap:wrap;gap:6px}
+.exmodes .sm[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.exlab{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+#exFocus{width:100%;min-height:44px}
+.exrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.exwait{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--mut)}
+.exwait .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);border-top-color:transparent;animation:sp 1s linear infinite;flex:none}
+.exsum{margin:0 0 12px;line-height:1.55}
+.exbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.exgrp h3{font-size:14px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.exgrp h3 .kind{text-transform:none;letter-spacing:0}
+.exit{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.exit:hover{border-color:light-dark(#b9d6d1,#2f5a54)}
+.exit:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.exit input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.exit>span{display:grid;gap:3px;min-width:0}
+.exit b{font-size:15px}
+.exn .kind{display:inline-block}
+.exit .d{font-size:14px;color:var(--ink);opacity:.85}
+.exit .note,.exit .src{font-size:13px;color:var(--mut)}
+.exacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.msg.ok{background:var(--accs);border-color:var(--acc);color:var(--acct)}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -589,14 +616,14 @@ function pgSubject(s){
     const meta=i.status==='revisao'?dotsHTML(h)+'<span class="'+(isDue(i)?'late':'')+'">'+(isDue(i)?'Revisar hoje':'Próxima: '+esc(fmtD(i.due)))+'</span>':
       i.status==='aprendendo'?'<span>Domínio '+(+i.mastery||0)+'%</span>':'<span>'+(pre.length?'Depois de '+esc(pre.map(x=>x.name).join(', ')):'Pronto para começar')+'</span>';
     const prim=i.status==='revisao'?'<button class="sm sec" data-prac="'+esc(i.id)+'"'+(ex?' disabled':'')+'>Praticar</button>':'<button class="sm" data-learn="'+esc(i.id)+'"'+(ex?' disabled':'')+'>Estudar</button>';
-    return '<div class="it"><span class="ring '+esc(i.status)+'" style="--p:'+(+i.mastery||0)+'" title="'+esc({novo:'A começar',aprendendo:'Aprendendo',revisao:'Dominado, em revisão'}[i.status]||'')+'"></span><div><span class="nm">'+esc(i.name)+'</span>'+(i.kind==='combo'?'<span class="kind">combinação</span>':'')+(i.origin==='ref'?'<span class="kind" title="'+esc(i.why||'')+'">sugerido pelo livro</span>':'')+(i.description?'<div class="d">'+esc(i.description)+'</div>':'')+(i.sources?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.sources[0]);return t?'<div class="src">Fonte: '+esc((t.book&&t.book!==s.source?.title?t.book+' — ':'')+srcLabel(t,s.source?.unit))+'</div>':''})():'')+(i.refs?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.refs[i.refs.length-1]);return t?'<div class="src">Apoio: '+esc((t.book?t.book+' — ':'')+srcLabel(t,s.source?.unit))+(i.refs.length>1?' e mais '+(i.refs.length-1):'')+'</div>':''})():'')+(i.origin==='ref'&&i.why?'<div class="note">Por que entrou: '+esc(i.why)+'</div>':'')+(i.lastNote?'<div class="note">IA: '+esc(i.lastNote)+'</div>':'')+'</div><div class="meta">'+meta+'</div><div class="ia">'+prim+
+    return '<div class="it"><span class="ring '+esc(i.status)+'" style="--p:'+(+i.mastery||0)+'" title="'+esc({novo:'A começar',aprendendo:'Aprendendo',revisao:'Dominado, em revisão'}[i.status]||'')+'"></span><div><span class="nm">'+esc(i.name)+'</span>'+(i.kind==='combo'?'<span class="kind">combinação</span>':'')+(i.origin==='ref'?'<span class="kind" title="'+esc(i.why||'')+'">sugerido pelo livro</span>':'')+(i.origin==='ia'&&i.status==='novo'?'<span class="kind" title="'+esc(i.why||'')+'">sugerido pela IA</span>':'')+(i.description?'<div class="d">'+esc(i.description)+'</div>':'')+(i.sources?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.sources[0]);return t?'<div class="src">Fonte: '+esc((t.book&&t.book!==s.source?.title?t.book+' — ':'')+srcLabel(t,s.source?.unit))+'</div>':''})():'')+(i.refs?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.refs[i.refs.length-1]);return t?'<div class="src">Apoio: '+esc((t.book?t.book+' — ':'')+srcLabel(t,s.source?.unit))+(i.refs.length>1?' e mais '+(i.refs.length-1):'')+'</div>':''})():'')+((i.origin==='ref'||i.origin==='ia')&&i.why&&i.status==='novo'?'<div class="note">Por que entrou: '+esc(i.why)+'</div>':'')+(i.lastNote?'<div class="note">IA: '+esc(i.lastNote)+'</div>':'')+'</div><div class="meta">'+meta+'</div><div class="ia">'+prim+
     '<details class="menu"><summary aria-label="Mais ações">···</summary><div class="pop">'+(i.status==='novo'?'<button data-know="'+esc(i.id)+'">'+(arm.has('k'+i.id)?'Confirmar: já sei':'Já sei, pular para revisão')+'</button>':'')+'<button data-mlab="'+esc(i.id)+'">Criar laboratório deste item</button><button data-mitem="'+esc(i.id)+'">Materiais sobre este item</button><button class="danger" data-deli="'+esc(i.id)+'">'+(arm.has('d'+i.id)?'Confirmar remoção':'Remover item')+'</button></div></details></div></div>'};
   const tab=subTab[s.id]||'roadmap';
   return '<div class="page"><div class="crumb"><a href="#assuntos">Assuntos</a> / '+esc(s.name)+'</div>'+
   '<div class="ph"><div><h1>'+esc(s.name)+'</h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
   '<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c.rev+'</b><span>dominados</span></div><div class="stat"><b style="color:var(--mid)">'+c.learn+'</b><span>aprendendo</span></div><div class="stat"><b>'+(c.n-c.rev-c.learn)+'</b><span>a começar</span></div></div>'+barHTML(c)+subTabs(s)+(tab!=='roadmap'?(tab==='mat'?pgMaterials(s):tab==='proj'?pgProjects(s):tab==='lab'?pgLabs(s):refSection(s,imping))+'</div>':
   (ex?'<p class="msg">Há um exercício em andamento. <a href="#exercicio">Continue ou descarte</a> antes de começar outro.</p>':'')+
-  '<div class="acts"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?'Revisar '+plural(due.length,'item','itens'):'Nada para revisar hoje')+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?'Continuar: '+esc(nx.name):'Tudo em revisão')+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?'Analisando…':'Analisar meu progresso')+'</button></div>'+
+  '<div class="acts"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?'Revisar '+plural(due.length,'item','itens'):'Nada para revisar hoje')+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?'Continuar: '+esc(nx.name):'Tudo em revisão')+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?'Analisando…':'Analisar meu progresso')+'</button><button class="sec" data-expo="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+' aria-expanded="'+!!exU(s.id).open+'">Expandir com IA</button></div>'+expandCard(s)+
   (a?'<details class="card analysis" open><summary style="cursor:pointer;list-style:none"><h3>Análise da IA <span class="mut small" style="font-weight:400">· '+esc(fmtD(a.date))+'</span></h3></summary><p style="margin:10px 0">'+esc(a.resumo)+'</p>'+(a.fortes?.length?'<b class="small">Pontos fortes</b><ul class="small">'+a.fortes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.fracos?.length?'<b class="small">A reforçar</b><ul class="small">'+a.fracos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.proximo_passo?'<p class="small" style="margin:0"><b>Próximo passo:</b> '+esc(a.proximo_passo)+'</p>':'')+'</details>':'')+
   mods.map(m=>{const d=m.l.filter(i=>i.status==='revisao').length;return '<section class="mod"><div class="modh"><h3>'+esc(m.n)+'</h3><span class="mut small">'+d+'/'+m.l.length+' dominados</span></div><div class="items">'+m.l.map(itemHTML).join('')+'</div></section>'}).join('')+
   '<form class="addi" id="ai"><input name="n" required placeholder="Adicionar item ao roadmap" aria-label="Nome do item"><input name="m" placeholder="Módulo" list="mods" aria-label="Módulo" style="flex:0 1 200px"><datalist id="mods">'+mods.map(m=>'<option value="'+esc(m.n)+'">').join('')+'</datalist><button class="sec">Adicionar</button></form></div>');
@@ -1046,6 +1073,7 @@ function asstRules(){
   '- Ao criar um assunto: escreva um objetivo concreto a partir do pedido; escolha o nível (padrão "iniciante" se nada indicar); transforme tudo o que o aluno disser sobre COMO quer os exercícios em "prefs", escrito como instrução clara para quem gera exercícios.\n'+
   '- Mudanças permanentes no jeito dos exercícios vão em prefs (update_subject). Ao ACRESCENTAR uma preferência, leia as atuais com get_subject e grave a junção, sem perder o que já existia. Pedidos só para o próximo exercício vão em start_exercise.instructions, sem mexer em prefs.\n'+
   '- Remover itens, marcar como já sabido ou recomeçar itens mexe no progresso: use propose_changes, que mostra um botão para o aluno confirmar. Nunca diga que já removeu.\n- Não existe ferramenta para apagar um assunto inteiro; explique que é pelo menu ··· do assunto.\n'+
+  '- Para acrescentar um TEMA novo ao roadmap ou expandir (aprofundar, ampliar, preencher lacunas), use open_page com page "expandir", subject_id e foco = o tema: a página propõe os itens e o aluno escolhe. Use add_items só quando o aluno disser exatamente quais itens quer.\n'+
   '- Para projetos práticos (construir algo que junte vários itens), use projects com acao "sugerir"; para ver os que existem, acao "listar".\n'+
   '- Para mexer de verdade num conceito no computador do aluno (entender o problema que ele resolve, implementar uma classe num mini-projeto com testes, refatorar código legado), use create_lab.\n'+
   '- Para explicar um conceito, use read_material quando o item tiver livro ligado, e baseie a explicação nele. Para entender onde o aluno erra, use get_history.\n- Para usar um livro (PDF ou EPUB), chame open_page com page livro_novo, livro_capitulos ou livro_referencia: o aluno precisa escolher o arquivo.\n'+
@@ -1069,10 +1097,10 @@ function asstTools(){
   out.splice(ix<0?out.length:ix,0,{name:'projects',description:'Projetos práticos de um assunto. acao "sugerir": a IA recomenda 3 projetos novos (use focus para o que o aluno quer construir). acao "listar": mostra os projetos existentes com status e etapas.',
     inputSchema:{type:'object',properties:{subject_id:S,acao:{type:'string',enum:['sugerir','listar']},focus:{type:'string',description:'o que o aluno quer construir, se disse'}},required:['subject_id','acao']},
     execute:(i,c)=>String(i.acao)==='listar'?lp.execute({subject_id:i.subject_id},c):sp.execute({subject_id:i.subject_id,focus:i.focus},c)});
-  const pages=[...op.inputSchema.properties.page.enum,'livro_novo','livro_capitulos','livro_referencia'];
-  out.push({name:'open_page',description:'Mostra ao aluno um botão para abrir uma página da plataforma. Para usar um livro (PDF ou EPUB) use page "livro_novo" (criar assunto a partir de um livro), "livro_capitulos" (mais capítulos do livro de um assunto) ou "livro_referencia" (livro de apoio para um assunto): o aluno escolhe o arquivo.',
-    inputSchema:{type:'object',properties:{page:{type:'string',enum:pages},subject_id:S},required:['page']},
-    execute:(i,c)=>{const p=String(i.page);if(p.startsWith('livro_'))return rb.execute({purpose:{livro_novo:'novo',livro_capitulos:'capitulos',livro_referencia:'referencia'}[p],subject_id:i.subject_id},c);return op.execute(i,c)}});
+  const pages=[...op.inputSchema.properties.page.enum,'livro_novo','livro_capitulos','livro_referencia','expandir'];
+  out.push({name:'open_page',description:'Mostra ao aluno um botão para abrir uma página da plataforma. Para usar um livro (PDF ou EPUB) use page "livro_novo" (criar assunto a partir de um livro), "livro_capitulos" (mais capítulos do livro de um assunto) ou "livro_referencia" (livro de apoio para um assunto): o aluno escolhe o arquivo. Para EXPANDIR o roadmap de um assunto com um tema novo, use page "expandir" com subject_id e foco = o tema: a IA da página monta uma proposta e o aluno escolhe os itens.',
+    inputSchema:{type:'object',properties:{page:{type:'string',enum:pages},subject_id:S,foco:{type:'string',description:'com page "expandir": o tema a acrescentar'}},required:['page']},
+    execute:(i,c)=>{const p=String(i.page);if(p==='expandir'){const sid=reqSid(i.subject_id),f=String(i.foco||'').trim();asst.actions.push({label:f?'Ver proposta: '+f.slice(0,40):'Expandir roadmap de '+subj(sid).name,expand:{sid,focus:f}});return {ok:true,observacao:'O aluno verá um botão; ao clicar, a página gera a proposta e ele escolhe os itens. Não diga que os itens já foram adicionados.'}}if(p.startsWith('livro_'))return rb.execute({purpose:{livro_novo:'novo',livro_capitulos:'capitulos',livro_referencia:'referencia'}[p],subject_id:i.subject_id},c);return op.execute(i,c)}});
   return out;
 }
 function asstToolsAll(){
@@ -1216,6 +1244,7 @@ async function applyChanges(a){
 function asstAction(a){
   if(a.apply){applyChanges(a);return}
   closeAsst();
+  if(a.expand){openExpand(a.expand.sid,a.expand.focus,true);return}
   if(a.book){addTo=a.book==='novo'?null:a.sid;addPurpose=a.book==='referencia'?'ref':'chapters';newMode='book';book=null;genErr='';newKey='';go('novo');return}
   if(a.tab&&a.nav?.startsWith('a-'))subTab[a.nav.slice(2)]=a.tab;
   go(a.nav||'inicio');
@@ -1733,6 +1762,79 @@ function pgLabs(s){
   return form+(list.length?'<div class="projs">'+list.map(l=>labCard(l,labOpen[s.id]===l.id)).join('')+'</div>':'<div class="card empty" style="margin-top:14px"><h2>Nenhum laboratório ainda</h2><p class="mut">Os laboratórios que você criar aparecem aqui, com a pasta, os comandos e o roteiro.</p></div>');
 }
 
+/* ---------- expandir roadmap ---------- */
+const expandUI={};
+const exU=sid=>expandUI[sid]||(expandUI[sid]={open:false,mode:'livre',focus:'',size:'poucos',busy:false,prop:null,sel:new Set(),err:'',done:''});
+const EX_MODES=[['livre','Um tema específico'],['aprofundar','Aprofundar'],['ampliar','Ampliar'],['lacunas','Preencher lacunas']];
+const EX_DIR={
+  livre:'Acrescente itens que cubram o tema pedido pelo aluno, do básico necessário ao que o objetivo exige.',
+  aprofundar:'Proponha tópicos mais avançados e casos difíceis a partir do que o aluno já domina ou está aprendendo, indo além do nível atual na direção do objetivo.',
+  ampliar:'Proponha temas vizinhos, ainda não cobertos, que complementam o assunto e servem ao objetivo do aluno.',
+  lacunas:'Encontre fundamentos ou passos intermediários que faltam: use os pontos fracos registrados e os itens com notas baixas, e proponha itens que deixem a progressão mais suave.'};
+const normName=x=>slug(String(x||'')).replace(/-/g,'');
+async function expandPropose(sid){
+  const u=exU(sid),s=subj(sid);if(!s||u.busy||!sample)return;
+  if(u.mode==='livre'&&!u.focus.trim()){u.err='Diga qual tema você quer acrescentar, ou escolha outra direção.';render();return}
+  Object.assign(u,{busy:true,err:'',prop:null,done:''});render();
+  const list=itemsOf(sid),books=[...new Set((s.toc||[]).map(t=>t.book).filter(Boolean))];
+  const line=i=>'- '+i.id+' | '+i.name+' | módulo: '+(i.module||'Geral')+' | '+({novo:'a começar',aprendendo:'aprendendo, domínio '+(+i.mastery||0)+'%',revisao:'dominado'}[i.status]||i.status)+((i.history||[]).length?' | notas: '+(i.history||[]).slice(-3).map(h=>h.grade).join(','):'')+(i.lastNote?' | ponto fraco: '+String(i.lastNote).slice(0,140):'');
+  const n=u.size==='mais'?'de 7 a 12':'de 3 a 6';
+  const prompt='Você é um especialista em ensino de "'+s.name+'". O aluno quer EXPANDIR o roadmap de estudo que já tem.\nObjetivo do aluno: '+s.goal+'\nNível declarado: '+(s.level||'?')+(s.prefs?'\nComo o aluno quer os exercícios: '+s.prefs:'')+(books.length?'\nLivros ligados ao assunto: '+books.join('; '):'')+
+    '\n\nROADMAP ATUAL (id | nome | módulo | situação | notas recentes | ponto fraco):\n'+(list.map(line).join('\n')||'(vazio)')+
+    '\n\nPEDIDO: '+EX_DIR[u.mode]+(u.focus.trim()?'\nO aluno disse: "'+u.focus.trim()+'"':'')+
+    '\n\nProponha '+n+' itens NOVOS. Regras:\n- Não repita nem reformule itens que já existem.\n- Cada item é um conceito ou habilidade pequena, praticável com exercícios.\n- Use um módulo existente quando o item couber nele; senão, crie um módulo novo com nome curto.\n- Em prereqs, use ids de itens EXISTENTES (exatamente como estão acima) ou ids de itens novos desta proposta, só quando forem realmente necessários antes.\n- Em "porque", uma frase dizendo por que este item ajuda o aluno, ligando ao objetivo ou a um ponto fraco.\n- Se fizer sentido, até 2 combinações que juntem itens novos e existentes.\n'+
+    'Responda APENAS com JSON: {"resumo":"uma ou duas frases sobre o que a proposta acrescenta","itens":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","modulo":string,"prereqs":["ids"],"porque":string}],"combinacoes":[{"id":"slug-curto","nome":string,"descricao":string,"componentes":["ids"],"porque":string}]}';
+  try{
+    const r=await sample.json(prompt,{modelTier:'complex'});
+    const exist=new Set(list.map(i=>normName(i.name))),mods=new Set(list.map(i=>i.module||'Geral')),map={},out=[];
+    const add=(it,kind,mod)=>{if(!it?.nome)return;if(exist.has(normName(it.nome)))return;let k=slug(it.id||it.nome),id=sid+'--'+k;while(itm(id)||out.some(o=>o.id===id))id+='-2';map[slug(it.id||it.nome)]=id;
+      out.push({key:id,id,name:String(it.nome).slice(0,120),description:String(it.descricao||'').slice(0,400),module:mod,newModule:!mods.has(mod),why:String(it.porque||'').slice(0,300),kind,pre:(kind==='combo'?it.componentes:it.prereqs)||[]});exist.add(normName(it.nome))};
+    for(const it of (r?.itens||[]).slice(0,14))add(it,'base',String(it?.modulo||'Geral').slice(0,60));
+    for(const c of (r?.combinacoes||[]).slice(0,2))add(c,'combo','Combinações');
+    for(const o of out)o.pre=[...new Set((o.pre||[]).map(p=>{p=String(p);return itm(p)&&itm(p).subject===sid?p:map[slug(p)]||(itm(sid+'--'+slug(p))?sid+'--'+slug(p):null)}).filter(x=>x&&x!==o.id))];
+    for(const o of out)if(o.kind==='combo'&&o.pre.length<2)o.drop=true;
+    const fin=out.filter(o=>!o.drop);
+    if(!fin.length)throw new Error('A IA não propôs nenhum item novo (os sugeridos já existiam). Tente outra direção ou descreva melhor o tema.');
+    Object.assign(u,{busy:false,prop:{resumo:String(r?.resumo||''),list:fin},sel:new Set(fin.map(o=>o.key))});
+  }catch(e){Object.assign(u,{busy:false,err:'Não deu para gerar a proposta: '+(e?.message||e?.code||e)})}
+  if(route()==='a-'+sid)render();
+}
+async function expandApply(sid){
+  const u=exU(sid);if(!u.prop||u.busy)return;const pick=u.prop.list.filter(o=>u.sel.has(o.key));if(!pick.length)return;
+  u.busy=true;render();
+  try{
+    const chosen=new Set(pick.map(o=>o.id));let order=Math.max(0,...itemsOf(sid).map(x=>x.order||0))+1;
+    for(const o of pick){const pre=o.pre.filter(p=>itm(p)||chosen.has(p));
+      await db.doc('items/'+o.id).set({subject:sid,module:o.module,name:o.name,description:o.description,kind:o.kind,prereqs:o.kind==='combo'&&pre.length<2?[]:pre,order:order++,status:'novo',mastery:0,interval:0,ease:2.5,lapses:0,history:[],origin:'ia',why:o.why,added:today()})}
+    const mods=[...new Set(pick.map(o=>o.module))];
+    Object.assign(u,{busy:false,prop:null,sel:new Set(),done:plural(pick.length,'item adicionado','itens adicionados')+(mods.length===1?' em “'+mods[0]+'”':' em '+mods.length+' módulos')+'. Eles aparecem no roadmap marcados como sugeridos pela IA.'});
+  }catch(e){Object.assign(u,{busy:false,err:'Não deu para adicionar: '+(e?.message||e)})}
+  if(route()==='a-'+sid)render();
+}
+function expandCard(s){
+  const u=exU(s.id);if(!u.open)return '';
+  const head='<div class="ch"><h2>Expandir o roadmap com IA</h2><button type="button" class="sm ghost" data-exclose aria-label="Fechar painel de expansão">Fechar</button></div>';
+  if(u.done)return '<section class="card expand" aria-label="Expandir o roadmap">'+head+'<p class="msg ok" role="status">'+esc(u.done)+'</p><div class="exacts"><button type="button" class="sec" data-exagain>Expandir de novo</button></div></section>';
+  if(u.busy&&!u.prop)return '<section class="card expand" aria-label="Expandir o roadmap" aria-busy="true">'+head+'<p class="exwait"><span class="spin" aria-hidden="true"></span>A IA está analisando seu roadmap e o que você já domina… pode levar até um minuto.</p></section>';
+  if(u.prop){
+    const groups=[];for(const o of u.prop.list){let g=groups.find(x=>x.m===o.module);if(!g)groups.push(g={m:o.module,neu:o.newModule,l:[]});g.l.push(o)}
+    const nm=id=>itm(id)?.name||u.prop.list.find(o=>o.id===id)?.name||id;
+    const n=u.sel.size;
+    return '<section class="card expand" aria-label="Proposta de expansão">'+head+(u.prop.resumo?'<p class="exsum">'+esc(u.prop.resumo)+'</p>':'')+
+      '<div class="exbar"><span class="mut small">'+plural(u.prop.list.length,'item proposto','itens propostos')+' · '+n+' marcado'+(n===1?'':'s')+'</span><button type="button" class="sm ghost" data-exall>'+(n===u.prop.list.length?'Desmarcar todos':'Marcar todos')+'</button></div>'+
+      groups.map(g=>'<div class="exgrp"><h3>'+esc(g.m)+(g.neu?'<span class="kind">módulo novo</span>':'')+'</h3>'+g.l.map(o=>'<label class="exit"><input type="checkbox" data-exsel="'+esc(o.key)+'"'+(u.sel.has(o.key)?' checked':'')+'><span><span class="exn"><b>'+esc(o.name)+'</b>'+(o.kind==='combo'?'<span class="kind">combinação</span>':'')+'</span>'+(o.description?'<span class="d">'+esc(o.description)+'</span>':'')+(o.why?'<span class="note">Por quê: '+esc(o.why)+'</span>':'')+(o.pre.length?'<span class="src">Depois de: '+esc(o.pre.map(nm).join(', '))+'</span>':'')+'</span></label>').join('')+'</div>').join('')+
+      (u.err?'<p class="msg err small">'+esc(u.err)+'</p>':'')+
+      '<div class="exacts"><button type="button" data-exadd'+(n&&!u.busy?'':' disabled')+'>'+(u.busy?'Adicionando…':'Adicionar '+plural(n,'item','itens'))+'</button><button type="button" class="sec" data-exgen'+(u.busy?' disabled':'')+'>Gerar outra proposta</button><button type="button" class="ghost" data-exback'+(u.busy?' disabled':'')+'>Mudar o pedido</button></div></section>';
+  }
+  return '<section class="card expand" aria-label="Expandir o roadmap">'+head+'<p class="mut small" style="margin:0 0 12px">A IA olha o roadmap inteiro, o que você já domina e seus pontos fracos, e propõe itens novos ligados aos que você já tem. Nada entra sem você escolher.</p>'+
+    '<div class="exmodes" role="radiogroup" aria-label="Direção">'+EX_MODES.map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(u.mode===k)+'" class="sm '+(u.mode===k?'':'sec')+'" data-exmode="'+k+'">'+l+'</button>').join('')+'</div>'+
+    '<label class="exlab" for="exFocus">'+(u.mode==='livre'?'Qual tema você quer acrescentar?':'Algum foco? (opcional)')+'</label>'+
+    '<input id="exFocus" data-exsid="'+esc(s.id)+'" value="'+esc(u.focus)+'" placeholder="'+esc(u.mode==='livre'?'ex.: otimização de queries':'ex.: com foco no que cai em entrevistas')+'">'+
+    '<div class="exrow"><div class="exmodes" role="radiogroup" aria-label="Quantidade"><button type="button" role="radio" aria-checked="'+(u.size==='poucos')+'" class="sm '+(u.size==='poucos'?'':'sec')+'" data-exsize="poucos">Poucos itens (3 a 6)</button><button type="button" role="radio" aria-checked="'+(u.size==='mais')+'" class="sm '+(u.size==='mais'?'':'sec')+'" data-exsize="mais">Mais itens (7 a 12)</button></div>'+
+    '<button type="button" data-exgen'+(sample?'':' disabled')+'>Gerar proposta</button></div>'+(u.err?'<p class="msg err small">'+esc(u.err)+'</p>':'')+'</section>';
+}
+function openExpand(sid,focus,auto){const u=exU(sid);Object.assign(u,{open:true,done:'',err:''});if(focus){u.mode='livre';u.focus=String(focus)}subTab[sid]='roadmap';if(route()!=='a-'+sid)go('a-'+sid);else render();if(auto&&u.focus)expandPropose(sid)}
+
 /* ---------- IA: roadmap ---------- */
 const ROADMAP_PROMPT=(name,goal,level,prefs)=>'Você é um especialista em ensino de tecnologia. Monte o roadmap de estudo para o assunto "'+name+'".\nObjetivo do aluno: '+goal+'\nNível atual declarado: '+level+''+(prefs?'\nComo o aluno quer os exercícios: '+prefs+' (leve isso em conta ao definir itens que possam ser praticados desse jeito)':'')+'\n\nQuebre o assunto em itens pequenos e praticáveis com exercícios (um conceito ou habilidade por item, 15 a 35 itens no total), agrupados em módulos em ordem de aprendizado. Pule o que o nível declarado já cobre. Cada item pode ter pré-requisitos (ids de itens anteriores). Depois proponha de 2 a 6 COMBINAÇÕES: itens que juntam vários outros quando faz sentido praticá-los juntos (ex.: em SQL, WHERE + GROUP BY + HAVING).\nResponda APENAS com JSON: {"modulos":[{"nome":string,"itens":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","prereqs":["ids"]}]}],"combinacoes":[{"id":"slug-curto","nome":string,"descricao":string,"componentes":["ids de itens"]}]}';
 async function makeRoadmap(f){
@@ -1960,6 +2062,24 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='asIn')asFit(e.target)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aretry]');if(!b)return;const t=asst.turns[asst.turns.length-1];if(t&&t.role==='user'){asst.turns.pop();asst.err='';asst.errDetail='';runAssistant(t.content)}});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-expo],[data-exclose],[data-exmode],[data-exsize],[data-exgen],[data-exadd],[data-exback],[data-exall],[data-exagain],[data-exsel]');if(!b)return;
+  const r=route();const sid=b.dataset.expo||(r.startsWith('a-')?r.slice(2):'');if(!sid)return;const u=exU(sid);
+  if(b.dataset.expo!==undefined){if(u.open&&!u.busy){u.open=false;render()}else openExpand(sid);setTimeout(()=>document.querySelector('#exFocus')?.focus(),0);return}
+  if(b.dataset.exsel!==undefined){b.checked?u.sel.add(b.dataset.exsel):u.sel.delete(b.dataset.exsel);const y=scrollY;render();scrollTo(0,y);return}
+  e.preventDefault();
+  if(b.dataset.exclose!==undefined){if(!u.busy){u.open=false;u.err='';render();document.querySelector('[data-expo]')?.focus()}return}
+  if(b.dataset.exmode){u.mode=b.dataset.exmode;u.err='';render();document.querySelector('#exFocus')?.focus();return}
+  if(b.dataset.exsize){u.size=b.dataset.exsize;render();return}
+  if(b.dataset.exgen!==undefined){expandPropose(sid);return}
+  if(b.dataset.exadd!==undefined){expandApply(sid);return}
+  if(b.dataset.exback!==undefined){u.prop=null;u.err='';render();document.querySelector('#exFocus')?.focus();return}
+  if(b.dataset.exagain!==undefined){u.done='';render();document.querySelector('#exFocus')?.focus();return}
+  if(b.dataset.exall!==undefined){if(u.sel.size===u.prop.list.length)u.sel.clear();else u.sel=new Set(u.prop.list.map(o=>o.key));const y=scrollY;render();scrollTo(0,y);return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='exFocus'){exU(e.target.dataset.exsid).focus=e.target.value}});
+document.addEventListener('keydown',e=>{if(e.target.id==='exFocus'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();expandPropose(e.target.dataset.exsid)}});
 
 }
 </script>

@@ -4,6 +4,7 @@ Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como 
 
 ## 1.2.0: assistente e preferências
 - Nova coleção `projects`.
+- Itens ganharam `origin: ia` e `added` (Expandir com IA). Nada a converter.
 - Nova coleção `labs`. Exercícios ganharam `source: lab` e `labId`.
 - Novos campos opcionais: `subjects.prefs`, `exercises.instructions`, `exercises.hints`, `exercises.qa`, `exercises.answer`, `exercises.draftAnswer`, `exercises.formato`, `exercises.linguagem`, `exercises.chat`, `exercises.rewrites`, `exercises.revealed`, `exercises.aiEdits`. Nada a converter.
 
