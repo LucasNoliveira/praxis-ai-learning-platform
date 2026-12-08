@@ -119,6 +119,9 @@ Ele mostra os passos ao vivo e tem botão Parar. Ações que mexem no progresso 
 ### Materiais recomendados
 A página busca no **Exa** (documentação oficial, artigos, vídeos, livros, cursos e prática) e a IA escolhe e explica cada material. Só entram links que vieram da busca. Sem o Exa, a IA dá sugestões sem link, marcadas como tal. Cada material pode ser salvo, marcado como visto ou descartado.
 
+### Fixar no mesmo dia
+Com nota final 0–2 numa revisão, o item ganha `relearn` (pendente hoje) e volta no fim da fila de Hoje como uma variação curta (modo `relearn`), até acertar uma vez (nota 4+) ou completar 3 tentativas contando a original. A variação não chama `schedule`: a nota da primeira tentativa já registrou a falha e o intervalo de 1 dia; o acerto só confirma (volta amanhã). Na 3ª falha, oferece voltar o item ao modo aprendizado. Com nota 3, é opcional ("Reforçar hoje").
+
 ### Projetos
 A IA recomenda 3 projetos (pequeno, médio e de portfólio) a partir do objetivo, do roadmap, do domínio, dos pontos fracos, das preferências e dos livros. Cada projeto tem entregáveis, etapas, stack, critérios e desafios extras. O status vai de sugerido a andamento, concluído ou descartado. A "revisão da IA" recebe o que o aluno fez e devolve feedback.
 

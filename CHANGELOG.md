@@ -5,6 +5,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Fixar no mesmo dia** (*successive relearning*): quando você erra um item numa revisão (nota 0–2), ele volta no fim da fila de hoje numa **variação curta** (3 a 5 min), num cenário diferente e mirando o ponto fraco que a correção apontou, até você acertar uma vez, no máximo 3 tentativas.
+  - Na tela de resultado, o cartão "Vamos fixar … hoje" explica o ciclo, com "Tentar agora mesmo" (quando ainda há outras revisões) e "Deixar para amanhã". Com nota 3, a oferta é opcional: "Reforçar hoje".
+  - A fila de Hoje mostra o item depois das revisões ("errou hoje, tentativa 2 de 3"), e o roadmap marca "Fixar hoje".
+  - A nota que vale para o espaçamento é a da primeira tentativa. Acertar a variação não aumenta o intervalo: o item volta amanhã para confirmar.
+  - Se a 3ª tentativa também falhar, a plataforma para e sugere "Voltar a aprender": o item volta ao modo aprendizado, com exercícios progressivos.
+- No modo aprendizado, o resultado mostra a evolução do domínio do item ("Domínio 40% → 65%").
 - **Barra lateral recolhível** (computador): o botão ao lado do logo, ou Ctrl+\\, recolhe a barra para uma coluna de ícones. Os assuntos viram pontos coloridos com o número de revisões, e o nome aparece ao passar o mouse. A escolha fica salva neste navegador.
 - **Projetos, ajustes de UI/UX**:
   - O filtro de status e o tamanho viraram controles segmentados (escolha única), separados visualmente dos botões de ação.

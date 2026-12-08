@@ -37,13 +37,14 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | history | array (máx. 40) | `{date, grade, ai?, mode, secs, perceived, exercise}` |
 | sources | string[]? | ids de `chunks` de onde o item vem (livros) |
 | refs | string[]? | ids de `chunks` de livros de referência que apoiam o item (até 4) |
+| relearn | objeto? | fixar no mesmo dia: `{date, attempts, state, from}`; state `pendente` \| `ok` \| `parou` \| `adiado`; `attempts` = variações já feitas; `from` = exercício em que errou |
 | origin, why | string? | `origin: ref` = item sugerido por um livro de referência; `origin: ia` = item acrescentado pelo "Expandir com IA"; `why` = motivo |
 | added | YYYY-MM-DD? | quando o item foi acrescentado pelo "Expandir com IA" |
 
 ### `exercises/e<timestamp ms>`
 | Campo | Tipo | Notas |
 |---|---|---|
-| subject, mode | string | mode `learn` \| `review` |
+| subject, mode | string | mode `learn` \| `review` \| `relearn` (variação curta para fixar no mesmo dia; tem `relearnOf` = id do item e `attempt` = número da tentativa, 2 ou 3) |
 | items | string[] | |
 | titulo, enunciado | string | |
 | schema_sql | string | só em exercícios de SQL (SQLite); senão vazio |
