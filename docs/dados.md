@@ -18,6 +18,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | toc | array? | partes importadas, sem o texto: `[{id, n, title, p0, p1, unit, book, role?}]`; `role: ref` = livro de referência |
 | import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, newIds[], done, total, added, error}` |
 
+<!-- subjects.icon: nome de um ícone da lista ICONS (vazio = ponto colorido) -->
 ### `items/<subjectId>--<slug>`
 | Campo | Tipo | Notas |
 |---|---|---|

@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Ícones nos assuntos** (desenhados em traço, no estilo da barra lateral; sem emojis): 46 ícones para tecnologia (banco de dados, container, pipeline, Git, arquitetura, rede, segurança…) e outras áreas (química, física, biologia, música, idiomas, história, teologia, mecânica…). O ícone aparece na cor do assunto, no lugar do ponto colorido: barra lateral (também recolhida), Hoje, Assuntos, Projetos e etiquetas.
+  - Para escolher, clique no quadrado ao lado do nome do assunto: abre um seletor com busca ("banco", "música", "segurança"), o ícone sugerido para o assunto marcado, e a opção de voltar ao ponto colorido. Funciona por teclado (Enter escolhe o primeiro resultado, Esc fecha).
+  - Assuntos novos já nascem com um ícone sugerido pelo nome e pelo objetivo. O assistente também troca o ícone ("coloca um ícone de banco de dados em SQL").
 - **Página Projetos reorganizada**: a lista de projetos vem primeiro; o gerador fica atrás do botão "Novo projeto integrador" (aberto sozinho só quando ainda não há projetos). Prioridades e limitações, depois de preenchidas, aparecem como um resumo com "Editar", em vez de duas caixas de texto grandes toda vez. Depois de sugerir, o painel fecha e um aviso diz quantos projetos novos chegaram. Sem projetos no filtro escolhido, uma linha discreta substitui o cartão vazio.
 - **Fixar no mesmo dia** (*successive relearning*): quando você erra um item numa revisão (nota 0–2), ele volta no fim da fila de hoje numa **variação curta** (3 a 5 min), num cenário diferente e mirando o ponto fraco que a correção apontou, até você acertar uma vez, no máximo 3 tentativas.
   - Na tela de resultado, o cartão "Vamos fixar … hoje" explica o ciclo, com "Tentar agora mesmo" (quando ainda há outras revisões) e "Deixar para amanhã". Com nota 3, a oferta é opcional: "Reforçar hoje".

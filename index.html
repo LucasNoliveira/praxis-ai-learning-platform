@@ -517,6 +517,40 @@ html.amodal-open{overflow:hidden}
 .gnew{margin:0 0 -6px}
 .page .ph{gap:12px;flex-wrap:wrap}
 </style>
+<style>
+.sico{display:inline-grid;place-items:center;flex:none;line-height:0}
+.sico svg{width:1.15em;height:1.15em}
+.sidesubs .sico svg{width:17px;height:17px}
+html.side-c .sidesubs .sico svg{width:20px;height:20px}
+.sidesubs a>.sdot{margin:0 4.5px}
+.qrow>.sdot,.sprog .sdot,.gh .sdot{margin:0 calc((1.15em - 8px)/2)}
+.stile{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.stile .sdot{width:10px;height:10px;border-radius:50%;display:block}
+.sch{display:flex;align-items:center;gap:12px}
+.sh1{display:flex;align-items:center;gap:14px}
+.icobtn{flex:none;width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;border-radius:14px;border:0;background:color-mix(in srgb,currentColor 13%,transparent);cursor:pointer}
+.icobtn:hover{filter:none;background:color-mix(in srgb,currentColor 22%,transparent)}
+.icobtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.icobtn.empty{background:transparent;border:1.5px dashed var(--line);color:var(--mut)!important}
+.icobtn.empty:hover{border-color:var(--acc);color:var(--acct)!important}
+#icoModal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+#icoModal[hidden]{display:none}
+.icobg{position:absolute;inset:0;background:rgba(10,20,18,.45)}
+.icodlg{position:relative;width:min(560px,100%);max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;gap:12px;background:var(--card);color:var(--ink);border-radius:16px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.icoh{display:flex;align-items:center;justify-content:space-between;gap:10px}.icoh h2{margin:0;font-size:20px}
+.icoclose{width:36px;height:36px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--mut)}
+.icoclose:hover{background:var(--soft);color:var(--ink);filter:none}
+#icoQ{margin:0}
+.icog{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;overflow-y:auto;padding:2px}
+.icoi{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:76px;padding:10px 4px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font-size:12px;font-weight:500;line-height:1.2;text-align:center}
+.icoi svg{color:var(--sc)}
+.icoi:hover{background:var(--soft);filter:none}
+.icoi[aria-pressed=true]{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);font-weight:600}
+.icoi em{position:absolute;top:4px;right:4px;font-style:normal;font-size:9px;font-weight:600;letter-spacing:.02em;color:var(--acct);background:var(--accs);border-radius:999px;padding:1px 5px}
+.icoi[hidden]{display:none}
+.icone{margin:0}
+.icof{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -613,10 +647,78 @@ function render(){
 }
 function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
+/* ---------- ícones dos assuntos (traço, grade 24, mesmo estilo da barra lateral) ---------- */
+const ICONS={
+ database:['Banco de dados','sql banco dados query tabela postgres mysql','<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'],
+ box:['Container','docker container imagem kubernetes pacote','<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'],
+ code:['Código','programação código desenvolvimento linguagem','<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'],
+ braces:['Chaves','javascript typescript json java c objeto','<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>'],
+ terminal:['Terminal','linux shell bash comandos cli terminal','<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>'],
+ workflow:['Pipeline','ci cd pipeline integração entrega automação devops','<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>'],
+ infinity:['Ciclo','devops ciclo contínuo loop','<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/>'],
+ branch:['Git','git versionamento branch controle de versão','<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>'],
+ layers:['Camadas','arquitetura software camadas design sistema','<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>'],
+ network:['Rede','sistemas distribuídos rede microsserviços topologia','<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>'],
+ server:['Servidor','backend servidor infraestrutura api','<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/>'],
+ cloud:['Nuvem','cloud aws azure gcp nuvem','<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'],
+ shapes:['Formas','orientação a objetos oop padrões classes design patterns','<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>'],
+ blocks:['Blocos','componentes módulos frontend react blocos','<rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/>'],
+ monitor:['Tela','frontend web interface ui navegador','<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+ phone:['Celular','mobile android ios app celular','<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>'],
+ cpu:['Processador','hardware cpu computador arquitetura de computadores','<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>'],
+ drive:['Disco','hardware armazenamento disco sistemas operacionais','<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/>'],
+ zap:['Energia','eletrônica elétrica energia física','<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'],
+ shield:['Escudo','segurança security proteção','<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'],
+ key:['Chave','criptografia autenticação chave acesso','<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>'],
+ bug:['Inseto','testes debug qualidade bugs','<path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/>'],
+ gauge:['Desempenho','performance otimização velocidade','<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'],
+ chart:['Gráfico','dados análise estatística métricas','<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'],
+ sigma:['Somatório','matemática cálculo álgebra estatística','<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>'],
+ sparkles:['Brilho','inteligência artificial ia machine learning llm','<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'],
+ bulb:['Ideia','ideias conceitos criatividade','<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>'],
+ flask:['Frasco','química laboratório ciência experimento','<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>'],
+ atom:['Átomo','física química átomo ciência','<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>'],
+ leaf:['Folha','biologia natureza ecologia botânica','<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'],
+ heart:['Coração','saúde medicina anatomia bem-estar','<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'],
+ wrench:['Chave inglesa','mecânica manutenção ferramentas engenharia','<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'],
+ music:['Música','música teoria musical instrumento','<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
+ palette:['Paleta','design arte cores ilustração','<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 11.995 2z"/>'],
+ pen:['Caneta','escrita redação literatura texto','<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>'],
+ languages:['Idiomas','idiomas inglês japonês espanhol línguas tradução','<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'],
+ chat:['Conversa','comunicação conversação oratória','<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'],
+ book:['Livro','leitura estudo livro teoria','<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'],
+ cap:['Formatura','curso faculdade certificação prova concurso','<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'],
+ landmark:['Monumento','história política direito instituições','<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>'],
+ scale:['Balança','direito filosofia ética justiça','<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'],
+ cross:['Cruz','teologia religião bíblia fé','<path d="M10 2h4v6h5v4h-5v10h-4V12H5V8h5z"/>'],
+ globe:['Globo','geografia mundo internet web','<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'],
+ compass:['Bússola','geografia orientação navegação exploração','<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>'],
+ briefcase:['Maleta','negócios carreira gestão finanças','<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>'],
+ checks:['Lista','gestão produtividade processos ágil scrum','<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>'],
+ target:['Alvo','metas objetivos foco estratégia','<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
+ rocket:['Foguete','startup lançamento produto deploy','<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>']
+};
+const icoSVG=(k,sz)=>{const i=ICONS[k];return i?'<svg width="'+(sz||'1.15em')+'" height="'+(sz||'1.15em')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[2]+'</svg>':''};
+const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* palpite inicial pelo nome e objetivo; o aluno troca quando quiser */
+function guessIcon(text){
+  const t=' '+nrm(text)+' ';
+  const R=[['database',/\b(sql|banco de dados|postgres|mysql|mongo|query|queries)/],['box',/\b(docker|container|kubernetes|k8s)/],['workflow',/\b(ci ?\/ ?cd|pipeline|github actions|integracao continua|entrega continua)/],['infinity',/\bdevops/],['branch',/\bgit\b/],
+    ['network',/(distribuid|microsservic|mensageria|kafka|rabbit)/],['layers',/(arquitetura de software|arquitetura|clean architecture|ddd)/],['shapes',/(orientacao a objetos|\boop\b|poo\b|design patterns|padroes de projeto|solid)/],['braces',/\b(javascript|typescript|java|json|node|c#|kotlin)/],
+    ['code',/\b(python|programacao|algoritmo|go\b|rust|ruby|php)/],['terminal',/\b(linux|shell|bash|terminal)/],['cloud',/\b(aws|azure|gcp|cloud|nuvem)/],['shield',/(seguranca|security|pentest)/],['key',/(criptografia|autenticacao|oauth)/],['bug',/\b(teste|testes|tdd|debug|qualidade)/],
+    ['gauge',/(performance|desempenho|otimizacao)/],['sparkles',/(inteligencia artificial|machine learning|\bllm|\bia\b|deep learning)/],['chart',/\b(dados|data|analise|estatistica|power bi|excel)/],['sigma',/(matematica|calculo|algebra)/],['cpu',/\b(hardware|processador|eletronica digital|arquitetura de computadores)/],
+    ['blocks',/\b(react|vue|angular|frontend|front-end|componentes)/],['phone',/\b(mobile|android|ios|flutter)/],['monitor',/\b(html|css|web|ui|ux)/],['server',/\b(backend|back-end|api|servidor)/],['flask',/\bquimica/],['atom',/\bfisica/],['leaf',/\b(biologia|ecologia|botanica)/],['heart',/\b(saude|medicina|anatomia|enfermagem)/],
+    ['wrench',/\b(mecanica|automotiv|manutencao)/],['zap',/\b(eletrica|eletronica)/],['music',/\b(musica|violao|piano|guitarra|harmonia)/],['palette',/\b(design|desenho|arte|ilustracao)/],['languages',/\b(ingles|japones|espanhol|frances|alemao|idioma|lingua)/],['pen',/\b(redacao|escrita|literatura)/],
+    ['cross',/\b(teologia|biblia|religiao)/],['landmark',/\b(historia|politica)/],['scale',/\b(direito|filosofia|etica)/],['globe',/\bgeografia/],['briefcase',/\b(negocios|financas|carreira|gestao|empreendedor)/],['checks',/\b(scrum|agil|produtividade)/]];
+  for(const [k,re] of R)if(re.test(t))return k;
+  return '';
+}
+
 /* ---------- páginas ---------- */
 const SCOL=['#2563EB','#0F766E','#B45309','#7C3AED','#DB2777','#0891B2','#65A30D','#9333EA'];
 const scol=id=>{const i=subjects.findIndex(s=>s.id===id);return SCOL[(i<0?0:i)%SCOL.length]};
-const sdot=id=>'<span class="sdot" style="background:'+scol(id)+'" aria-hidden="true"></span>';
+const sdot=id=>{const k=subj(id)?.icon;return k&&ICONS[k]?'<span class="sico" style="color:'+scol(id)+'" aria-hidden="true">'+icoSVG(k)+'</span>':'<span class="sdot" style="background:'+scol(id)+'" aria-hidden="true"></span>'};
+const stile=(id,big)=>{const k=subj(id)?.icon;return '<span class="stile'+(big?' big':'')+'" style="color:'+scol(id)+'" aria-hidden="true">'+(k&&ICONS[k]?icoSVG(k,big?26:20):'<i class="sdot" style="background:'+scol(id)+'"></i>')+'</span>'};
 function sideSubs(r){
   const el=document.getElementById('sideSubs');if(!el)return;
   const html=subjects.map(s=>{const d=dueOf(s.id).length;return '<a href="#a-'+esc(s.id)+'" title="'+esc(s.name)+(d?' · '+d+' para revisar':'')+'"'+(r==='a-'+s.id?' aria-current="page"':'')+'>'+sdot(s.id)+'<span class="nm">'+esc(s.name)+'</span>'+(d?'<span class="n">'+d+'</span>':'')+'</a>'}).join('')+
@@ -682,7 +784,7 @@ new MutationObserver(()=>{if(thm.busy)return;const r=document.documentElement;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-theme-set]');if(b){e.preventDefault();applyTheme(b.dataset.themeSet)}});
 function pgSubjects(){
   return '<div class="page"><div class="ph"><h1>Assuntos</h1><button data-nav="novo">Novo assunto</button></div>'+(subjects.length?'<div class="cards">'+subjects.map(s=>{const c=counts(s.id);
-    return '<a class="card scard" href="#a-'+esc(s.id)+'"><h3>'+esc(s.name)+'</h3><p class="goal">'+esc(s.goal)+'</p>'+barHTML(c)+legendHTML(c)+(s.import&&s.import.state!=='pronto'?'<span class="duetag" style="color:var(--mid)">'+(importing.has(s.id)?'Importando capítulos…':'Importação pausada')+'</span>':c.due?'<span class="duetag">'+plural(c.due,'item para revisar hoje','itens para revisar hoje')+'</span>':'')+'</a>'}).join('')+'</div>':'<div class="card empty"><h2>Nenhum assunto ainda</h2><p class="mut">Crie o primeiro e a IA monta o roadmap.</p><button data-nav="novo">Criar assunto</button></div>')+'</div>';
+    return '<a class="card scard" href="#a-'+esc(s.id)+'"><h3 class="sch">'+stile(s.id)+'<span>'+esc(s.name)+'</span></h3><p class="goal">'+esc(s.goal)+'</p>'+barHTML(c)+legendHTML(c)+(s.import&&s.import.state!=='pronto'?'<span class="duetag" style="color:var(--mid)">'+(importing.has(s.id)?'Importando capítulos…':'Importação pausada')+'</span>':c.due?'<span class="duetag">'+plural(c.due,'item para revisar hoje','itens para revisar hoje')+'</span>':'')+'</a>'}).join('')+'</div>':'<div class="card empty"><h2>Nenhum assunto ainda</h2><p class="mut">Crie o primeiro e a IA monta o roadmap.</p><button data-nav="novo">Criar assunto</button></div>')+'</div>';
 }
 function renderNew(app){
   const tgt=addTo&&subj(addTo);if(addTo&&!tgt)addTo=null;
@@ -743,7 +845,7 @@ function pgSubject(s){
     '<details class="menu"><summary aria-label="Mais ações">···</summary><div class="pop">'+(i.status==='novo'?'<button data-know="'+esc(i.id)+'">'+(arm.has('k'+i.id)?'Confirmar: já sei':'Já sei, pular para revisão')+'</button>':'')+'<button data-mlab="'+esc(i.id)+'">Criar laboratório deste item</button><button data-mitem="'+esc(i.id)+'">Materiais sobre este item</button><button class="danger" data-deli="'+esc(i.id)+'">'+(arm.has('d'+i.id)?'Confirmar remoção':'Remover item')+'</button></div></details></div></div>'};
   const tab=subTab[s.id]||'roadmap';
   return '<div class="page"><div class="crumb"><a href="#assuntos">Assuntos</a> / '+esc(s.name)+'</div>'+
-  '<div class="ph"><div><h1>'+esc(s.name)+'</h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
+  '<div class="ph"><div><h1 class="sh1"><button type="button" class="icobtn'+(s.icon&&ICONS[s.icon]?'':' empty')+'" data-icopick="'+esc(s.id)+'" style="color:'+scol(s.id)+'" aria-label="'+(s.icon&&ICONS[s.icon]?'Trocar o ícone de ':'Escolher um ícone para ')+esc(s.name)+'" title="'+(s.icon&&ICONS[s.icon]?'Trocar ícone':'Escolher ícone')+'">'+(s.icon&&ICONS[s.icon]?icoSVG(s.icon,26):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+'</button><span>'+esc(s.name)+'</span></h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
   '<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c.rev+'</b><span>dominados</span></div><div class="stat"><b style="color:var(--mid)">'+c.learn+'</b><span>aprendendo</span></div><div class="stat"><b>'+(c.n-c.rev-c.learn)+'</b><span>a começar</span></div></div>'+barHTML(c)+subTabs(s)+(tab!=='roadmap'?(tab==='mat'?pgMaterials(s):tab==='proj'?pgProjects(s):tab==='lab'?pgLabs(s):refSection(s,imping))+'</div>':
   (ex?'<p class="msg">Há um exercício em andamento. <a href="#exercicio">Continue ou descarte</a> antes de começar outro.</p>':'')+
   '<div class="acts"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?'Revisar '+plural(due.length,'item','itens'):'Nada para revisar hoje')+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?'Continuar: '+esc(nx.name):'Tudo em revisão')+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?'Analisando…':'Analisar meu progresso')+'</button><button class="sec" data-expo="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+' aria-expanded="'+!!exU(s.id).open+'">Expandir com IA</button></div>'+expandCard(s)+
@@ -987,7 +1089,7 @@ async function startImport(f){
     const newIds=toc.map(t=>t.id);
     if(!s){
       const name=E.name.value.trim()||bt,focus=E.focus.value.trim();
-      await db.doc('subjects/'+sid).set({name,goal:focus||'Dominar o conteúdo do livro “'+bt+'”.',focus,level:E.level.value,created:today(),
+      await db.doc('subjects/'+sid).set({icon:guessIcon(name+' '+(focus||'')),name,goal:focus||'Dominar o conteúdo do livro “'+bt+'”.',focus,level:E.level.value,created:today(),
         source:{kind:b.kind,unit:b.unit,title:bt,file:b.file,pages:b.pages,fp:b.fp,sections:b.sections.map((x,i)=>({i,title:x.title,p0:x.p0,p1:x.p1})),imported:[...sel]},
         toc,import:{state:'salvando',mode:'new',newIds,done:0,total:toc.length}});
     }else{
@@ -1198,7 +1300,7 @@ async function createSubjectAI({name,goal,level,prefs}){
   for(const m of r?.modulos||[])for(const it of m.itens||[]){if(!it?.nome)continue;let k=slug(it.id||it.nome);while(map[k])k+='-2';map[k]=sid+'--'+k;out.push({key:k,module:String(m.nome||'Geral'),name:String(it.nome),description:String(it.descricao||''),pre:it.prereqs||[],kind:'base'})}
   for(const c of r?.combinacoes||[]){if(!c?.nome)continue;let k=slug(c.id||c.nome);while(map[k])k+='-2';map[k]=sid+'--'+k;out.push({key:k,module:'Combinações',name:String(c.nome),description:String(c.descricao||''),pre:c.componentes||[],kind:'combo'})}
   if(!out.length)throw new Error('A IA não devolveu itens.');
-  await db.doc('subjects/'+sid).set({name,goal,level,prefs,created:today()});
+  await db.doc('subjects/'+sid).set({name,goal,level,prefs,icon:guessIcon(name+' '+goal),created:today()});
   for(const o of out)await db.doc('items/'+map[o.key]).set({subject:sid,module:o.module,name:o.name,description:o.description,kind:o.kind,prereqs:o.pre.map(p=>map[slug(p)]).filter(Boolean),order:order++,status:'novo',mastery:0,interval:0,ease:2.5,lapses:0,history:[]});
   return {sid,items:out.length,modules:[...new Set(out.map(o=>o.module))]};
 }
@@ -1259,8 +1361,8 @@ function asstToolsAll(){
       async i=>{const sid=reqSid(i.subject_id),s=subj(sid);return {id:sid,nome:s.name,objetivo:s.goal,prefs:s.prefs||'',livro:s.source?.title||'',livros_referencia:[...new Set((s.toc||[]).filter(t=>t.role==='ref').map(t=>t.book))],materiais:resOf(sid).length,analise:s.analysis||null,itens:itemsOf(sid).slice(0,80).map(x=>({id:x.id,nome:x.name,modulo:x.module,status:x.status,dominio:x.mastery||0,proxima_revisao:x.due||null}))}}),
     T('create_subject','Cria um assunto novo e gera o roadmap completo com a IA (leva até um minuto). Use "prefs" para o que o aluno disse sobre como quer os exercícios.',{name:{type:'string'},goal:{type:'string',description:'objetivo concreto do aluno'},level:{type:'string',enum:['iniciante','básico','intermediário','avançado']},prefs:{type:'string',description:'preferências de exercício, como instrução'}},['name','goal'],i=>'Criando o assunto “'+String(i.name||'')+'” e montando o roadmap',
       async i=>{const r=await createSubjectAI(i);asst.actions.push({label:'Abrir '+String(i.name),nav:'a-'+r.sid});return {subject_id:r.sid,itens:r.items,modulos:r.modules}}),
-    T('update_subject','Altera o objetivo e/ou as preferências de exercício (prefs) de um assunto. Para acrescentar a prefs existentes, leia antes com get_subject.',{subject_id:S,goal:{type:'string'},prefs:{type:'string'}},['subject_id'],i=>'Atualizando '+(subj(String(i.subject_id))?.name||'assunto'),
-      async i=>{const sid=reqSid(i.subject_id),u={};if(typeof i.goal==='string'&&i.goal.trim())u.goal=i.goal.trim();if(typeof i.prefs==='string')u.prefs=i.prefs.trim();if(!Object.keys(u).length)throw new Error('Nada para alterar.');await db.doc('subjects/'+sid).update(u);return {ok:true,...u}}),
+    T('update_subject','Altera o objetivo, as preferências de exercício (prefs) e/ou o ícone de um assunto. Para acrescentar a prefs existentes, leia antes com get_subject. icon: um dos nomes da lista; vazio volta ao ponto colorido.',{subject_id:S,goal:{type:'string'},prefs:{type:'string'},icon:{type:'string',enum:['',...Object.keys(ICONS)]}},['subject_id'],i=>'Atualizando '+(subj(String(i.subject_id))?.name||'assunto'),
+      async i=>{const sid=reqSid(i.subject_id),u={};if(typeof i.goal==='string'&&i.goal.trim())u.goal=i.goal.trim();if(typeof i.prefs==='string')u.prefs=i.prefs.trim();if(typeof i.icon==='string'&&(i.icon===''||ICONS[i.icon]))u.icon=i.icon;if(!Object.keys(u).length)throw new Error('Nada para alterar.');await db.doc('subjects/'+sid).update(u);return {ok:true,...u}}),
     T('add_items','Acrescenta itens ao roadmap de um assunto.',{subject_id:S,items:{type:'array',items:{type:'object',properties:{name:{type:'string'},description:{type:'string'},module:{type:'string'}},required:['name']}}},['subject_id','items'],i=>'Acrescentando '+plural((i.items||[]).length,'item','itens')+' ao roadmap',
       async i=>{const sid=reqSid(i.subject_id);let order=Math.max(0,...itemsOf(sid).map(x=>x.order||0))+1;const ids=[];
         for(const it of (Array.isArray(i.items)?i.items:[]).slice(0,30)){if(!it?.name)continue;let id=sid+'--'+slug(it.name);while(itm(id)||ids.includes(id))id+='-2';
@@ -2381,6 +2483,40 @@ function setSide(c,save){
 try{setSide(localStorage.getItem(SIDE_KEY)==='1',false)}catch(e){setSide(false,false)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sideTog')){e.preventDefault();setSide(!document.documentElement.classList.contains('side-c'),true)}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='\\'){e.preventDefault();setSide(!document.documentElement.classList.contains('side-c'),true)}});
+
+/* ---------- seletor de ícone ---------- */
+let icoFor=null,icoBack=null;
+function icoOpen(sid){
+  const s=subj(sid);if(!s)return;icoFor=sid;icoBack=document.activeElement;
+  let m=document.getElementById('icoModal');if(!m){m=document.createElement('div');m.id='icoModal';document.body.appendChild(m)}
+  const cur=s.icon||'',sug=guessIcon(s.name+' '+(s.goal||''));
+  const keys=Object.keys(ICONS).sort((a,b)=>(b===sug)-(a===sug));
+  m.innerHTML='<div class="icobg" data-icox></div><div class="icodlg" role="dialog" aria-modal="true" aria-labelledby="icoT" style="--sc:'+scol(sid)+'">'+
+    '<div class="icoh"><h2 id="icoT">Ícone de '+esc(s.name)+'</h2><button type="button" class="icoclose" data-icox aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'+
+    '<input id="icoQ" type="search" autocomplete="off" placeholder="Buscar: banco, música, segurança…" aria-label="Buscar ícone">'+
+    '<div class="icog" id="icoG">'+keys.map(k=>'<button type="button" class="icoi" data-icoset="'+k+'" data-q="'+esc(nrm(ICONS[k][0]+' '+ICONS[k][1]+' '+k))+'" aria-pressed="'+(cur===k)+'">'+icoSVG(k,24)+'<span>'+esc(ICONS[k][0])+'</span>'+(k===sug&&k!==cur?'<em>sugerido</em>':'')+'</button>').join('')+'</div>'+
+    '<p class="small mut icone" id="icoNone" hidden>Nenhum ícone com esse nome.</p>'+
+    '<div class="icof"><button type="button" class="sm ghost" data-icoset=""'+(cur?'':' disabled')+'>Usar só o ponto colorido</button></div></div>';
+  m.hidden=false;document.documentElement.classList.add('amodal-open');
+  setTimeout(()=>document.getElementById('icoQ')?.focus(),0);
+}
+function icoClose(){const m=document.getElementById('icoModal');if(m){m.hidden=true;m.innerHTML=''}document.documentElement.classList.remove('amodal-open');icoFor=null;const b=document.querySelector('[data-icopick]');(b||icoBack)?.focus?.()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest?.('[data-icopick],[data-icoset],[data-icox]');if(!t)return;
+  if(t.dataset.icopick!=null){e.preventDefault();icoOpen(t.dataset.icopick);return}
+  if(t.dataset.icox!=null){icoClose();return}
+  if(t.dataset.icoset!=null&&icoFor){const sid=icoFor,k=t.dataset.icoset,s=subj(sid);if(s)s.icon=k;render();icoClose();db.doc('subjects/'+sid).update({icon:k}).then(()=>setTimeout(()=>{if(!icoFor&&(!document.activeElement||document.activeElement===document.body))document.querySelector('[data-icopick]')?.focus()},80)).catch(()=>{})}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='icoQ')return;const q=nrm(e.target.value).trim();let n=0;
+  document.querySelectorAll('#icoG .icoi').forEach(b=>{const ok=!q||q.split(/\s+/).every(w=>b.dataset.q.includes(w));b.hidden=!ok;if(ok)n++});
+  const no=document.getElementById('icoNone');if(no)no.hidden=!!n});
+document.addEventListener('keydown',e=>{
+  if(!icoFor)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();icoClose();return}
+  if(e.key==='Enter'&&e.target.id==='icoQ'){const b=[...document.querySelectorAll('#icoG .icoi')].find(x=>!x.hidden);if(b){e.preventDefault();b.click()}return}
+  if(e.key==='Tab'){const f=[...document.querySelectorAll('.icodlg button:not([disabled]):not([hidden]),.icodlg input')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+},true);
 
 }
 </script>
