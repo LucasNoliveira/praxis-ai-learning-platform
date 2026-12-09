@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Pastas** para agrupar assuntos, com ícone (os mesmos ícones gerais e logos de tecnologia dos assuntos).
+  - Página Assuntos organizada por pasta, com "Sem pasta" no fim. "Nova pasta" no topo; cada pasta tem menu ··· para renomear, trocar o ícone, criar um assunto já dentro dela e apagar (os assuntos vão para "Sem pasta"; nenhum é apagado). Clicar no ícone da pasta também troca o ícone.
+  - Mover assuntos: arrastando o cartão para outra pasta, ou pelo menu ··· do assunto ("Mover para pasta", com "Nova pasta…"). No formulário de novo assunto dá para escolher a pasta.
+  - Barra lateral com as pastas abrindo e fechando (a escolha fica salva); a pasta do assunto aberto abre sozinha. Recolhida, cada pasta aparece como um ícone destacado.
+  - A migalha do assunto mostra a pasta ("Assuntos / Backend / Docker"). O assistente lista a pasta de cada assunto e move assuntos entre pastas (cria a pasta se não existir).
 - **Português ou inglês**: seletor PT | EN no rodapé da barra lateral. Troca toda a interface (menus, botões, mensagens, ajuda, datas e números) e faz a IA escrever em inglês o que ela gera dali em diante: exercícios, correções, roadmaps, projetos e respostas do assistente. A escolha fica salva neste navegador e no banco, e vale nos outros aparelhos. O conteúdo que você já criou (nomes de assuntos e itens, objetivos) não é traduzido.
 - **Ícones nos assuntos** (desenhados em traço, no estilo da barra lateral; sem emojis): 46 ícones para tecnologia (banco de dados, container, pipeline, Git, arquitetura, rede, segurança…) e outras áreas (química, física, biologia, música, idiomas, história, teologia, mecânica…). O ícone aparece na cor do assunto, no lugar do ponto colorido: barra lateral (também recolhida), Hoje, Assuntos, Projetos e etiquetas.
   - Para escolher, clique no quadrado ao lado do nome do assunto: abre um seletor com busca ("banco", "música", "segurança"), o ícone sugerido para o assunto marcado, e a opção de voltar ao ponto colorido. Funciona por teclado (Enter escolhe o primeiro resultado, Esc fecha).

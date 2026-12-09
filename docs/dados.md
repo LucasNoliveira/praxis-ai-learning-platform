@@ -8,6 +8,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | Campo | Tipo | Notas |
 |---|---|---|
 | name | string | |
+| folder | string? | id da pasta (`folders/<id>`); vazio = sem pasta |
 | icon | string? | ícone geral da lista `ICONS` (ex.: `database`) ou logo de tecnologia com prefixo `si:` (ex.: `si:docker`, lista `TECH`); vazio = ponto colorido |
 | goal | string | objetivo descrito pelo usuário |
 | level | string | iniciante, básico, intermediário, avançado |
@@ -120,6 +121,16 @@ Projetos práticos de um assunto ou globais (integradores). `id` = hash do assun
 | targets | array | `[{id, how}]`: pontos fracos que o projeto fortalece e o que exige de cada um |
 | base | string[] | itens fortes usados como apoio |
 | priorities, limits | string | prioridades e limitações do aluno no momento da sugestão |
+
+### `folders/<id>`
+Pastas que agrupam assuntos. `id` = `f-` + nome em slug.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| name | string | nome da pasta |
+| icon | string? | mesmo formato do ícone de assunto (`ICONS` ou `si:` + logo); vazio = ícone de pasta |
+| order | number | ordem na lista |
+| created | AAAA-MM-DD | |
 
 ### `settings/profile`
 Perfil global do aluno para os projetos integradores.
