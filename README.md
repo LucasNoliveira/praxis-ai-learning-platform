@@ -12,6 +12,15 @@ It runs as a **Claude artifact**: a single page (`index.html`) with its own data
 
 > The interface and generated content are in Brazilian Portuguese.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Today: daily spaced-repetition session](docs/screenshots/praxis-01-today.png) | ![Subjects organized in folders](docs/screenshots/praxis-02-subjects-and-folders.png) |
+| ![Subject roadmap by module](docs/screenshots/praxis-03-subject-roadmap.png) | ![Exercise in focus mode with the exercise AI](docs/screenshots/praxis-04-exercise.png) |
+| ![AI grading with feedback and next review](docs/screenshots/praxis-05-ai-grading.png) | ![Cross-subject project that targets weak spots](docs/screenshots/praxis-06-cross-subject-project.png) |
+| ![Assistant answering what to review today](docs/screenshots/praxis-07-assistant.png) | |
+
 ## Features
 
 - **Subjects and roadmaps.** Describe a goal ("containerize a Node API with Postgres") or import a book (PDF or EPUB). The AI builds modules, items with prerequisites, and items that combine several others.
