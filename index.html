@@ -641,6 +641,21 @@ a.dragging{opacity:.45}
 @media (min-width:901px){html.side-c .sgrip{display:none}}
 @media (prefers-reduced-motion:reduce){.sgrip,.cgrip{transition:none}}
 </style>
+<style>
+.rmmode{border:0;padding:0;margin:0;display:grid;gap:8px}
+.rmmode legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+.rmopt{display:flex!important;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:400!important}
+.rmopt:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.rmopt input{margin:3px 0 0;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.rmopt>span{display:grid;gap:2px;color:var(--ink)}
+.rmopt b{color:var(--ink);font-weight:600}
+.rmhint{margin:2px 0 0}
+.acts.isempty{display:none}
+.rmempty{margin:18px 0}
+.rmempty h2{margin:0 0 6px}
+.rmempty>p.mut{margin:0 0 14px;max-width:70ch}
+.rmeacts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
 <script>
 {
 
@@ -652,6 +667,7 @@ Object.assign(EN,{"Nova pasta": "New folder", "Nome da pasta": "Folder name", "C
 Object.assign(EN,{"Nome da nova pasta": "New folder name", "Arraste para reordenar; solte sobre outro assunto para criar uma pasta": "Drag to reorder; drop onto another subject to create a folder", "Pasta criada com ": "Folder created with ", " e ": " and "});
 Object.assign(EN,{'Arrastar para mover':'Drag to move'});
 Object.assign(EN,{' etapas':' milestones',' passo':' step',' passos':' steps'});
+Object.assign(EN,{"Roadmap": "Roadmap", "Gerar com a IA agora": "Generate with AI now", "A IA monta módulos e itens a partir do objetivo.": "The AI builds modules and items from your goal.", "Começar vazio": "Start empty", "Você adiciona os itens conforme estuda: à mão ou pedindo à IA.": "You add items as you study: by hand or by asking the AI.", "Criar assunto vazio": "Create empty subject", "Gerar roadmap": "Generate roadmap", "Objetivo opcional. Ajuda a IA nos exercícios e quando você pedir itens.": "Goal is optional. It helps the AI with exercises and when you ask for items.", "Roadmap vazio": "Empty roadmap", "Monte do seu jeito: acrescente itens conforme estuda (uma página de documentação, um vídeo, um capítulo, uma aula), escrevendo você mesmo ou pedindo à IA.": "Build it your way: add items as you study (a documentation page, a video, a chapter, a class), writing them yourself or asking the AI.", "Adicionar item": "Add item", "Gerar roadmap completo": "Generate full roadmap", "Montando o roadmap…": "Building the roadmap…", "Dica: em “Expandir com IA”, escolha “Um tema específico” e descreva o que você acabou de ver, ex.: “resolvers e o problema N+1, do vídeo que assisti”.": "Tip: in “Expand with AI”, choose “A specific topic” and describe what you just saw, e.g.: “resolvers and the N+1 problem, from the video I watched”.", "Não deu para gerar o roadmap: ": "Couldn’t generate the roadmap: "});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -993,6 +1009,48 @@ document.addEventListener('dragstart',e=>{const g=e.target.closest?.('.sgrip,.cg
   row.classList.add('dragging');},true);
 document.addEventListener('dragend',()=>document.querySelectorAll('a.dragging').forEach(x=>x.classList.remove('dragging')));
 
+
+/* ---------- assunto vazio ---------- */
+let rmErr={};
+async function createEmptySubject({name,goal,level,prefs,folder}){
+  name=String(name||'').trim();if(!name)throw new Error(TL('Faltou o nome ou o objetivo do assunto.'));
+  let sid=slug(name);if(subj(sid))sid+='-'+Date.now().toString(36).slice(-4);
+  const fo=String(folder||'');
+  await db.doc('subjects/'+sid).set({name,goal:String(goal||'').trim(),level:String(level||'iniciante'),prefs:String(prefs||'').trim(),icon:guessIcon(name,goal||''),folder:fld(fo)?fo:'',created:today()});fNewPre='';
+  return sid;
+}
+async function fillRoadmap(sid){
+  const s=subj(sid);if(!s||busy||!sample)return;busy='fill';rmErr[sid]='';render();
+  try{
+    const r=await sample.json(ROADMAP_PROMPT(s.name,s.goal||s.name,s.level||'iniciante',s.prefs||''),{modelTier:'complex'});
+    const map={},out=[];let order=itemsOf(sid).length;
+    for(const m of r?.modulos||[])for(const it of m.itens||[]){if(!it?.nome)continue;let k=slug(it.id||it.nome);while(map[k]||itm(sid+'--'+k))k+='-2';map[k]=sid+'--'+k;out.push({key:k,module:String(m.nome||'Geral'),name:String(it.nome),description:String(it.descricao||''),pre:it.prereqs||[],kind:'base'})}
+    for(const c of r?.combinacoes||[]){if(!c?.nome)continue;let k=slug(c.id||c.nome);while(map[k]||itm(sid+'--'+k))k+='-2';map[k]=sid+'--'+k;out.push({key:k,module:'Combinações',name:String(c.nome),description:String(c.descricao||''),pre:c.componentes||[],kind:'combo'})}
+    if(!out.length)throw new Error(TL('A IA não devolveu itens.'));
+    for(const o of out)await db.doc('items/'+map[o.key]).set({subject:sid,module:o.module,name:o.name,description:o.description,kind:o.kind,prereqs:o.pre.map(p=>map[slug(p)]).filter(Boolean),order:order++,status:'novo',mastery:0,interval:0,ease:2.5,lapses:0,history:[]});
+  }catch(e){rmErr[sid]=e?.code==='rate_limited'?TL('Você atingiu o limite de uso do Claude por agora. Tente mais tarde.'):TL('Não deu para gerar o roadmap: ')+(e?.message||e?.code||e)}
+  busy=false;render();
+}
+function emptyRm(s){
+  const run=busy==='fill';
+  return '<section class="card rmempty" aria-labelledby="rmeT"><h2 id="rmeT">'+TL('Roadmap vazio')+'</h2><p class="mut">'+TL('Monte do seu jeito: acrescente itens conforme estuda (uma página de documentação, um vídeo, um capítulo, uma aula), escrevendo você mesmo ou pedindo à IA.')+'</p>'+
+    '<div class="rmeacts"><button data-addfocus>'+TL('Adicionar item')+'</button><button class="sec" data-expo="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+' aria-expanded="'+!!exU(s.id).open+'">'+TL('Expandir com IA')+'</button><button class="sec" data-genrm="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+'>'+(run?TL('Montando o roadmap…'):TL('Gerar roadmap completo'))+'</button></div>'+
+    '<p class="tiny mut" style="margin:12px 0 0">'+TL('Dica: em “Expandir com IA”, escolha “Um tema específico” e descreva o que você acabou de ver, ex.: “resolvers e o problema N+1, do vídeo que assisti”.')+'</p>'+
+    (rmErr[s.id]?'<p class="msg err small">'+esc(rmErr[s.id])+'</p>':'')+'</section>';
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest?.('[data-addfocus],[data-genrm]');if(!t)return;
+  if(t.dataset.genrm!=null){fillRoadmap(t.dataset.genrm);return}
+  const i=document.querySelector('#ai input[name=n]');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus({preventScroll:true})}
+});
+function rmModeSync(f){
+  const empty=f.elements.rm?.value==='empty',g=f.elements.goal,b=f.querySelector('button[data-nfgo]');
+  if(g){g.required=!empty}
+  if(b){b.textContent=empty?TL('Criar assunto vazio'):TL('Gerar roadmap');b.disabled=!empty&&!sample}
+  const h=f.querySelector('.rmhint');if(h)h.hidden=!empty;
+}
+document.addEventListener('change',e=>{if(e.target.name==='rm'&&e.target.form?.id==='nf')rmModeSync(e.target.form)});
+
 /* ---------- páginas ---------- */
 const SCOL=['#2563EB','#0F766E','#B45309','#7C3AED','#DB2777','#0891B2','#65A30D','#9333EA'];
 const scol=id=>{const i=subjects.findIndex(s=>s.id===id);return SCOL[(i<0?0:i)%SCOL.length]};
@@ -1071,7 +1129,7 @@ function renderNew(app){
     TL('<label>Nome<input name="name" required placeholder="Ex.: Docker"></label>')+
     TL('<label>Objetivo <span>O que você quer conseguir fazer quando dominar o assunto. Quanto mais concreto, melhor o roadmap.</span><textarea name="goal" required placeholder="Ex.: containerizar uma API Node com Postgres, entender redes e volumes e montar um docker-compose para desenvolvimento."></textarea></label>')+lvl+
     TL('<label>Como você quer os exercícios? <span>Opcional. Ex.: “sempre práticos, com cenários reais de empresa e um diagrama da solução”.</span><textarea name="prefs" style="min-height:70px" placeholder="Deixe em branco para a IA escolher o formato."></textarea></label>')+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button'+(sample?'':' disabled')+TL('>Gerar roadmap</button>')+cancel+'</div>'+noAI+err+'</form></div></div>';return;
+    '<fieldset class="rmmode"><legend>'+TL('Roadmap')+'</legend><label class="rmopt"><input type="radio" name="rm" value="ai" checked><span><b>'+TL('Gerar com a IA agora')+'</b><span class="mut small">'+TL('A IA monta módulos e itens a partir do objetivo.')+'</span></span></label><label class="rmopt"><input type="radio" name="rm" value="empty"><span><b>'+TL('Começar vazio')+'</b><span class="mut small">'+TL('Você adiciona os itens conforme estuda: à mão ou pedindo à IA.')+'</span></span></label><p class="tiny mut rmhint" hidden>'+TL('Objetivo opcional. Ajuda a IA nos exercícios e quando você pedir itens.')+'</p></fieldset>'+'<div style="display:flex;gap:10px;flex-wrap:wrap"><button data-nfgo'+(sample?'':' disabled')+'>'+TL('Gerar roadmap')+'</button>'+cancel+'</div>'+noAI+err+'</form></div></div>';return;
   }
   if(busy==='read'){app.innerHTML=head+TL('<div class="card empty"><div class="spin"></div><h2>Lendo o livro</h2><p class="mut" id="rdp">')+esc(readMsg)+TL('</p><p class="mut small">Tudo acontece aqui no seu navegador. Livros grandes levam até um minuto.</p></div></div>');return}
   if(!book){
@@ -1117,7 +1175,7 @@ function pgSubject(s){
   '<div class="ph"><div><h1 class="sh1"><button type="button" class="icobtn'+(hasIco(s.icon)?'':' empty')+'" data-icopick="'+esc(s.id)+'" style="color:'+icoCol(s.id)+'" aria-label="'+(hasIco(s.icon)?TL('Trocar o ícone de '):TL('Escolher um ícone para '))+esc(s.name)+'" title="'+(hasIco(s.icon)?TL('Trocar ícone'):TL('Escolher ícone'))+'">'+(hasIco(s.icon)?icoSVG(s.icon,26):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+'</button><span>'+esc(s.name)+'</span></h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
   '<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c.rev+TL('</b><span>dominados</span></div><div class="stat"><b style="color:var(--mid)">')+c.learn+TL('</b><span>aprendendo</span></div><div class="stat"><b>')+(c.n-c.rev-c.learn)+TL('</b><span>a começar</span></div></div>')+barHTML(c)+subTabs(s)+(tab!=='roadmap'?(tab==='mat'?pgMaterials(s):tab==='proj'?pgProjects(s):tab==='lab'?pgLabs(s):refSection(s,imping))+'</div>':
   (ex?TL('<p class="msg">Há um exercício em andamento. <a href="#exercicio">Continue ou descarte</a> antes de começar outro.</p>'):'')+
-  '<div class="acts"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?TL('Revisar ')+plural(due.length,'item',TL('itens')):TL('Nada para revisar hoje'))+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?TL('Continuar: ')+esc(nx.name):TL('Tudo em revisão'))+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?TL('Analisando…'):TL('Analisar meu progresso'))+'</button><button class="sec" data-expo="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+' aria-expanded="'+!!exU(s.id).open+TL('">Expandir com IA</button></div>')+expandCard(s)+
+  (list.length?'':emptyRm(s))+'<div class="acts'+(list.length?'':' isempty')+'"><button data-rev="'+esc(s.id)+'"'+(due.length&&!ex?'':' disabled')+'>'+(due.length?TL('Revisar ')+plural(due.length,'item',TL('itens')):TL('Nada para revisar hoje'))+'</button><button class="sec" '+(nx&&!ex?'data-learn="'+esc(nx.id)+'"':'disabled')+'>'+(nx?TL('Continuar: ')+esc(nx.name):TL('Tudo em revisão'))+'</button><button class="sec" data-anl="'+esc(s.id)+'"'+(sample&&list.length&&!busy?'':' disabled')+'>'+(busy==='anl'?TL('Analisando…'):TL('Analisar meu progresso'))+'</button><button class="sec" data-expo="'+esc(s.id)+'"'+(sample&&!busy?'':' disabled')+' aria-expanded="'+!!exU(s.id).open+TL('">Expandir com IA</button></div>')+expandCard(s)+
   (a?TL('<details class="card analysis" open><summary style="cursor:pointer;list-style:none"><h3>Análise da IA <span class="mut small" style="font-weight:400">· ')+esc(fmtD(a.date))+'</span></h3></summary><p style="margin:10px 0">'+esc(a.resumo)+'</p>'+(a.fortes?.length?TL('<b class="small">Pontos fortes</b><ul class="small">')+a.fortes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.fracos?.length?TL('<b class="small">A reforçar</b><ul class="small">')+a.fracos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.proximo_passo?TL('<p class="small" style="margin:0"><b>Próximo passo:</b> ')+esc(a.proximo_passo)+'</p>':'')+'</details>':'')+
   mods.map(m=>{const d=m.l.filter(i=>i.status==='revisao').length;return '<section class="mod"><div class="modh"><h3>'+esc(m.n)+'</h3><span class="mut small">'+d+'/'+m.l.length+TL(' dominados</span></div><div class="items">')+m.l.map(itemHTML).join('')+'</div></section>'}).join('')+
   TL('<form class="addi" id="ai"><input name="n" required placeholder="Adicionar item ao roadmap" aria-label="Nome do item"><input name="m" placeholder="Módulo" list="mods" aria-label="Módulo" style="flex:0 1 200px"><datalist id="mods">')+mods.map(m=>'<option value="'+esc(m.n)+'">').join('')+TL('</datalist><button class="sec">Adicionar</button></form></div>'));
@@ -2475,7 +2533,8 @@ function openExpand(sid,focus,auto){const u=exU(sid);Object.assign(u,{open:true,
 /* ---------- IA: roadmap ---------- */
 const ROADMAP_PROMPT=(name,goal,level,prefs)=>'Você é um especialista em ensino de tecnologia. Monte o roadmap de estudo para o assunto "'+name+'".\nObjetivo do aluno: '+goal+'\nNível atual declarado: '+level+''+(prefs?'\nComo o aluno quer os exercícios: '+prefs+' (leve isso em conta ao definir itens que possam ser praticados desse jeito)':'')+'\n\nQuebre o assunto em itens pequenos e praticáveis com exercícios (um conceito ou habilidade por item, 15 a 35 itens no total), agrupados em módulos em ordem de aprendizado. Pule o que o nível declarado já cobre. Cada item pode ter pré-requisitos (ids de itens anteriores). Depois proponha de 2 a 6 COMBINAÇÕES: itens que juntam vários outros quando faz sentido praticá-los juntos (ex.: em SQL, WHERE + GROUP BY + HAVING).\nResponda APENAS com JSON: {"modulos":[{"nome":string,"itens":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","prereqs":["ids"]}]}],"combinacoes":[{"id":"slug-curto","nome":string,"descricao":string,"componentes":["ids de itens"]}]}';
 async function makeRoadmap(f){
-  const E=f.elements,name=E.name.value.trim(),goal=E.goal.value.trim(),level=E.level.value,prefs=(E.prefs?.value||'').trim(),folder=E.folder?.value||'';if(!name||!goal||busy)return;
+  const E=f.elements,name=E.name.value.trim(),goal=E.goal.value.trim(),level=E.level.value,prefs=(E.prefs?.value||'').trim(),folder=E.folder?.value||'',empty=E.rm?.value==='empty';if(!name||(!goal&&!empty)||busy)return;
+  if(empty){try{const sid=await createEmptySubject({name,goal,level,prefs,folder});go('a-'+sid)}catch(e){genErr=String(e?.message||e);render()}return}
   busy='roadmap';genErr='';render();
   try{const r=await createSubjectAI({name,goal,level,prefs,folder});busy=false;go('a-'+r.sid)}
   catch(e){busy=false;genErr=TL('Não deu para montar o roadmap: ')+(e.message||e.code||e);$('#app').innerHTML='';render()}
