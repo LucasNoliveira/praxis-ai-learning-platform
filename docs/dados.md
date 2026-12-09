@@ -8,6 +8,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | Campo | Tipo | Notas |
 |---|---|---|
 | name | string | |
+| order | number? | posição do assunto na barra lateral e na página Assuntos (dentro da pasta); sem ele, ordem alfabética |
 | folder | string? | id da pasta (`folders/<id>`); vazio = sem pasta |
 | icon | string? | ícone geral da lista `ICONS` (ex.: `database`) ou logo de tecnologia com prefixo `si:` (ex.: `si:docker`, lista `TECH`); vazio = ponto colorido |
 | goal | string | objetivo descrito pelo usuário |

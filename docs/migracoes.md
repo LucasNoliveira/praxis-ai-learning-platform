@@ -4,7 +4,7 @@ Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como 
 
 ## 1.2.0: assistente e preferências
 - Nova coleção `projects`.
-- Nova coleção `folders`; assuntos ganharam `folder`. Assuntos sem pasta continuam funcionando. Nada a converter.
+- Nova coleção `folders`; assuntos ganharam `folder` e `order`. Assuntos sem pasta continuam funcionando. Nada a converter.
 - `settings/profile` ganhou `lang` (idioma). Nada a converter.
 - Assuntos ganharam `icon` (opcional; sem ele, o ponto colorido de sempre). Nada a converter.
 - Itens ganharam `relearn`; exercícios ganharam `mode: relearn`, `relearnOf` e `attempt` (fixar no mesmo dia). Nada a converter.
