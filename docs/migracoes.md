@@ -4,6 +4,7 @@ Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como 
 
 ## 1.2.0: assistente e preferências
 - Nova coleção `projects`.
+- `settings/profile` ganhou `lang` (idioma). Nada a converter.
 - Assuntos ganharam `icon` (opcional; sem ele, o ponto colorido de sempre). Nada a converter.
 - Itens ganharam `relearn`; exercícios ganharam `mode: relearn`, `relearnOf` e `attempt` (fixar no mesmo dia). Nada a converter.
 - Projetos ganharam `scope: global`, `subjects`, `targets`, `base`, `priorities`, `limits` (projetos integradores). Nova coleção `settings` com o doc `profile`. Nada a converter.

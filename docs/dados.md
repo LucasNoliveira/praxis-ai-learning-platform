@@ -129,6 +129,7 @@ Perfil global do aluno para os projetos integradores.
 | priorities | string | o que é prioridade agora |
 | limits | string | limitações e contexto (tempo, máquina, custo) |
 | diag | objeto | `{text, date}`: última leitura da IA sobre o mapa de habilidades |
+| lang | `pt` \| `en` | idioma da interface e da IA (também em `localStorage` na chave `praxis-lang`) |
 
 ### `labs/<id>`
 Laboratórios gravados na pasta playground do computador do aluno.

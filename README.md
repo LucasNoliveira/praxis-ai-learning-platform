@@ -20,6 +20,7 @@ It runs as a **Claude artifact**: a single page (`index.html`) with its own data
 - **Exercise AI.** A chat beside each exercise that can give hints, explain, rewrite the prompt, swap the exercise or reveal the solution. Every use is recorded and adjusts the grade.
 - **Assistant (Ctrl+K).** Ask in plain language ("I want to study software architecture with hands-on system design exercises"). It acts through the platform's own tools, and anything that changes progress waits for your confirmation.
 - **Recommended materials.** Web search through the Exa connector. The AI picks the best links and explains why each one is worth it.
+- **Portuguese or English.** Switch the whole interface, and what the AI writes, between Portuguese and English.
 - **Projects.** Three project ideas per subject (small, medium and portfolio), with milestones and AI review of what you built.
 - **Cross-subject projects.** A global Projects page maps your strengths and weak spots across every subject and suggests projects that combine them: your strong skills carry the project while it targets what you need to improve, within your stated priorities and limits.
 - **Labs.** The AI writes a real project to a folder on your computer through a local MCP server: an experiment, a guided mini-project with tests, or a legacy refactoring. When you hand it in, the AI reads your files and grades them.

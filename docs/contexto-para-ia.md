@@ -235,3 +235,12 @@ Padrões:
 10. Lembrete diário de revisões.
 
 Itens antigos do `BACKLOG.md`: exportar e importar backup pela página, página do item com histórico completo, editar pré-requisitos, expandir o roadmap com a IA e importar sites pelo chat.
+
+## Idiomas (português e inglês)
+
+- O idioma vem de `localStorage['praxis-lang']` (`pt` ou `en`, padrão `pt`) e também fica em `settings/profile.lang`. Trocar recarrega a página.
+- **Textos de interface** ficam em português no código, envolvidos por `TL('texto')`. O dicionário `EN` (no topo do script) mapeia cada texto exato para o inglês, com o HTML intacto. Ao criar ou mudar um texto de interface: envolva com `TL(...)` e acrescente a tradução em `EN`. Um texto sem entrada em `EN` aparece em português.
+- **Nunca** envolva com `TL` valores internos: status (`novo`, `aprendendo`, `revisao`…), rotas, chaves de dados, valores de `enum`, nomes de módulo gravados, comparações. Eles continuam em português nos dois idiomas.
+- **Prompts para a IA** ficam em português. Em inglês, `wrapSample` acrescenta ao fim de cada pedido uma instrução para escrever em inglês tudo o que o aluno lê.
+- Datas usam `LOC` (`pt-BR` ou `en-US`) e decimais usam `DEC`.
+- O conteúdo do aluno (assuntos, itens, objetivos) não é traduzido.
