@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Heatmap de estudos no estilo do GitHub ("Atividade"): um quadrado por dia do último ano, com cor pela quantidade de exercícios corrigidos. Mostra sequência atual, maior sequência e dias ativos. Fica em Hoje e em Histórico (respeita o filtro de assunto); passar o mouse mostra exercícios e minutos do dia, e clicar num dia filtra o Histórico por ele.
 - **Assunto vazio**: no formulário de novo assunto, escolha "Começar vazio" em vez de "Gerar com a IA agora". Nome, objetivo (opcional nesse caso), nível, como quer os exercícios e pasta continuam valendo para a IA. O assunto abre com "Roadmap vazio" e três caminhos: adicionar um item à mão, "Expandir com IA" (descrevendo o que você acabou de ver, numa página, vídeo ou aula) ou "Gerar roadmap completo" quando quiser.
 - **Pastas** para agrupar assuntos, com ícone (os mesmos ícones gerais e logos de tecnologia dos assuntos).
   - Página Assuntos organizada por pasta, com "Sem pasta" no fim. "Nova pasta" no topo; cada pasta tem menu ··· para renomear, trocar o ícone, criar um assunto já dentro dela e apagar (os assuntos vão para "Sem pasta"; nenhum é apagado). Clicar no ícone da pasta também troca o ícone.

@@ -24,6 +24,30 @@ button.sm{min-height:36px;padding:0 12px;font-size:14px}button:disabled{opacity:
 input,select,textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}input,select{min-height:46px;padding:0 12px}
 .mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}code,pre,.code{font-family:"JetBrains Mono",ui-monospace,monospace}pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hmcard{margin-top:24px}.hmcard .ch{margin-bottom:10px}
+.hmwrap{overflow-x:auto;padding-bottom:2px}
+svg.hm{display:block;width:100%;min-width:640px;height:auto}
+svg.hm text{font-size:9px;fill:var(--mut)}
+svg.hm rect{cursor:pointer;outline:none}
+.hm0{fill:var(--soft);stroke:var(--line);stroke-width:.6}
+.hm1{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.hm2{fill:color-mix(in srgb,var(--acc) 52%,var(--card))}
+.hm3{fill:color-mix(in srgb,var(--acc) 76%,var(--card))}
+.hm4{fill:var(--acc)}
+svg.hm rect.hmsel{stroke:var(--ink);stroke-width:1.4}
+.hmleg i.hm0{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.hmleg i.hm1{background:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.hmleg i.hm2{background:color-mix(in srgb,var(--acc) 52%,var(--card))}
+.hmleg i.hm3{background:color-mix(in srgb,var(--acc) 76%,var(--card))}
+.hmleg i.hm4{background:var(--acc)}
+.hmfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:10px;font-size:13px;color:var(--mut)}
+.hmst{display:flex;flex-wrap:wrap;gap:6px 18px}.hmst b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hmleg{display:flex;align-items:center;gap:4px;font-size:12px}.hmleg i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.hmleg i:first-of-type{margin-left:4px}.hmleg i:last-of-type{margin-right:4px}
+.hmday{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px}.hmday span{font-weight:600}
+#hmTip{position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;box-shadow:var(--sh)}
+#hmTip span{display:block;opacity:.75;margin-top:1px}
 </style>
 </head>
 <body>
@@ -668,6 +692,7 @@ Object.assign(EN,{"Nome da nova pasta": "New folder name", "Arraste para reorden
 Object.assign(EN,{'Arrastar para mover':'Drag to move'});
 Object.assign(EN,{' etapas':' milestones',' passo':' step',' passos':' steps'});
 Object.assign(EN,{"Roadmap": "Roadmap", "Gerar com a IA agora": "Generate with AI now", "A IA monta módulos e itens a partir do objetivo.": "The AI builds modules and items from your goal.", "Começar vazio": "Start empty", "Você adiciona os itens conforme estuda: à mão ou pedindo à IA.": "You add items as you study: by hand or by asking the AI.", "Criar assunto vazio": "Create empty subject", "Gerar roadmap": "Generate roadmap", "Objetivo opcional. Ajuda a IA nos exercícios e quando você pedir itens.": "Goal is optional. It helps the AI with exercises and when you ask for items.", "Roadmap vazio": "Empty roadmap", "Monte do seu jeito: acrescente itens conforme estuda (uma página de documentação, um vídeo, um capítulo, uma aula), escrevendo você mesmo ou pedindo à IA.": "Build it your way: add items as you study (a documentation page, a video, a chapter, a class), writing them yourself or asking the AI.", "Adicionar item": "Add item", "Gerar roadmap completo": "Generate full roadmap", "Montando o roadmap…": "Building the roadmap…", "Dica: em “Expandir com IA”, escolha “Um tema específico” e descreva o que você acabou de ver, ex.: “resolvers e o problema N+1, do vídeo que assisti”.": "Tip: in “Expand with AI”, choose “A specific topic” and describe what you just saw, e.g.: “resolvers and the N+1 problem, from the video I watched”.", "Não deu para gerar o roadmap: ": "Couldn’t generate the roadmap: "});
+Object.assign(EN,{"Atividade":"Activity","exercício no último ano":"exercise in the last year","exercícios no último ano":"exercises in the last year","Mapa de atividade: ":"Activity map: ","dia seguido":"day streak","dias seguidos":"day streak","maior sequência":"longest streak","dia ativo":"active day","dias ativos":"active days","Menos":"Less","Mais":"More","exercício":"exercise","exercícios":"exercises","Nenhum exercício":"No exercises","Mostrando ":"Showing ","Ver todos":"Show all"});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -703,7 +728,7 @@ const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').re
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 
 let db=null,sample=null,SQL=null,subjects=[],items=[],exs=[],loaded=false;
-let perceived=null,busy=false,genMsg='',genErr='',lastId=null,fxKey='',backTo='#inicio',histF='';
+let perceived=null,busy=false,genMsg='',genErr='',lastId=null,fxKey='',backTo='#inicio',histF='',histDay='';
 const arm=new Set();let clock=null,tick=null;
 
 /* ---------- SQL no navegador ---------- */
@@ -782,6 +807,7 @@ function render(){
   else if(r==='projetos'){app.innerHTML=pgGP();postProj()}
   else if(r==='historico')app.innerHTML=pgHist();
   else app.innerHTML=pgHome();
+  try{hmScroll()}catch(e){}
 }
 function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'||a.id==='sfrenIn'||a.id==='fNewIn'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
@@ -1083,7 +1109,7 @@ function pgHome(){
   TL('<section class="card qcard"><div class="ch"><h2>Fila de hoje</h2></div>')+(rows||TL('<p class="mut small qempty">Nada na fila. As revisões aparecem aqui quando um item vence.</p>'))+'</section></div>'+
   TL('<aside class="hside"><section class="card"><div class="ch" style="margin:0"><h2>Próximos 7 dias</h2><span class="mut small">revisões</span></div><div class="fc" role="img" aria-label="')+esc(days.map(d=>d.l+': '+d.n).join(', '))+'">'+days.map((d,k)=>'<i'+(k?'':' class="t"')+' style="height:'+Math.round(d.n/mx*100)+'%"></i>').join('')+'</div><div class="fcl">'+days.map(d=>'<span>'+esc(d.l)+'</span>').join('')+'</div></section>'+
   TL('<section class="card"><div class="ch"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="sprog">')+subjects.map(s=>{const c=counts(s.id);return '<a href="#a-'+esc(s.id)+'"><span class="top2">'+sdot(s.id)+'<span>'+esc(s.name)+'</span><span>'+c.rev+'/'+c.n+'</span></span>'+barHTML(c)+'</a>'}).join('')+'</div></section>'+
-  projHome()+'</aside></div>'+
+  projHome()+'</aside></div>'+heatHTML('')+
   TL('<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small"><b>Fixar no mesmo dia:</b> com nota 0–2 numa revisão, o item volta no fim da fila de hoje numa variação curta, até você acertar uma vez (no máximo 3 tentativas). Esse acerto não aumenta o intervalo: o item volta amanhã para confirmar.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>');
 }
 const thm={t:'auto',host:null,hostCS:'',busy:false};
@@ -1189,9 +1215,66 @@ function refSection(s,imping){
     return '<div class="lrow"><div><b>'+esc(b)+'</b><span class="mut small">'+plural(ids.length,'parte','partes')+TL(' · apoia ')+plural(n,'item',TL('itens'))+(sug?' · '+plural(sug,TL('item sugerido'),TL('itens sugeridos')):'')+'</span></div><button class="sm ghost danger" data-delref="'+esc(b)+'">'+(arm.has('r'+b)?TL('Confirmar remoção'):TL('Remover'))+'</button></div>'}).join(''):
   '<p class="mut small" style="margin:0">'+(its.length?TL('Nenhum ainda. Um livro de referência dá contexto, boas práticas e exemplos aos exercícios sem mudar o foco do roadmap. A IA também pode sugerir itens que o livro cobre e que fazem sentido para o seu objetivo.'):TL('Crie o roadmap antes de adicionar livros de referência.'))+'</p>')+last+'</section>';
 }
+
+/* ---------- heatmap de estudos ---------- */
+const exDay=e=>{const t=e.gradedAt||e.created;if(!t)return '';const d=new Date(t);return isNaN(d)?'':iso(d)};
+function heatData(sid){
+  const m={};for(const e of exs){if(e.status!=='graded'||(sid&&e.subject!==sid))continue;const d=exDay(e);if(!d)continue;const r=m[d]||(m[d]={n:0,secs:0});r.n++;r.secs+=+e.secs||0}
+  return m;
+}
+function heatStats(m){
+  const t=today();let cur=0,d=m[t]?t:addDays(t,-1);while(m[d]){cur++;d=addDays(d,-1)}
+  const ks=Object.keys(m).sort();let best=0,run=0,prev='';for(const k of ks){run=prev&&addDays(prev,1)===k?run+1:1;best=Math.max(best,run);prev=k}
+  return {cur,best};
+}
+function heatHTML(sid,opt={}){
+  const m=heatData(sid),t=today(),now=new Date();
+  const end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(6-now.getDay()));
+  const start=new Date(end.getFullYear(),end.getMonth(),end.getDate()-7*53+1);
+  const C=11,G=3,P=C+G,L=28,TOP=16,W=53;
+  let cells='',months='',lastM=-9,yr=0,active=0,mx=4;
+  for(let i=0;i<W*7;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);const k=iso(d);if(k<=t&&m[k])mx=Math.max(mx,m[k].n)}
+  for(let w=0;w<W;w++){
+    const d0=new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7);
+    for(let k=0;k<7;k++){const dm=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+k);if(dm.getDate()===1&&w<W-1&&w-lastM>=3){lastM=w;months+='<text x="'+(L+w*P)+'" y="10">'+esc(dm.toLocaleDateString(LOC,{month:'short'}).replace('.',''))+'</text>'}}
+    for(let k=0;k<7;k++){
+      const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+k),ds=iso(d);if(ds>t)continue;
+      const r=m[ds],n=r?r.n:0;if(n){yr+=n;active++}
+      const lv=n?Math.min(4,Math.ceil(4*n/mx)):0;
+      cells+='<rect class="hm'+lv+(histDay===ds&&opt.sel?' hmsel':'')+'" x="'+(L+w*P)+'" y="'+(TOP+k*P)+'" width="'+C+'" height="'+C+'" rx="2" data-hd="'+ds+'" data-hn="'+n+'" data-hm="'+Math.round((r?.secs||0)/60)+'"/>';
+    }
+  }
+  const wd=k=>new Date(2024,0,7+k).toLocaleDateString(LOC,{weekday:'short'}).replace('.','');
+  const days=[1,3,5].map(k=>'<text x="0" y="'+(TOP+k*P+9)+'">'+esc(wd(k))+'</text>').join('');
+  const st=heatStats(m),Wd=L+W*P,H=TOP+7*P;
+  const leg=[0,1,2,3,4].map(l=>'<i class="hm'+l+'"></i>').join('');
+  return '<section class="card hmcard"'+(opt.id?' id="'+opt.id+'"':'')+'><div class="ch"><h2>'+TL('Atividade')+'</h2><span class="mut small">'+plural(yr,TL('exercício no último ano'),TL('exercícios no último ano'))+'</span></div>'+
+    '<div class="hmwrap"><svg class="hm" viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="'+esc(TL('Mapa de atividade: ')+plural(yr,TL('exercício no último ano'),TL('exercícios no último ano')))+'">'+months+days+cells+'</svg></div>'+
+    '<div class="hmfoot"><div class="hmst"><span><b>'+st.cur+'</b> '+(st.cur===1?TL('dia seguido'):TL('dias seguidos'))+'</span><span><b>'+st.best+'</b> '+TL('maior sequência')+'</span><span><b>'+active+'</b> '+(active===1?TL('dia ativo'):TL('dias ativos'))+'</span></div><div class="hmleg">'+TL('Menos')+leg+TL('Mais')+'</div></div></section>';
+}
+function hmTip(e){
+  let tip=document.getElementById('hmTip');const r=e.target.closest?.('rect[data-hd]');
+  if(!r){if(tip)tip.hidden=true;return}
+  if(!tip){tip=document.createElement('div');tip.id='hmTip';tip.setAttribute('role','tooltip');document.body.appendChild(tip)}
+  const n=+r.dataset.hn,mn=+r.dataset.hm;
+  tip.innerHTML='<b>'+(n?plural(n,TL('exercício'),TL('exercícios')):TL('Nenhum exercício'))+'</b>'+(mn?' · '+mn+' min':'')+'<span>'+esc(fmtD(r.dataset.hd))+'</span>';
+  tip.hidden=false;const b=r.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+b.width/2-tip.offsetWidth/2))+'px';
+  tip.style.top=(b.top-tip.offsetHeight-8)+'px';
+}
+document.addEventListener('mouseover',hmTip);
+document.addEventListener('scroll',()=>{const t=document.getElementById('hmTip');if(t)t.hidden=true},true);
+document.addEventListener('click',e=>{
+  const r=e.target.closest?.('rect[data-hd]');
+  if(r){const d=r.dataset.hd;const tip=document.getElementById('hmTip');if(tip)tip.hidden=true;
+    if(route()==='historico'){histDay=histDay===d?'':d;render()}else if(+r.dataset.hn){histDay=d;histF='';go('historico')}return}
+  if(e.target.closest?.('[data-hdayx]')){histDay='';render()}
+});
+function hmScroll(){document.querySelectorAll('.hmwrap').forEach(w=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=w.scrollWidth})}
+
 function pgHist(){
-  const g=exs.filter(e=>e.status==='graded'&&(!histF||e.subject===histF));
-  return TL('<div class="page"><div class="ph"><h1>Histórico</h1>')+(subjects.length>1?TL('<label class="filter small">Assunto<select id="hf"><option value="">Todos</option>')+subjects.map(s=>'<option value="'+esc(s.id)+'"'+(histF===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>':'')+'</div>'+
+  const g=exs.filter(e=>e.status==='graded'&&(!histF||e.subject===histF)&&(!histDay||exDay(e)===histDay));
+  return TL('<div class="page"><div class="ph"><h1>Histórico</h1>')+(subjects.length>1?TL('<label class="filter small">Assunto<select id="hf"><option value="">Todos</option>')+subjects.map(s=>'<option value="'+esc(s.id)+'"'+(histF===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>':'')+'</div>'+heatHTML(histF,{sel:1})+(histDay?'<div class="hmday"><span>'+TL('Mostrando ')+esc(fmtD(histDay))+'</span><button class="sm ghost" data-hdayx>'+TL('Ver todos')+'</button></div>':'')+
   (g.length?'<div class="items">'+g.map(e=>{const fg=e.finalGrades||{};const ids=exItems(e);const avg=ids.length?ids.reduce((a,id)=>a+(+fg[id]||0),0)/ids.length:0;
     return '<details class="h"><summary><div class="hrow"><div><b>'+esc(e.titulo||TL('Exercício'))+'</b><div class="mut small">'+esc(subj(e.subject)?.name||'')+' · '+modeLbl(e,1)+' · '+esc(fmtD((e.gradedAt||'').slice(0,10)))+' · '+fmtT(e.secs)+'</div><div class="small">'+esc(ids.map(id=>(itm(id)?.name||id)+': '+(fg[id]??'–')).join(' · '))+'</div></div><span class="score" style="color:'+gradeColor(Math.round(avg))+'">'+avg.toFixed(1).replace('.',DEC)+'</span></div></summary>'+
     '<p class="prompt small" style="margin-top:12px">'+esc(e.enunciado)+TL('</p><p class="small"><b>Sua resposta</b></p><pre>')+esc(e.solution)+'</pre>'+(e.answer?.diagram?.nodes?.length?diagramSVG(e.answer.diagram):'')+TL('<p class="small"><b>Correção</b></p><p class="prompt small">')+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?TL('<p class="small"><b>Resposta sugerida</b></p><pre>')+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre>':'')+'</details>'}).join('')+'</div>':TL('<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>'))+'</div>';
