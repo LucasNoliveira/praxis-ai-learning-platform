@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- "Entender" na barra lateral (e na barra inferior do celular), logo abaixo de Hoje. Em telas de até 420 px os rótulos da barra inferior ficam menores e cortam com reticências para caber os seis itens.
 - **Entender um conceito** (`#entender`): você traz o que quer entender, onde travou, de onde veio (livro, documentação, vídeo…) e, se quiser, cola o trecho. A IA explica em camadas: ideia central, ponte com o que você já domina, analogia, exemplo resolvido, armadilhas e diagrama. Botões "Mais simples", "Mais técnico", "Outro exemplo" e "Por quê?", e perguntas livres. Uma pergunta de checagem ("agora com suas palavras") é corrigida de 0 a 5. Depois a IA propõe onde guardar: ligar a um item existente, criar item ou módulo num assunto, criar um assunto novo (vazio, com opção de gerar o roadmap) ou guardar avulso com revisão leve; nada é criado sem confirmação. Itens ligados passam a "aprendendo" e ganham "Ver explicação salva". Conceitos avulsos voltam em Hoje para responder de memória antes de reler. Entradas: botão em Hoje, "Me explica este item" no menu do item e o assistente (open_page `entender`).
 - Histórico refeito: lista única do mais recente para o mais antigo, agrupada por dia (Hoje, Ontem…), com nota em selo ("/5"), notas por item em etiquetas, busca (título, item, enunciado), filtros por resultado (Errei, Parcial, Acertei) e tipo (Aprendizado, Revisão, Reaprendizado), resumo do filtro (quantidade, média, tempo de prática), paginação de 30 em 30 e detalhe que abre em largura total com sua resposta e a resposta sugerida lado a lado, correção formatada e ações (abrir assunto, perguntar ao assistente). Corrige a ordem (antes vinha do mais antigo) e o layout em três colunas que quebrava ao expandir.
 - Voz no assistente: botão de microfone que transcreve a fala no campo (Ctrl+M), modo "Conversa por voz" (a mensagem é enviada quando você para de falar e a resposta é lida em voz alta, em frases curtas) e botão "Ouvir" em cada resposta. Usa as capacidades `dictation` e `tts` do artefato; some quando a visualização não oferece (Safari, Firefox, apps de celular).
@@ -91,6 +92,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Criar assunto por objetivo usa a mesma rotina do assistente.
 
 ### Corrigido
+- O item ativo da navegação principal não ficava destacado: o atributo `aria-current` era criado sem o valor `page` que o estilo espera.
 - Menus "···" em telas menores: o menu do assunto abria para fora da tela (à esquerda) em larguras até 1024 px; o menu da pasta no fim da página ficava cortado embaixo ou atrás do botão "Exercício em andamento"; o menu do exercício ficava atrás do rodapé. Agora o menu escolhe o lado e abre para cima quando falta espaço, com rolagem própria; no celular (até 640 px) vira uma folha que sobe de baixo, com fundo escurecido e itens de 48 px. Também ganharam navegação por setas, Home/End, Esc devolvendo o foco e foco visível.
 
 ## [1.1.0] - 2026-12-04
