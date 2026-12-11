@@ -137,7 +137,8 @@ svg.hm rect.hmsel{stroke:var(--ink);stroke-width:1.4}
  .hxt{white-space:normal}
 }
 
-details.menu>.pop{z-index:70;overflow-y:auto;overscroll-behavior:contain}
+details.menu>.pop{z-index:70;width:max-content;min-width:190px;max-width:min(340px,calc(100vw - 16px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+details.menu>.pop button{white-space:normal;text-align:left}
 details.menu>.pop.al{left:0;right:auto}
 details.menu>.pop.up{top:auto;bottom:calc(100% + 4px)}
 details.menu summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -146,7 +147,7 @@ details.menu[open]>summary{background:var(--soft)}
 .pop button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 @media (max-width:640px){
  details.menu[open]>summary::before{content:'';position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.38);cursor:default}
- details.menu>.pop,details.menu>.pop.al,details.menu>.pop.up{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));min-width:0;max-height:min(72vh,560px);padding:8px;border-radius:16px;box-shadow:0 -6px 40px rgba(0,0,0,.28);animation:sheetIn .16s ease-out}
+ details.menu>.pop,details.menu>.pop.al,details.menu>.pop.up{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;min-width:0;max-height:min(72vh,560px);padding:8px;border-radius:16px;box-shadow:0 -6px 40px rgba(0,0,0,.28);animation:sheetIn .16s ease-out}
  details.menu>.pop button{min-height:48px;font-size:16px;border-radius:10px}
  details.menu>.pop .poph{font-size:13px;padding:8px 12px 4px}
  html.menu-sheet .live{visibility:hidden}
