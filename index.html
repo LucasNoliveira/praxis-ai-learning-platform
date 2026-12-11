@@ -154,6 +154,57 @@ details.menu[open]>summary{background:var(--soft)}
 }
 @keyframes sheetIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){details.menu>.pop{animation:none}}
+
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hent{display:inline-flex;align-items:center;gap:8px}
+.ent .ph p{max-width:720px}
+.eform{display:grid;gap:14px}
+.ef{display:grid;gap:6px}.ef>span{font-weight:600;font-size:14px}.ef>span i{font-weight:400;font-style:normal;color:var(--mut);font-size:13px}
+.ef textarea,.ef input,.ef select,.esrc textarea{width:100%}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.esrc summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acct)}
+.esrc textarea{margin-top:8px}
+.eacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.eload{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mut)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);display:inline-block;animation:espin .8s linear infinite;vertical-align:-2px}
+@keyframes espin{to{transform:rotate(360deg)}}
+.elist{margin-top:16px;display:grid;gap:2px}.elist .ch{margin-bottom:6px}
+.erec{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.erec:hover,.erec:focus-visible{background:var(--soft)}.erec:focus-visible{outline:2px solid var(--acc)}
+.eq0{margin:4px 0 0}
+.eexp{display:grid;gap:4px;padding:22px 24px}
+.esec{padding:12px 0;border-top:1px solid var(--line)}.esec:first-child{border-top:0;padding-top:0}
+.esec h3{margin:0 0 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.esec.core p{font-size:17px;line-height:1.6}
+.esec.core{padding-bottom:4px}.esec.bridge+.esec{border-top:0}
+.esec.bridge{background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:10px;padding:12px 14px;margin:6px 0}
+.esec.bridge h3{color:var(--acct)}
+.esec ul{margin:0;padding-left:20px}.esec li{margin:4px 0}
+.ecode{margin:8px 0 10px;font-size:13px;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre}
+.edg{margin-top:6px}
+.esrcv{margin-top:10px}.esrcv summary{cursor:pointer;font-size:13px;color:var(--mut)}
+.esrcv blockquote{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--line);color:var(--mut);white-space:pre-wrap;font-size:14px;max-height:280px;overflow:auto;border-radius:0}
+.enosrc{margin:10px 0 0}
+.eref,.echk,.eroute{margin-top:16px}
+.echips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ethr{border-top:1px solid var(--line);padding:14px 0 4px}
+.ethr .eq{font-weight:600;margin:0 0 6px;color:var(--acct)}
+.eref form{margin-top:12px}
+.echk h2,.eroute h2{margin:0 0 6px}
+.echq{font-size:16px;font-weight:500;margin:0 0 12px}
+.echk textarea{width:100%;min-height:96px;margin-bottom:10px}
+.egr{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px;border-radius:10px;background:var(--soft)}
+.egr .hg{min-width:52px}
+.eopts{display:grid;gap:10px;margin:12px 0}
+.eopt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.eopt.top{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.eopt p{margin:2px 0 0}
+.ekind{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ewhat{font-size:15px}
+.eman{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:8px;margin-top:6px}
+.eroute.done p{margin:4px 0}
+@media (max-width:640px){.erow,.eman{grid-template-columns:1fr}.eopt{flex-direction:column;align-items:stretch}.eexp{padding:16px}.hent{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -801,6 +852,7 @@ Object.assign(EN,{"Roadmap": "Roadmap", "Gerar com a IA agora": "Generate with A
 Object.assign(EN,{"Atividade":"Activity","exercício no último ano":"exercise in the last year","exercícios no último ano":"exercises in the last year","Mapa de atividade: ":"Activity map: ","dia seguido":"day streak","dias seguidos":"day streak","maior sequência":"longest streak","dia ativo":"active day","dias ativos":"active days","Menos":"Less","Mais":"More","exercício":"exercise","exercícios":"exercises","Nenhum exercício":"No exercises","Mostrando ":"Showing ","Ver todos":"Show all"});
 Object.assign(EN,{"O microfone foi negado para este artefato. Dá para liberar no menu Permissões do artefato.":"The microphone was denied for this artifact. You can allow it in the artifact's Permissions menu.","O ditado não está disponível nesta visualização.":"Dictation isn't available in this view.","O ditado está ocupado. Tente de novo em instantes.":"Dictation is busy. Try again in a moment.","O microfone ou o serviço de voz falhou. Tente de novo.":"The microphone or the speech service failed. Try again.","Não consegui abrir o microfone.":"I couldn't open the microphone."," (o código está na tela) ":" (the code is on screen) ","A leitura em voz alta foi desligada para este artefato.":"Reading aloud was turned off for this artifact.","Muita leitura em pouco tempo. Tente de novo daqui a pouco.":"Too much reading in a short time. Try again shortly.","Toque em Ouvir para escutar a resposta.":"Tap Listen to hear the reply.","O microfone está em uso. Ouça a resposta quando terminar de falar.":"The microphone is in use. Listen to the reply when you finish speaking.","Parar":"Stop","Ouvir":"Listen","Ouvir esta resposta":"Listen to this reply","Você fala, a mensagem vai sozinha quando você para, e a resposta é lida em voz alta":"You speak, the message sends itself when you pause, and the reply is read aloud","Conversa por voz":"Voice chat","Parar de ouvir":"Stop listening","Falar":"Speak","Falar (Ctrl+M)":"Speak (Ctrl+M)","Lendo a resposta":"Reading the reply","Ouvindo… a mensagem vai quando você parar de falar.":"Listening… the message sends when you stop talking.","Ouvindo… toque no microfone para parar.":"Listening… tap the mic to stop.","Conversa por voz ligada: toque no microfone ou use Ctrl+M para falar.":"Voice chat is on: tap the mic or press Ctrl+M to speak."});
 Object.assign(EN,{"<1 min":"<1 min","Hoje":"Today","Ontem":"Yesterday","Enunciado":"Prompt","Sua resposta":"Your answer","Resposta sugerida":"Suggested answer","Correção":"Feedback","Abrir assunto":"Open subject","Perguntar ao assistente":"Ask the assistant","Nota média":"Average grade","Exercício":"Exercise","Nenhum exercício com esses filtros":"No exercises match these filters","Tente outro termo ou limpe os filtros.":"Try another term or clear the filters.","Limpar filtros":"Clear filters","média ":"average "," de prática":" of practice","Sem data":"No date","Mostrar mais":"Show more","Buscar por título, item ou enunciado":"Search by title, item or prompt","Buscar no histórico":"Search history","Assunto":"Subject","Todos os assuntos":"All subjects","Resultado":"Result","Todos":"All","Errei":"Missed","Parcial":"Partial","Acertei":"Got it","Tipo":"Type","Aprendizado":"Learning","Revisão":"Review","Reaprendizado":"Relearning","Remover filtro de dia":"Remove day filter","Histórico":"History","Sobre o exercício \"":"About the exercise \"","\" que fiz em ":"\" I did on "});
+Object.assign(EN,{"Livro": "Book", "Documentação": "Documentation", "Vídeo": "Video", "Artigo": "Article", "Aula ou curso": "Class or course", "Outro": "Other", "A IA não devolveu a explicação.": "The AI didn't return an explanation.", "Não consegui gerar a explicação.": "I couldn't generate the explanation.", "Mais simples": "Simpler", "Mais técnico": "More technical", "Outro exemplo": "Another example", "Por quê?": "Why?", "Não consegui responder agora. Tente de novo.": "I couldn't answer right now. Try again.", "Não consegui corrigir agora. Tente de novo.": "I couldn't grade it right now. Try again.", "Só guardar a explicação, com uma revisão leve daqui a alguns dias.": "Just keep the explanation, with a light review in a few days.", "Não consegui sugerir um destino agora.": "I couldn't suggest a destination right now.", "Conceitos": "Concepts", "Fundamentos": "Fundamentals", "Não consegui aplicar.": "I couldn't apply it.", "Adicionado por você a partir de uma explicação.": "Added by you from an explanation.", "O que você quer entender?": "What do you want to understand?", "Ex.: por que o React re-renderiza um componente filho quando o pai muda de estado?": "E.g.: why does React re-render a child component when the parent's state changes?", "Onde você travou?": "Where did you get stuck?", "opcional, mas ajuda muito": "optional, but it helps a lot", "Ex.: entendi o que é, mas não quando usar": "E.g.: I get what it is, but not when to use it", "De onde veio": "Where it came from", "Não informar": "Don't say", "Relacionado a": "Related to", "Deixar a IA decidir depois": "Let the AI decide later", "Colar o trecho que você estava estudando": "Paste the passage you were studying", "Cole aqui o parágrafo do livro, da documentação ou a transcrição do vídeo. A explicação vai se basear nele.": "Paste the paragraph from the book or docs, or the video transcript. The explanation will be based on it.", "Montando a explicação…": "Building the explanation…", "Explicar": "Explain", "Depois da explicação, uma pergunta rápida confere se você entendeu e a IA sugere onde guardar isso.": "After the explanation, a quick question checks whether you got it and the AI suggests where to keep it.", "Montando núcleo, analogia, exemplo resolvido e armadilhas…": "Building the core idea, analogy, worked example and pitfalls…", "Para rever hoje": "To review today", "responda de memória antes de reler": "answer from memory before rereading", "Conceitos recentes": "Recent concepts", "avulso · rever em ": "standalone · review on ", "sem destino": "not saved yet", "nota ": "grade ", "A ideia central": "The core idea", "Conectando com o que você já sabe": "Connecting to what you already know", "Analogia": "Analogy", "Exemplo resolvido": "Worked example", "Armadilhas comuns": "Common pitfalls", "Diagrama": "Diagram", "Trecho de origem": "Source passage", "Sem trecho de origem: explicação geral da IA. Confira em uma fonte confiável se for algo crítico.": "No source passage: this is the AI's general explanation. Check a reliable source if it's critical.", "Pensando…": "Thinking…", "Pergunte algo sobre esta explicação": "Ask something about this explanation", "Pergunta sobre a explicação": "Question about the explanation", "Perguntar": "Ask", "Responda de memória": "Answer from memory", "Agora com suas palavras": "Now in your own words", "Ainda falta: ": "Still missing: ", "Explique como se fosse para um colega. Não precisa ser perfeito.": "Explain it as if to a colleague. It doesn't have to be perfect.", "Corrigindo…": "Grading…", "Tentar de novo": "Try again", "Conferir": "Check", "Pular e decidir onde guardar": "Skip and choose where to keep it", "Guardado. Ele volta para você rever em 2 dias, em Hoje.": "Saved. It comes back for review in 2 days, on Today.", "Ligado ao item “": "Linked to the item “", "” em ": "” in ", ". A explicação fica salva no item.": ". The explanation is saved on the item.", "Assunto “": "Subject “", "” criado com este conceito como primeiro item.": "” created with this concept as its first item.", "Item “": "Item “", "” adicionado em ": "” added to ", "Guardado": "Saved", "Praticar agora": "Practice now", "Gerar o roadmap do assunto": "Generate the subject's roadmap", "Abrir ": "Open ", "Entender outro conceito": "Understand another concept", "Onde está guardado": "Where it's saved", "Abrir assunto": "Open subject", "Onde isso fica na sua praxis?": "Where does this go in your praxis?", "Olhando seus assuntos e roadmaps…": "Looking at your subjects and roadmaps…", "Ligar a um item": "Link to an item", "Novo item": "New item", "Novo assunto": "New subject", "Só guardar": "Just keep it", "com roadmap": "with roadmap", "Revisão leve em 2 dias": "Light review in 2 days", "Sugestões da IA. Nada é criado sem você confirmar.": "AI suggestions. Nothing is created until you confirm.", "Guardar": "Keep", "Ligar": "Link", "Criar": "Create", "Assunto": "Subject", "Módulo (opcional)": "Module (optional)", "Módulo": "Module", "Nome do item": "Item name", "Adicionar": "Add", "Escolher outro assunto…": "Choose another subject…", "Conceito não encontrado": "Concept not found", "Entender um conceito": "Understand a concept", "Traga o que você leu, assistiu ou estudou e travou. A explicação vem em camadas, você confere se entendeu e a IA sugere onde isso entra na sua praxis.": "Bring what you read, watched or studied and got stuck on. The explanation comes in layers, you check whether you got it, and the AI suggests where it fits in your praxis.", "Entender": "Understand", "Novo conceito": "New concept", "Mostrar a explicação": "Show the explanation", "A IA notou: ": "The AI noticed: ", "conceito avulso · responda de memória": "standalone concept · answer from memory", "rever": "review", "Rever": "Review", "Ver explicação salva": "See saved explanation", "Me explica este item": "Explain this item to me", "Nova explicação": "New explanation", "Entender: ": "Understand: "});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -914,10 +966,11 @@ function render(){
   else if(r.startsWith('a-')&&subj(r.slice(2))){app.innerHTML=pgSubject(subj(r.slice(2)));postProj()}
   else if(r==='projetos'){app.innerHTML=pgGP();postProj()}
   else if(r==='historico')app.innerHTML=pgHist();
+  else if(r==='entender'||r.startsWith('entender/')){app.innerHTML=pgEnt();entPaintDiagrams()}
   else app.innerHTML=pgHome();
   try{hmScroll()}catch(e){}
 }
-function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'||a.id==='sfrenIn'||a.id==='fNewIn'||a.id==='hq'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
+function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'||a.id==='sfrenIn'||a.id==='fNewIn'||a.id==='hq'||a.id==='entAns'||a.id==='entAskIn'||a.closest?.('#entF')||a.closest?.('#entMan')))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
 /* ---------- ícones dos assuntos (traço, grade 24, mesmo estilo da barra lateral) ---------- */
 const ICONS={
@@ -1190,6 +1243,7 @@ const SCOL=['#2563EB','#0F766E','#B45309','#7C3AED','#DB2777','#0891B2','#65A30D
 const scol=id=>{const i=subjects.findIndex(s=>s.id===id);return SCOL[(i<0?0:i)%SCOL.length]};
 const sdot=id=>{const k=subj(id)?.icon;return hasIco(k)?'<span class="sico" style="color:'+icoCol(id)+'" aria-hidden="true">'+icoSVG(k)+'</span>':'<span class="sdot" style="background:'+scol(id)+'" aria-hidden="true"></span>'};
 const stile=(id,big)=>{const k=subj(id)?.icon;return '<span class="stile'+(big?' big':'')+'" style="color:'+icoCol(id)+'" aria-hidden="true">'+(hasIco(k)?icoSVG(k,big?26:20):'<i class="sdot" style="background:'+scol(id)+'"></i>')+'</span>'};
+const ENT_ICO='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>';
 function pgHome(){
   if(!subjects.length)return '<div class="page">'+asstHome()+TL('<div class="card empty"><h2>Comece criando um assunto</h2><p class="mut">Descreva o que você quer aprender e a IA monta um roadmap com os itens, do básico às combinações.</p><button data-nav="novo">Criar assunto</button></div></div>');
   const due=items.filter(isDue),ex=current(),h=new Date().getHours();
@@ -1209,12 +1263,13 @@ function pgHome(){
   const rows=dueSubs.map(x=>'<div class="qrow">'+sdot(x.s.id)+'<div class="qt"><b>'+esc(x.s.name)+'</b><span class="mut">'+esc(x.d.slice(0,3).map(i=>i.name).join(', '))+(x.d.length>3?TL(' e mais ')+(x.d.length-3):'')+'</span></div><span class="pill due">'+plural(x.d.length,TL('revisão'),TL('revisões'))+'</span><button class="sm" data-rev="'+esc(x.s.id)+'"'+dis+TL('>Revisar ')+x.d.length+'</button></div>').join('')+
     rel.map(i=>'<div class="qrow">'+sdot(i.subject)+'<div class="qt"><b>'+esc(i.name)+'</b><span class="mut">'+esc(subj(i.subject)?.name||'')+TL(' · errou hoje, tentativa ')+relTry(i)+TL(' de ')+REL_MAX+TL('</span></div><span class="pill fix">fixar</span><button class="sm sec" data-relnow="')+esc(i.id)+'"'+dis+TL('>Fixar</button></div>')).join('')+
     learn.map(x=>'<div class="qrow">'+sdot(x.s.id)+'<div class="qt"><b>'+esc(x.i.name)+'</b><span class="mut">'+esc(x.s.name)+(x.i.status==='aprendendo'?TL(' · domínio ')+(+x.i.mastery||0)+'%':'')+'</span></div><span class="pill new">'+(x.i.status==='aprendendo'?TL('aprendendo'):TL('novo'))+'</span><button class="sm sec" data-learn="'+esc(x.i.id)+'"'+dis+TL('>Estudar</button></div>')).join('');
+  const cdue=cptDue();const crow=cdue.map(c=>'<div class="qrow"><span class="sdot" style="background:var(--acc)" aria-hidden="true"></span><div class="qt"><b>'+esc(c.title)+'</b><span class="mut">'+TL('conceito avulso · responda de memória')+'</span></div><span class="pill new">'+TL('rever')+'</span><button class="sm sec" data-crev="'+esc(c.id)+'">'+TL('Rever')+'</button></div>').join('');
   const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()+k);const ds=iso(d);return {l:k?d.toLocaleDateString(LOC,{weekday:'short'}).replace('.',''):TL('Hoje'),n:items.filter(i=>i.status==='revisao'&&i.due&&(k?i.due===ds:i.due<=ds)).length}});
   const mx=Math.max(1,...days.map(d=>d.n));
-  return '<div class="page"><div class="hhead"><div><p>'+esc(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+'</p><h1>'+(h<12?TL('Bom dia'):h<18?TL('Boa tarde'):TL('Boa noite'))+'</h1></div></div>'+
+  return '<div class="page"><div class="hhead"><div><p>'+esc(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+'</p><h1>'+(h<12?TL('Bom dia'):h<18?TL('Boa tarde'):TL('Boa noite'))+'</h1></div><button class="sec hent" data-entgo>'+ENT_ICO+TL('Entender um conceito')+'</button></div>'+
   TL('<section class="hero" aria-label="Sessão de hoje">')+hero+'</section>'+
   '<div class="hgrid"><div class="hmain">'+asstHome()+
-  TL('<section class="card qcard"><div class="ch"><h2>Fila de hoje</h2></div>')+(rows||TL('<p class="mut small qempty">Nada na fila. As revisões aparecem aqui quando um item vence.</p>'))+'</section></div>'+
+  TL('<section class="card qcard"><div class="ch"><h2>Fila de hoje</h2></div>')+((rows+crow)||TL('<p class="mut small qempty">Nada na fila. As revisões aparecem aqui quando um item vence.</p>'))+'</section></div>'+
   TL('<aside class="hside"><section class="card"><div class="ch" style="margin:0"><h2>Próximos 7 dias</h2><span class="mut small">revisões</span></div><div class="fc" role="img" aria-label="')+esc(days.map(d=>d.l+': '+d.n).join(', '))+'">'+days.map((d,k)=>'<i'+(k?'':' class="t"')+' style="height:'+Math.round(d.n/mx*100)+'%"></i>').join('')+'</div><div class="fcl">'+days.map(d=>'<span>'+esc(d.l)+'</span>').join('')+'</div></section>'+
   TL('<section class="card"><div class="ch"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="sprog">')+subjects.map(s=>{const c=counts(s.id);return '<a href="#a-'+esc(s.id)+'"><span class="top2">'+sdot(s.id)+'<span>'+esc(s.name)+'</span><span>'+c.rev+'/'+c.n+'</span></span>'+barHTML(c)+'</a>'}).join('')+'</div></section>'+
   projHome()+'</aside></div>'+heatHTML('')+
@@ -1303,7 +1358,7 @@ function pgSubject(s){
       i.status==='aprendendo'?TL('<span>Domínio ')+(+i.mastery||0)+'%</span>':'<span>'+(pre.length?TL('Depois de ')+esc(pre.map(x=>x.name).join(', ')):TL('Pronto para começar'))+'</span>';
     const prim=i.status==='revisao'?'<button class="sm sec" data-prac="'+esc(i.id)+'"'+(ex?' disabled':'')+TL('>Praticar</button>'):'<button class="sm" data-learn="'+esc(i.id)+'"'+(ex?' disabled':'')+TL('>Estudar</button>');
     return '<div class="it"><span class="ring '+esc(i.status)+'" style="--p:'+(+i.mastery||0)+'" title="'+esc({novo:TL('A começar'),aprendendo:TL('Aprendendo'),revisao:TL('Dominado, em revisão')}[i.status]||'')+'"></span><div><span class="nm">'+esc(i.name)+'</span>'+(i.kind==='combo'?TL('<span class="kind">combinação</span>'):'')+(i.origin==='ref'?'<span class="kind" title="'+esc(i.why||'')+TL('">sugerido pelo livro</span>'):'')+(i.origin==='ia'&&i.status==='novo'?'<span class="kind" title="'+esc(i.why||'')+TL('">sugerido pela IA</span>'):'')+(i.description?'<div class="d">'+esc(i.description)+'</div>':'')+(i.sources?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.sources[0]);return t?TL('<div class="src">Fonte: ')+esc((t.book&&t.book!==s.source?.title?t.book+' — ':'')+srcLabel(t,s.source?.unit))+'</div>':''})():'')+(i.refs?.length&&s.toc?(()=>{const t=s.toc.find(t=>t.id===i.refs[i.refs.length-1]);return t?TL('<div class="src">Apoio: ')+esc((t.book?t.book+' — ':'')+srcLabel(t,s.source?.unit))+(i.refs.length>1?TL(' e mais ')+(i.refs.length-1):'')+'</div>':''})():'')+((i.origin==='ref'||i.origin==='ia')&&i.why&&i.status==='novo'?TL('<div class="note">Por que entrou: ')+esc(i.why)+'</div>':'')+(i.lastNote?TL('<div class="note">IA: ')+esc(i.lastNote)+'</div>':'')+'</div><div class="meta">'+meta+'</div><div class="ia">'+prim+
-    TL('<details class="menu"><summary aria-label="Mais ações">···</summary><div class="pop">')+(i.status==='novo'?'<button data-know="'+esc(i.id)+'">'+(arm.has('k'+i.id)?TL('Confirmar: já sei'):TL('Já sei, pular para revisão'))+'</button>':'')+'<button data-mlab="'+esc(i.id)+TL('">Criar laboratório deste item</button><button data-mitem="')+esc(i.id)+TL('">Materiais sobre este item</button><button class="danger" data-deli="')+esc(i.id)+'">'+(arm.has('d'+i.id)?TL('Confirmar remoção'):TL('Remover item'))+'</button></div></details></div></div>'};
+    TL('<details class="menu"><summary aria-label="Mais ações">···</summary><div class="pop">')+(i.status==='novo'?'<button data-know="'+esc(i.id)+'">'+(arm.has('k'+i.id)?TL('Confirmar: já sei'):TL('Já sei, pular para revisão'))+'</button>':'')+'<button data-ment="'+esc(i.id)+'">'+((i.concepts||[]).some(cpt)?TL('Ver explicação salva'):TL('Me explica este item'))+'</button>'+((i.concepts||[]).some(cpt)?'<button data-ment="'+esc(i.id)+'" data-efresh>'+TL('Nova explicação')+'</button>':'')+'<button data-mlab="'+esc(i.id)+TL('">Criar laboratório deste item</button><button data-mitem="')+esc(i.id)+TL('">Materiais sobre este item</button><button class="danger" data-deli="')+esc(i.id)+'">'+(arm.has('d'+i.id)?TL('Confirmar remoção'):TL('Remover item'))+'</button></div></details></div></div>'};
   const tab=subTab[s.id]||'roadmap';
   return TL('<div class="page"><div class="crumb"><a href="#assuntos">Assuntos</a> / ')+fCrumb(s)+esc(s.name)+'</div>'+
   '<div class="ph"><div><h1 class="sh1"><button type="button" class="icobtn'+(hasIco(s.icon)?'':' empty')+'" data-icopick="'+esc(s.id)+'" style="color:'+icoCol(s.id)+'" aria-label="'+(hasIco(s.icon)?TL('Trocar o ícone de '):TL('Escolher um ícone para '))+esc(s.name)+'" title="'+(hasIco(s.icon)?TL('Trocar ícone'):TL('Escolher ícone'))+'">'+(hasIco(s.icon)?icoSVG(s.icon,26):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+'</button><span>'+esc(s.name)+'</span></h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+prefsLine(s)+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+asstBar(s)+
@@ -1379,6 +1434,232 @@ document.addEventListener('click',e=>{
   if(e.target.closest?.('[data-hdayx]')){histDay='';render()}
 });
 function hmScroll(){document.querySelectorAll('.hmwrap').forEach(w=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=w.scrollWidth})}
+
+
+/* ---------- Entender um conceito ---------- */
+let concepts=[];
+const EKIND={livro:TL('Livro'),doc:TL('Documentação'),video:TL('Vídeo'),artigo:TL('Artigo'),aula:TL('Aula ou curso'),outro:TL('Outro')};
+const entNew=()=>({cid:'',q:'',stuck:'',kind:'',src:'',sid:'',iid:'',busy:'',err:'',answer:'',ask:'',routing:null,routeErr:'',applied:null,review:false,showExp:true,manual:false});
+let ent=entNew();
+const cpt=id=>concepts.find(c=>c.id===id);
+const cptDue=()=>concepts.filter(c=>c.revisit&&c.revisit<=today()&&!(c.links||[]).length);
+function mdFull(t){
+  let olN=0;const parts=String(t||'').split(/```/);let out='';
+  parts.forEach((p,k)=>{if(k%2){const nl=p.indexOf('\n'),lang=(nl<0?p:p.slice(0,nl)).trim().toLowerCase(),code=nl<0?'':p.slice(nl+1);
+      out+=lang==='mermaid'?'<div class="edg" data-mmd="'+esc(code)+'"></div>':'<pre class="ecode"><code>'+esc(code.replace(/\n$/,''))+'</code></pre>'}
+    else{let h=mdLite(p);h=h.replace(/<ol>([\s\S]*?)<\/ol>/g,(m,inner)=>{const n=(inner.match(/<li>/g)||[]).length,st=olN+1;olN+=n;return '<ol'+(st>1?' start="'+st+'"':'')+'>'+inner+'</ol>'});if(/<(p|ul)>/.test(h.replace(/<ol[\s\S]*?<\/ol>/g,'')))olN=0;out+=h}});
+  return out;
+}
+function entPaintDiagrams(){document.querySelectorAll('.edg[data-mmd]').forEach(el=>{const c=el.getAttribute('data-mmd');el.removeAttribute('data-mmd');renderDiagrams(el,'```mermaid\n'+c+'\n```')})}
+function entKnown(){
+  return items.filter(i=>i.status==='revisao'||(+i.mastery||0)>=60).sort((a,b)=>(+b.mastery||0)-(+a.mastery||0)).slice(0,30).map(i=>i.name+' ('+(subj(i.subject)?.name||'')+')');
+}
+function entCtx(c){
+  const s=subj(c.subject),i=itm(c.item);
+  return (s?'\nASSUNTO RELACIONADO: '+s.name+' — objetivo do aluno: '+(s.goal||'')+(s.level?' (nível '+s.level+')':''):'')+(i?'\nITEM DO ROADMAP: '+i.name+(i.description?' — '+i.description:'')+(i.lastNote?'\nÚltima observação da IA sobre o aluno neste item: '+i.lastNote:''):'');
+}
+async function entExplain(){
+  const q=String(ent.q||'').trim();if(!q||!sample||ent.busy)return;
+  ent.busy='exp';ent.err='';render();
+  const known=entKnown(),c={question:q,stuck:String(ent.stuck||'').trim(),source:{kind:ent.kind||'',excerpt:String(ent.src||'').trim().slice(0,12000)},subject:ent.sid||'',item:ent.iid||''};
+  try{
+    const r=await sample.json('Você é um professor excelente. O aluno estudou algo e quer ENTENDER um conceito de verdade. Explique em português, sob medida para ele.\n\nO QUE ELE QUER ENTENDER:\n'+q+
+      (c.stuck?'\n\nONDE ELE TRAVOU:\n'+c.stuck:'')+(c.source.excerpt?'\n\nTRECHO QUE ELE ESTAVA ESTUDANDO ('+(EKIND[c.source.kind]||'fonte')+'). Baseie a explicação nele e não contradiga o trecho; se algo do trecho estiver desatualizado ou impreciso, diga:\n'+c.source.excerpt:'')+entCtx(c)+
+      (known.length?'\n\nO QUE O ALUNO JÁ DOMINA (use como ponte quando ajudar, sem forçar): '+known.join('; '):'')+
+      '\n\nRegras: núcleo curto e preciso; analogia que preserve o mecanismo (diga onde ela falha); exemplo RESOLVIDO passo a passo, concreto, com código ou números quando fizer sentido (use blocos ```); armadilhas = erros e confusões comuns; diagrama em Mermaid só se o conceito tiver fluxo, estrutura ou relação entre partes (senão vazio). A checagem deve exigir que o aluno explique ou aplique o conceito com as próprias palavras, não decorar.'+
+      '\n\nResponda APENAS com JSON: {"titulo":"nome curto do conceito","nucleo":"3 a 5 frases","ponte":"1 a 2 frases ligando a algo que ele já domina, ou vazio","analogia":"1 parágrafo","exemplo":"markdown com o exemplo resolvido passo a passo","armadilhas":["até 4 itens"],"diagrama":"código Mermaid sem cercas, ou vazio","checagem":{"pergunta":"pergunta curta","resposta_esperada":"o que uma boa resposta contém","criterios":["até 4"]}}',{modelTier:'default'});
+    if(!r?.nucleo)throw new Error(TL('A IA não devolveu a explicação.'));
+    const doc={question:q,stuck:c.stuck,source:{kind:c.source.kind,excerpt:c.source.excerpt.slice(0,4000)},subject:c.subject,item:c.item,title:String(r.titulo||q).slice(0,120),
+      exp:{core:String(r.nucleo||''),bridge:String(r.ponte||''),analogy:String(r.analogia||''),example:String(r.exemplo||''),pitfalls:(Array.isArray(r.armadilhas)?r.armadilhas:[]).map(String).slice(0,6),diagram:String(r.diagrama||'').replace(/^```(?:mermaid)?\s*|```\s*$/g,'').trim()},
+      check:{q:String(r.checagem?.pergunta||''),expected:String(r.checagem?.resposta_esperada||''),criteria:(r.checagem?.criterios||[]).map(String).slice(0,6)},
+      thread:[],attempts:[],links:[],created:new Date().toISOString(),updated:new Date().toISOString()};
+    const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    await db.doc('concepts/'+id).set(doc);concepts=[{id,...doc},...concepts.filter(x=>x.id!==id)];
+    Object.assign(ent,{cid:id,busy:'',answer:'',routing:null,applied:null});
+    if(c.item){const it=itm(c.item);if(it)await db.doc('items/'+it.id).update({concepts:[...new Set([...(it.concepts||[]),id])]})}
+    if(route()!=='entender/'+id)location.hash='entender/'+id;else render();
+  }catch(e){ent.busy='';ent.err=String(e?.message||e)||TL('Não consegui gerar a explicação.');render()}
+}
+const EREF={simples:'Explique de novo de forma MAIS SIMPLES, como para quem está vendo pela primeira vez, com outra abordagem.',tecnico:'Aprofunde de forma MAIS TÉCNICA e precisa: detalhes de implementação, termos corretos, casos de borda.',exemplo:'Dê OUTRO exemplo resolvido, num cenário diferente do primeiro.',porque:'Explique o PORQUÊ: que problema esse conceito resolve, o que dava errado sem ele e por que ele foi desenhado assim.'};
+async function entRefine(kind,free){
+  const c=cpt(ent.cid);if(!c||!sample||ent.busy)return;const ask=kind?EREF[kind]:String(free||'').trim();if(!ask)return;
+  ent.busy='ref';ent.err='';render();
+  const label=kind?{simples:TL('Mais simples'),tecnico:TL('Mais técnico'),exemplo:TL('Outro exemplo'),porque:TL('Por quê?')}[kind]:ask;
+  try{
+    const r=await sample('Você é o professor que deu esta explicação. Responda em português, direto e didático, em markdown (use blocos ``` para código e ```mermaid para diagramas quando ajudar).\n\nCONCEITO: '+c.title+'\nPERGUNTA ORIGINAL: '+c.question+(c.stuck?'\nONDE TRAVOU: '+c.stuck:'')+'\n\nEXPLICAÇÃO DADA:\nNúcleo: '+c.exp.core+'\nAnalogia: '+c.exp.analogy+'\nExemplo: '+c.exp.example+
+      (c.source?.excerpt?'\n\nTRECHO DE ORIGEM:\n'+c.source.excerpt.slice(0,4000):'')+((c.thread||[]).length?'\n\nCONVERSA ATÉ AQUI:\n'+c.thread.slice(-4).map(x=>'P: '+x.q+'\nR: '+String(x.a).slice(0,1500)).join('\n'):'')+'\n\nPEDIDO DO ALUNO: '+ask,{modelTier:'default',cache:false});
+    const th=[...(c.thread||[]),{q:label,a:String(r.text||'').trim()}].slice(-12);
+    await db.doc('concepts/'+c.id).update({thread:th,updated:new Date().toISOString()});c.thread=th;ent.ask='';
+  }catch(e){ent.err=TL('Não consegui responder agora. Tente de novo.')}
+  ent.busy='';render();
+  setTimeout(()=>{const l=[...document.querySelectorAll('.ethr')].pop();l?.scrollIntoView({block:'start',behavior:'smooth'})},60);
+}
+async function entCheck(){
+  const c=cpt(ent.cid),a=String(ent.answer||'').trim();if(!c||!a||!sample||ent.busy)return;
+  ent.busy='chk';ent.err='';render();
+  try{
+    const r=await sample.json('Corrija a resposta do aluno a uma pergunta de checagem de entendimento. Seja justo: o que importa é se ele entendeu o mecanismo, não as palavras exatas. Feedback em português, curto (2 a 4 frases), começando pelo que está certo e terminando no que falta.\n\nCONCEITO: '+c.title+'\nPERGUNTA: '+c.check.q+'\nO QUE UMA BOA RESPOSTA CONTÉM: '+c.check.expected+'\nCRITÉRIOS: '+(c.check.criteria||[]).join('; ')+'\n\nRESPOSTA DO ALUNO:\n'+a.slice(0,6000)+
+      '\n\nResponda APENAS com JSON: {"nota":0-5,"feedback":string,"lacunas":["o que ainda falta entender, até 3"]}',{modelTier:'default'});
+    const g=Math.max(0,Math.min(5,Math.round(+r?.nota||0)));
+    const at=[...(c.attempts||[]),{date:today(),answer:a.slice(0,4000),grade:g,feedback:String(r?.feedback||''),gaps:(r?.lacunas||[]).map(String).slice(0,3)}].slice(-10);
+    const upd={attempts:at,grade:g,updated:new Date().toISOString()};
+    if(c.revisit||ent.review){const iv=g>=4?Math.max(3,Math.round((c.interval||1)*2.5)):1;upd.interval=iv;upd.revisit=addDays(today(),iv)}
+    await db.doc('concepts/'+c.id).update(upd);Object.assign(c,upd);ent.answer='';
+    if(ent.review)ent.showExp=true;
+    if(!(c.links||[]).length&&!ent.review)entRoute();
+  }catch(e){ent.err=TL('Não consegui corrigir agora. Tente de novo.')}
+  ent.busy=ent.busy==='chk'?'':ent.busy;render();
+}
+async function entRoute(){
+  const c=cpt(ent.cid);if(!c||!sample)return;ent.busy='route';ent.routeErr='';ent.routing=null;render();
+  const subs=subjects.map(s=>{const its=itemsOf(s.id);return {id:s.id,nome:s.name,objetivo:s.goal||'',pasta:fld(subFolder(s))?.name||'',modulos:[...new Set(its.map(i=>i.module))].slice(0,20),itens:its.slice(0,60).map(i=>({id:i.id,nome:i.name,modulo:i.module,status:i.status}))}});
+  try{
+    const r=await sample.json('O aluno acabou de estudar um conceito numa plataforma de estudos com assuntos, roadmaps (itens em módulos), repetição espaçada, exercícios e projetos. Decida ONDE esse conceito deve ficar para ele continuar aprendendo. Proponha de 1 a 3 destinos, do mais adequado ao menos, com motivo curto em português (uma frase).\n\nCONCEITO: '+c.title+'\nPERGUNTA: '+c.question+'\nNÚCLEO: '+c.exp.core+'\nNOTA NA CHECAGEM: '+(c.grade??'não fez')+
+      '\nFONTE: '+(EKIND[c.source?.kind]||'não informada')+(c.subject?'\nASSUNTO DE ONDE ELE VEIO: '+c.subject:'')+
+      '\n\nASSUNTOS DO ALUNO (JSON):\n'+JSON.stringify(subs).slice(0,30000)+
+      '\n\nTipos de destino:\n- "item_existente": o conceito JÁ é (ou está contido em) um item do roadmap. Informe item_id.\n- "novo_item": o assunto certo existe, mas o conceito não. Informe subject_id, modulo (um existente ou novo), nome e descricao curtos.\n- "novo_assunto": só quando o conceito abre uma ÁREA que claramente merece estudo próprio e não cabe em nenhum assunto. Informe nome, objetivo, nivel (iniciante|básico|intermediário|avançado) e com_roadmap (true se a área é ampla).\n- "avulso": foi uma dúvida pontual; guardar com uma revisão leve.\nNão invente ids. Prefira encaixar no que existe a criar assunto.\n\nResponda APENAS com JSON: {"destinos":[{"tipo":string,"item_id":string,"subject_id":string,"modulo":string,"nome":string,"descricao":string,"objetivo":string,"nivel":string,"com_roadmap":boolean,"motivo":string}]}',{modelTier:'default'});
+    const ok=(Array.isArray(r?.destinos)?r.destinos:[]).filter(d=>d&&(d.tipo==='item_existente'?itm(String(d.item_id)):d.tipo==='novo_item'?subj(String(d.subject_id))&&d.nome:d.tipo==='novo_assunto'?d.nome:d.tipo==='avulso')).slice(0,3);
+    if(!ok.some(d=>d.tipo==='avulso'))ok.push({tipo:'avulso',motivo:TL('Só guardar a explicação, com uma revisão leve daqui a alguns dias.'),extra:true});
+    ent.routing=ok;
+  }catch(e){ent.routeErr=TL('Não consegui sugerir um destino agora.');ent.routing=[{tipo:'avulso',motivo:TL('Só guardar a explicação, com uma revisão leve daqui a alguns dias.'),extra:true}]}
+  if(ent.busy==='route')ent.busy='';render();
+}
+async function entLink(c,itemId){
+  const it=itm(itemId);if(!it)return;
+  const up={concepts:[...new Set([...(it.concepts||[]),c.id])]};
+  if(it.status==='novo')Object.assign(up,{status:'aprendendo',mastery:Math.max(+it.mastery||0,(c.grade??0)>=4?20:(c.grade??0)>=3?10:0)});
+  await db.doc('items/'+it.id).update(up);
+  const links=[...(c.links||[]).filter(l=>l.item!==it.id),{item:it.id,subject:it.subject}];
+  await db.doc('concepts/'+c.id).update({links,subject:it.subject,item:it.id,revisit:null,updated:new Date().toISOString()});Object.assign(c,{links,subject:it.subject,item:it.id,revisit:null});
+}
+async function entNewItem(c,sid,mod,name,desc,why){
+  let id=sid+'--'+slug(name);while(itm(id))id+='-2';
+  const order=Math.max(0,...itemsOf(sid).map(x=>x.order||0))+1;
+  await db.doc('items/'+id).set({subject:sid,module:String(mod||TL('Conceitos')).slice(0,80),name:String(name).slice(0,120),description:String(desc||'').slice(0,400),kind:'base',prereqs:[],order,status:'novo',mastery:0,interval:0,ease:2.5,lapses:0,history:[],origin:'entender',why:String(why||'').slice(0,300),concepts:[]});
+  items=[...items.filter(x=>x.id!==id),{id,subject:sid,module:mod,name,description:desc,status:'novo',order,mastery:0,history:[],concepts:[]}];
+  return id;
+}
+async function entApply(k){
+  const c=cpt(ent.cid),d=(ent.routing||[])[k];if(!c||!d||ent.busy)return;ent.busy='apply';ent.routeErr='';render();
+  try{
+    if(d.tipo==='item_existente'){await entLink(c,String(d.item_id));ent.applied={kind:d.tipo,item:String(d.item_id)}}
+    else if(d.tipo==='novo_item'){const id=await entNewItem(c,String(d.subject_id),d.modulo,d.nome||c.title,d.descricao,d.motivo);await entLink(c,id);ent.applied={kind:d.tipo,item:id}}
+    else if(d.tipo==='novo_assunto'){const sid=await createEmptySubject({name:String(d.nome),goal:String(d.objetivo||''),level:String(d.nivel||'iniciante'),prefs:'',folder:''});
+      subjects=[...subjects.filter(x=>x.id!==sid),{id:sid,name:String(d.nome),goal:String(d.objetivo||''),level:String(d.nivel||'iniciante')}];
+      const id=await entNewItem(c,sid,TL('Fundamentos'),c.title,c.exp.core.split(/(?<=\.)\s/)[0],d.motivo);await entLink(c,id);ent.applied={kind:d.tipo,item:id,sid,roadmap:!!d.com_roadmap}}
+    else{await db.doc('concepts/'+c.id).update({revisit:addDays(today(),2),interval:2,updated:new Date().toISOString()});Object.assign(c,{revisit:addDays(today(),2),interval:2});ent.applied={kind:'avulso'}}
+  }catch(e){ent.routeErr=String(e?.message||e)||TL('Não consegui aplicar.')}
+  ent.busy='';render();
+}
+async function entManual(f){
+  const c=cpt(ent.cid);if(!c||ent.busy)return;const sid=f.elements.msid.value,mod=String(f.elements.mmod.value||'').trim()||TL('Conceitos'),nm=String(f.elements.mnm.value||'').trim()||c.title;if(!subj(sid))return;
+  ent.busy='apply';render();
+  try{const id=await entNewItem(c,sid,mod,nm,c.exp.core.split(/(?<=\.)\s/)[0],TL('Adicionado por você a partir de uma explicação.'));await entLink(c,id);ent.applied={kind:'novo_item',item:id};ent.manual=false}catch(e){ent.routeErr=String(e?.message||e)}
+  ent.busy='';render();
+}
+function entOpen(o={}){
+  ent={...entNew(),...o};
+  if(o.cid){location.hash='entender/'+o.cid;return}
+  if(route()==='entender')render();else location.hash='entender';
+  if(o.auto)entExplain();
+}
+/* ----- página ----- */
+function entForm(){
+  const rec=concepts.slice().sort((a,b)=>String(b.updated||b.created||'').localeCompare(String(a.updated||a.created||''))).slice(0,8);
+  const due=cptDue();
+  return '<form class="card eform" id="entF"><label class="ef"><span>'+TL('O que você quer entender?')+'</span><textarea id="entQ" name="q" rows="2" required placeholder="'+TL('Ex.: por que o React re-renderiza um componente filho quando o pai muda de estado?')+'">'+esc(ent.q)+'</textarea></label>'+
+    '<label class="ef"><span>'+TL('Onde você travou?')+' <i>'+TL('opcional, mas ajuda muito')+'</i></span><input name="stuck" value="'+esc(ent.stuck)+'" placeholder="'+TL('Ex.: entendi o que é, mas não quando usar')+'"></label>'+
+    '<div class="erow"><label class="ef"><span>'+TL('De onde veio')+'</span><select name="kind"><option value="">'+TL('Não informar')+'</option>'+Object.entries(EKIND).map(([k,v])=>'<option value="'+k+'"'+(ent.kind===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
+    (subjects.length?'<label class="ef"><span>'+TL('Relacionado a')+'</span><select name="sid"><option value="">'+TL('Deixar a IA decidir depois')+'</option>'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+(ent.sid===x.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>':'')+'</div>'+
+    '<details class="esrc"'+(ent.src?' open':'')+'><summary>'+TL('Colar o trecho que você estava estudando')+'</summary><textarea name="src" rows="6" placeholder="'+TL('Cole aqui o parágrafo do livro, da documentação ou a transcrição do vídeo. A explicação vai se basear nele.')+'">'+esc(ent.src)+'</textarea></details>'+
+    (ent.err?'<p class="msg err small">'+esc(ent.err)+'</p>':'')+
+    '<div class="eacts"><button'+(sample?'':' disabled')+(ent.busy?' disabled':'')+'>'+(ent.busy==='exp'?TL('Montando a explicação…'):TL('Explicar'))+'</button><span class="tiny mut">'+TL('Depois da explicação, uma pergunta rápida confere se você entendeu e a IA sugere onde guardar isso.')+'</span></div></form>'+
+    (ent.busy==='exp'?'<div class="card eload" role="status"><span class="spin" aria-hidden="true"></span>'+TL('Montando núcleo, analogia, exemplo resolvido e armadilhas…')+'</div>':'')+
+    (due.length?'<section class="card elist"><div class="ch"><h2>'+TL('Para rever hoje')+'</h2></div>'+due.map(c=>'<button type="button" class="erec" data-crev="'+esc(c.id)+'"><b>'+esc(c.title)+'</b><span class="mut small">'+TL('responda de memória antes de reler')+'</span></button>').join('')+'</section>':'')+
+    (rec.length?'<section class="card elist"><div class="ch"><h2>'+TL('Conceitos recentes')+'</h2></div>'+rec.map(c=>{const l=(c.links||[])[0],it=l&&itm(l.item);return '<a class="erec" href="#entender/'+esc(c.id)+'"><b>'+esc(c.title)+'</b><span class="mut small">'+(it?esc(subj(it.subject)?.name||'')+' · '+esc(it.name):c.revisit?TL('avulso · rever em ')+esc(fmtD(c.revisit)):TL('sem destino'))+(c.grade!=null?' · '+TL('nota ')+c.grade+'/5':'')+'</span></a>'}).join('')+'</section>':'');
+}
+function entExpHTML(c){
+  const e=c.exp,src=c.source||{};
+  const sec=(cls,h,body)=>body?'<section class="esec '+cls+'"><h3>'+h+'</h3>'+body+'</section>':'';
+  return sec('core',TL('A ideia central'),mdFull(e.core))+
+    sec('bridge',TL('Conectando com o que você já sabe'),e.bridge?mdFull(e.bridge):'')+
+    sec('',TL('Analogia'),e.analogy?mdFull(e.analogy):'')+
+    sec('',TL('Exemplo resolvido'),e.example?mdFull(e.example):'')+
+    sec('',TL('Armadilhas comuns'),(e.pitfalls||[]).length?'<ul>'+e.pitfalls.map(p=>'<li>'+mdLite(p).replace(/^<p>|<\/p>$/g,'')+'</li>').join('')+'</ul>':'')+
+    (e.diagram?'<section class="esec"><h3>'+TL('Diagrama')+'</h3><div class="edg" data-mmd="'+esc(e.diagram)+'"></div></section>':'')+
+    (src.excerpt?'<details class="esrcv"><summary>'+TL('Trecho de origem')+(src.kind?' · '+esc(EKIND[src.kind]||''):'')+'</summary><blockquote>'+esc(src.excerpt)+'</blockquote></details>':'<p class="tiny mut enosrc">'+TL('Sem trecho de origem: explicação geral da IA. Confira em uma fonte confiável se for algo crítico.')+'</p>');
+}
+function entRefineHTML(c){
+  const dis=ent.busy?' disabled':'';
+  return '<section class="card eref"><div class="echips">'+[['simples',TL('Mais simples')],['tecnico',TL('Mais técnico')],['exemplo',TL('Outro exemplo')],['porque',TL('Por quê?')]].map(([k,l])=>'<button type="button" class="sm sec" data-eref="'+k+'"'+dis+'>'+l+'</button>').join('')+'</div>'+
+    (c.thread||[]).map(t=>'<div class="ethr"><p class="eq">'+esc(t.q)+'</p><div class="md">'+mdFull(t.a)+'</div></div>').join('')+
+    (ent.busy==='ref'?'<p class="mut small" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Pensando…')+'</p>':'')+
+    '<form id="entAsk" class="ain"><input id="entAskIn" value="'+esc(ent.ask)+'" placeholder="'+TL('Pergunte algo sobre esta explicação')+'" aria-label="'+TL('Pergunta sobre a explicação')+'"><button class="sec"'+dis+'>'+TL('Perguntar')+'</button></form></section>';
+}
+function entCheckHTML(c){
+  const last=(c.attempts||[]).slice(-1)[0],dis=ent.busy?' disabled':'';
+  const band=g=>g>=4?'ok':g>=3?'mid':'bad';
+  return '<section class="card echk" id="entChk"><h2>'+(ent.review?TL('Responda de memória'):TL('Agora com suas palavras'))+'</h2><p class="echq">'+esc(c.check.q)+'</p>'+
+    (last&&!ent.review?'<div class="egr"><span class="hg b'+band(last.grade)+'"><b>'+last.grade+'</b><small>/5</small></span><div><div class="md">'+mdLite(last.feedback)+'</div>'+((last.gaps||[]).length?'<p class="small mut">'+TL('Ainda falta: ')+esc(last.gaps.join('; '))+'</p>':'')+'</div></div>':'')+
+    '<form id="entChkF"><textarea id="entAns" rows="4" placeholder="'+TL('Explique como se fosse para um colega. Não precisa ser perfeito.')+'">'+esc(ent.answer)+'</textarea><div class="eacts"><button'+dis+'>'+(ent.busy==='chk'?TL('Corrigindo…'):last?TL('Tentar de novo'):TL('Conferir'))+'</button>'+
+    (!last&&!(c.links||[]).length&&!ent.routing&&!ent.review?'<button type="button" class="ghost sm" data-eskip'+dis+'>'+TL('Pular e decidir onde guardar')+'</button>':'')+'</div></form></section>';
+}
+function entRouteHTML(c){
+  if(ent.applied){const a=ent.applied,it=itm(a.item),s=it&&subj(it.subject);
+    const msg=a.kind==='avulso'?TL('Guardado. Ele volta para você rever em 2 dias, em Hoje.'):a.kind==='item_existente'?TL('Ligado ao item “')+esc(it?.name||'')+TL('” em ')+esc(s?.name||'')+TL('. A explicação fica salva no item.'):a.kind==='novo_assunto'?TL('Assunto “')+esc(s?.name||'')+TL('” criado com este conceito como primeiro item.'):TL('Item “')+esc(it?.name||'')+TL('” adicionado em ')+esc(s?.name||'')+'.';
+    return '<section class="card eroute done"><h2>'+TL('Guardado')+'</h2><p>'+msg+'</p><div class="eacts">'+
+      (it&&!current()?'<button data-learn="'+esc(it.id)+'">'+TL('Praticar agora')+'</button>':'')+
+      (a.roadmap&&s?'<button class="sec" data-efill="'+esc(s.id)+'">'+TL('Gerar o roadmap do assunto')+'</button>':'')+
+      (s?'<button class="sec" data-nav="a-'+esc(s.id)+'">'+TL('Abrir ')+esc(s.name)+'</button>':'')+
+      '<button class="ghost" data-enew>'+TL('Entender outro conceito')+'</button></div></section>'}
+  const links=(c.links||[]).map(l=>itm(l.item)).filter(Boolean);
+  if(links.length&&!ent.routing)return '<section class="card eroute done"><h2>'+TL('Onde está guardado')+'</h2>'+links.map(it=>'<p>'+sdot(it.subject)+' '+esc(subj(it.subject)?.name||'')+' · <b>'+esc(it.name)+'</b></p>').join('')+'<div class="eacts">'+(!current()?'<button data-learn="'+esc(links[0].id)+'">'+TL('Praticar agora')+'</button>':'')+'<button class="sec" data-nav="a-'+esc(links[0].subject)+'">'+TL('Abrir assunto')+'</button><button class="ghost" data-enew>'+TL('Entender outro conceito')+'</button></div></section>';
+  if(ent.review)return '';
+  if(ent.busy==='route')return '<section class="card eroute"><h2>'+TL('Onde isso fica na sua praxis?')+'</h2><p class="mut small" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Olhando seus assuntos e roadmaps…')+'</p></section>';
+  if(!ent.routing)return '';
+  const ic={item_existente:TL('Ligar a um item'),novo_item:TL('Novo item'),novo_assunto:TL('Novo assunto'),avulso:TL('Só guardar')};
+  const what=d=>d.tipo==='item_existente'?(()=>{const it=itm(String(d.item_id));return esc(subj(it.subject)?.name||'')+' · <b>'+esc(it.name)+'</b>'})():d.tipo==='novo_item'?esc(subj(String(d.subject_id))?.name||'')+' · '+esc(d.modulo||'')+' · <b>'+esc(d.nome)+'</b>':d.tipo==='novo_assunto'?'<b>'+esc(d.nome)+'</b>'+(d.com_roadmap?' · '+TL('com roadmap'):''):TL('Revisão leve em 2 dias');
+  const dis=ent.busy?' disabled':'';
+  return '<section class="card eroute"><h2>'+TL('Onde isso fica na sua praxis?')+'</h2><p class="mut small">'+TL('Sugestões da IA. Nada é criado sem você confirmar.')+'</p><div class="eopts">'+
+    ent.routing.map((d,k)=>'<div class="eopt'+(k===0&&!d.extra?' top':'')+'"><div><span class="ekind">'+ic[d.tipo]+'</span><p class="ewhat">'+what(d)+'</p><p class="small mut">'+esc(d.motivo||'')+'</p></div><button'+(k===0&&!d.extra?'':' class="sec"')+' data-eapply="'+k+'"'+dis+'>'+(d.tipo==='avulso'?TL('Guardar'):d.tipo==='item_existente'?TL('Ligar'):TL('Criar'))+'</button></div>').join('')+'</div>'+
+    (subjects.length?(ent.manual?'<form id="entMan" class="eman"><select name="msid" aria-label="'+TL('Assunto')+'">'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+((c.subject===x.id)?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><input name="mmod" placeholder="'+TL('Módulo (opcional)')+'" aria-label="'+TL('Módulo')+'"><input name="mnm" value="'+esc(c.title)+'" aria-label="'+TL('Nome do item')+'"><button class="sec"'+dis+'>'+TL('Adicionar')+'</button></form>':'<button type="button" class="ghost sm" data-eman>'+TL('Escolher outro assunto…')+'</button>'):'')+
+    (ent.routeErr?'<p class="msg err small">'+esc(ent.routeErr)+'</p>':'')+'</section>';
+}
+function pgEnt(){
+  const id=route().slice(9),c=id?cpt(id):null;
+  if(id&&!c)return '<div class="page"><div class="card empty"><h2>'+TL('Conceito não encontrado')+'</h2><button data-enew>'+TL('Entender um conceito')+'</button></div></div>';
+  if(!c)return '<div class="page ent"><div class="ph"><div><h1>'+TL('Entender um conceito')+'</h1><p class="mut">'+TL('Traga o que você leu, assistiu ou estudou e travou. A explicação vem em camadas, você confere se entendeu e a IA sugere onde isso entra na sua praxis.')+'</p></div></div>'+entForm()+'</div>';
+  if(ent.cid!==c.id)ent={...entNew(),cid:c.id,review:ent.review&&ent.cid===c.id};
+  const rv=ent.review&&!ent.showExp;
+  return '<div class="page ent"><div class="crumb"><a href="#entender">'+TL('Entender')+'</a> / '+esc(c.title)+'</div><div class="ph"><div><h1>'+esc(c.title)+'</h1><p class="mut eq0">'+esc(c.question)+(c.stuck?' · <i>'+esc(c.stuck)+'</i>':'')+'</p></div><button class="sec sm" data-enew>'+TL('Novo conceito')+'</button></div>'+
+    (rv?entCheckHTML(c)+'<button type="button" class="ghost" data-eshow>'+TL('Mostrar a explicação')+'</button>':
+    '<div class="egrid"><article class="card eexp md">'+entExpHTML(c)+'</article></div>'+entRefineHTML(c)+entCheckHTML(c)+entRouteHTML(c))+
+    (ent.err?'<p class="msg err small">'+esc(ent.err)+'</p>':'')+'</div>';
+}
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!['entF','entAsk','entChkF','entMan'].includes(f.id))return;e.preventDefault();e.stopImmediatePropagation();
+  if(f.id==='entF'){ent.q=f.elements.q.value;ent.stuck=f.elements.stuck.value;ent.kind=f.elements.kind.value;ent.sid=f.elements.sid?.value||'';ent.src=f.elements.src.value;entExplain()}
+  else if(f.id==='entAsk')entRefine('',f.querySelector('#entAskIn').value);
+  else if(f.id==='entChkF'){ent.answer=f.querySelector('#entAns').value;entCheck()}
+  else entManual(f);
+},true);
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='entAns')ent.answer=e.target.value;else if(id==='entAskIn')ent.ask=e.target.value;else if(e.target.form?.id==='entF'){const n=e.target.name;if(n in ent)ent[n]=e.target.value}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-eref],[data-eskip],[data-eapply],[data-eman],[data-enew],[data-eshow],[data-crev],[data-ment],[data-efill],[data-entgo]');if(!b)return;const d=b.dataset;
+  if(d.eref){entRefine(d.eref);return}
+  if(d.eskip!=null){entRoute();return}
+  if(d.eapply!=null){entApply(+d.eapply);return}
+  if(d.eman!=null){ent.manual=true;render();return}
+  if(d.enew!=null){ent=entNew();if(route()==='entender')render();else location.hash='entender';return}
+  if(d.eshow!=null){ent.showExp=true;render();return}
+  if(d.crev){ent={...entNew(),cid:d.crev,review:true,showExp:false};location.hash='entender/'+d.crev;if(route()==='entender/'+d.crev)render();return}
+  if(d.efill){const sid=d.efill;go('a-'+sid);setTimeout(()=>fillRoadmap(sid),60);return}
+  if(d.entgo!=null){entOpen({});return}
+  if(d.ment){const it=itm(d.ment);if(!it)return;for(const m of document.querySelectorAll('details.menu[open]'))m.removeAttribute('open');
+    const last=(it.concepts||[]).map(cpt).filter(Boolean).pop();
+    if(last&&!b.hasAttribute('data-efresh')){location.hash='entender/'+last.id;return}
+    entOpen({q:it.name+(it.description?' — '+it.description:''),sid:it.subject,iid:it.id,stuck:it.lastNote?TL('A IA notou: ')+it.lastNote:'',auto:true});return}
+},true);
 
 /* ---------- histórico ---------- */
 let histQ='',histR='',histM='',histN=30,histOpen='';
@@ -1935,10 +2216,10 @@ function asstTools(){
       const st={label:TL('Cruzando seus assuntos'),state:'run'};asst.steps.push(st);renderSteps();
       const r=await gpPropose(String(i.focus||''));st.state=r?.error?'err':'ok';renderSteps();if(r?.error)throw new Error(r.error);
       asst.actions.push({label:TL('Ver projetos'),nav:'projetos'});return {novos:r.added,diagnostico:profile.diag?.text||'',projetos:projects.filter(p=>p.scope==='global'&&p.status==='sugerido').slice(0,6).map(p=>({titulo:p.title,resumo:p.summary,fortalece:(p.targets||[]).map(t=>itm(t.id)?.name).filter(Boolean)}))}}});
-  const pages=[...op.inputSchema.properties.page.enum,'livro_novo','livro_capitulos','livro_referencia','expandir'];
-  out.push({name:'open_page',description:'Mostra ao aluno um botão para abrir uma página da plataforma. Para usar um livro (PDF ou EPUB) use page "livro_novo" (criar assunto a partir de um livro), "livro_capitulos" (mais capítulos do livro de um assunto) ou "livro_referencia" (livro de apoio para um assunto): o aluno escolhe o arquivo. Para EXPANDIR o roadmap de um assunto com um tema novo, use page "expandir" com subject_id e foco = o tema: a IA da página monta uma proposta e o aluno escolhe os itens.',
-    inputSchema:{type:'object',properties:{page:{type:'string',enum:pages},subject_id:S,foco:{type:'string',description:'com page "expandir": o tema a acrescentar'}},required:['page']},
-    execute:(i,c)=>{const p=String(i.page);if(p==='expandir'){const sid=reqSid(i.subject_id),f=String(i.foco||'').trim();asst.actions.push({label:f?TL('Ver proposta: ')+f.slice(0,40):TL('Expandir roadmap de ')+subj(sid).name,expand:{sid,focus:f}});return {ok:true,observacao:'O aluno verá um botão; ao clicar, a página gera a proposta e ele escolhe os itens. Não diga que os itens já foram adicionados.'}}if(p.startsWith('livro_'))return rb.execute({purpose:{livro_novo:'novo',livro_capitulos:'capitulos',livro_referencia:'referencia'}[p],subject_id:i.subject_id},c);return op.execute(i,c)}});
+  const pages=[...op.inputSchema.properties.page.enum,'livro_novo','livro_capitulos','livro_referencia','expandir','entender'];
+  out.push({name:'open_page',description:'Mostra ao aluno um botão para abrir uma página da plataforma. Para usar um livro (PDF ou EPUB) use page "livro_novo" (criar assunto a partir de um livro), "livro_capitulos" (mais capítulos do livro de um assunto) ou "livro_referencia" (livro de apoio para um assunto): o aluno escolhe o arquivo. Para EXPANDIR o roadmap de um assunto com um tema novo, use page "expandir" com subject_id e foco = o tema: a IA da página monta uma proposta e o aluno escolhe os itens. Quando o aluno quer ENTENDER um conceito (pede explicação de algo que leu, viu num vídeo ou não entendeu), use page "entender" com conceito = o que ele quer entender, travou = onde travou (se disse), trecho = o texto que ele colou (se colou) e subject_id/item_id se for de um assunto: a página explica em camadas, confere o entendimento e sugere onde guardar. Responda só uma frase curta apresentando o botão.',
+    inputSchema:{type:'object',properties:{page:{type:'string',enum:pages},subject_id:S,foco:{type:'string',description:'com page "expandir": o tema a acrescentar'},conceito:{type:'string',description:'com page "entender": o que o aluno quer entender'},travou:{type:'string',description:'com page "entender": onde ele travou'},trecho:{type:'string',description:'com page "entender": trecho colado pelo aluno'},item_id:{type:'string',description:'com page "entender": item do roadmap, se houver'}},required:['page']},
+    execute:(i,c)=>{const p=String(i.page);if(p==='entender'){const q=String(i.conceito||'').trim();if(!q)throw new Error('Informe conceito.');asst.actions.push({label:TL('Entender: ')+q.slice(0,48),entender:{q,stuck:String(i.travou||''),src:String(i.trecho||''),sid:subj(String(i.subject_id||''))?String(i.subject_id):'',iid:itm(String(i.item_id||''))?String(i.item_id):''}});return {ok:true,observacao:'O aluno verá um botão; ao clicar, a página gera a explicação. Não explique o conceito aqui.'}}if(p==='expandir'){const sid=reqSid(i.subject_id),f=String(i.foco||'').trim();asst.actions.push({label:f?TL('Ver proposta: ')+f.slice(0,40):TL('Expandir roadmap de ')+subj(sid).name,expand:{sid,focus:f}});return {ok:true,observacao:'O aluno verá um botão; ao clicar, a página gera a proposta e ele escolhe os itens. Não diga que os itens já foram adicionados.'}}if(p.startsWith('livro_'))return rb.execute({purpose:{livro_novo:'novo',livro_capitulos:'capitulos',livro_referencia:'referencia'}[p],subject_id:i.subject_id},c);return op.execute(i,c)}});
   return out;
 }
 function asstToolsAll(){
@@ -2168,6 +2449,7 @@ function asstAction(a){
   if(a.apply){applyChanges(a);return}
   closeAsst();
   if(a.expand){openExpand(a.expand.sid,a.expand.focus,true);return}
+  if(a.entender){entOpen({...a.entender,auto:true});return}
   if(a.book){addTo=a.book==='novo'?null:a.sid;addPurpose=a.book==='referencia'?'ref':'chapters';newMode='book';book=null;genErr='';newKey='';go('novo');return}
   if(a.tab&&a.nav?.startsWith('a-'))subTab[a.nav.slice(2)]=a.tab;
   go(a.nav||'inicio');
@@ -3146,6 +3428,7 @@ render();
   db.collection('subjects').onSnapshot(s=>{subjects=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));mark('s')},fail);
   db.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));mark('i')},fail);
   db.collection('labs').onSnapshot(s=>{labs=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
+  db.collection('concepts').onSnapshot(s=>{concepts=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   db.collection('folders').onSnapshot(s=>{folders=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   db.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='profile');profile={priorities:'',limits:'',...(d?d.data():{})};if(profile.lang&&profile.lang!==LANG&&!window.__langSync){window.__langSync=1;try{localStorage.setItem('praxis-lang',profile.lang);if(localStorage.getItem('praxis-lang')===profile.lang)location.reload()}catch(e){}}if(loaded)soft()},()=>{});
   db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});

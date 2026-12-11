@@ -43,6 +43,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | relearn | objeto? | fixar no mesmo dia: `{date, attempts, state, from}`; state `pendente` \| `ok` \| `parou` \| `adiado`; `attempts` = variações já feitas; `from` = exercício em que errou |
 | origin, why | string? | `origin: ref` = item sugerido por um livro de referência; `origin: ia` = item acrescentado pelo "Expandir com IA"; `why` = motivo |
 | added | YYYY-MM-DD? | quando o item foi acrescentado pelo "Expandir com IA" |
+| concepts | string[]? | ids de `concepts` ligados ao item (explicações salvas); `origin: entender` = item criado a partir de uma explicação |
 
 ### `exercises/e<timestamp ms>`
 | Campo | Tipo | Notas |
@@ -122,6 +123,24 @@ Projetos práticos de um assunto ou globais (integradores). `id` = hash do assun
 | targets | array | `[{id, how}]`: pontos fracos que o projeto fortalece e o que exige de cada um |
 | base | string[] | itens fortes usados como apoio |
 | priorities, limits | string | prioridades e limitações do aluno no momento da sugestão |
+
+### `concepts/c<base36>`
+Explicações da sessão "Entender um conceito".
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| question, stuck | string | o que o aluno quer entender e onde travou |
+| source | objeto | `{kind, excerpt}`; kind `livro` \| `doc` \| `video` \| `artigo` \| `aula` \| `outro`; excerpt = trecho colado (até 4.000 caracteres guardados) |
+| subject, item | string? | assunto e item relacionados (de onde veio ou onde foi guardado) |
+| title | string | nome curto do conceito, dado pela IA |
+| exp | objeto | `{core, bridge, analogy, example, pitfalls[], diagram}`; textos em markdown, diagram em Mermaid |
+| check | objeto | `{q, expected, criteria[]}`: pergunta de checagem |
+| attempts | array (máx. 10) | `{date, answer, grade, feedback, gaps[]}` |
+| grade | 0–5? | última nota da checagem |
+| thread | array (máx. 12) | `{q, a}`: aprofundamentos (mais simples, técnico, outro exemplo, por quê, perguntas) |
+| links | array | `{item, subject}`: onde o conceito foi guardado |
+| revisit, interval | YYYY-MM-DD?, dias | só para conceitos avulsos: quando volta em Hoje; nota 4+ multiplica o intervalo por 2,5 (mínimo 3), senão volta em 1 dia |
+| created, updated | ISO | |
 
 ### `folders/<id>`
 Pastas que agrupam assuntos. `id` = `f-` + nome em slug.
