@@ -9,6 +9,22 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 - [ ] Qualquer assunto (química, teologia, música, hardware…): blocos de prática combinados pela IA numa "receita do assunto", sem mudar o que existe. Plano completo em `docs/proposta-multidisciplinar.md` (seção 0)
 
+## Integração com o Notion
+
+O dono usa o Notion para notas. Ideia: notas escritas no Notion entram na praxis ligadas ao assunto ou item certo, e a IA passa a usá-las como usa as notas da praxis (gerar e corrigir exercícios, explicar conceitos, "Revisar com IA").
+
+**Viabilidade:** o conector oficial do Notion para o Claude (ferramentas `notion-search`, `notion-fetch`, `notion-query-data-sources`, `notion-create-pages`, entre outras) pode ser chamado pela página pela capacidade `mcp`, como já é feito com o Exa. Cada pessoa conecta o próprio Notion e autoriza no primeiro uso. Precisa declarar o servidor e as ferramentas no artefato.
+
+**Limitação:** não há aviso em tempo real quando algo muda no Notion. A praxis precisa buscar: ao abrir, num botão "Sincronizar com o Notion" ou ao abrir um assunto (buscando só o que for dele).
+
+**Desenho proposto:**
+1. Um banco de dados no Notion só para estudo (ex.: "Notas de estudo") com uma propriedade "Assunto". A sincronização consulta só páginas editadas desde a última vez, o que é rápido e barato; ler o workspace inteiro seria lento e traria o que não é estudo.
+2. Quando a página não tiver "Assunto", ou para achar o item dentro do assunto, a IA sugere o vínculo e o aluno confirma (mesmo esquema do "Onde guardar" da tela Entender).
+3. O Notion é a fonte da verdade: a praxis guarda uma cópia só de leitura em `notes` (com `source: notion`, id e link da página, `last_edited`) e mostra "Editar no Notion". Editar nos dois lados geraria conflito.
+4. Opcional, depois: o sentido inverso, criando no Notion as notas escritas na praxis e as explicações da tela Entender.
+
+**Custo:** cada sincronização gasta pouco do plano; com a propriedade "Assunto" preenchida, a IA quase não precisa classificar.
+
 ## Entender um conceito: próximos passos
 
 Ideias levantadas depois da primeira versão da tela Entender. Ficaram de fora da segunda leva (pré-teste, lacunas, fontes, biblioteca e voz).
