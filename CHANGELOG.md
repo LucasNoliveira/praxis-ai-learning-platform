@@ -89,6 +89,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - O botão "Inserir diagrama" (Mermaid) saiu: diagramas agora são desenhados na aba Diagrama. Blocos ```mermaid no texto continuam virando desenho.
 - Criar assunto por objetivo usa a mesma rotina do assistente.
 
+### Corrigido
+- Menus "···" em telas menores: o menu do assunto abria para fora da tela (à esquerda) em larguras até 1024 px; o menu da pasta no fim da página ficava cortado embaixo ou atrás do botão "Exercício em andamento"; o menu do exercício ficava atrás do rodapé. Agora o menu escolhe o lado e abre para cima quando falta espaço, com rolagem própria; no celular (até 640 px) vira uma folha que sobe de baixo, com fundo escurecido e itens de 48 px. Também ganharam navegação por setas, Home/End, Esc devolvendo o foco e foco visível.
+
 ## [1.1.0] - 2026-12-04
 
 ### Adicionado

@@ -136,6 +136,23 @@ svg.hm rect.hmsel{stroke:var(--ink);stroke-width:1.4}
  .hxcmp{grid-template-columns:1fr}
  .hxt{white-space:normal}
 }
+
+details.menu>.pop{z-index:70;overflow-y:auto;overscroll-behavior:contain}
+details.menu>.pop.al{left:0;right:auto}
+details.menu>.pop.up{top:auto;bottom:calc(100% + 4px)}
+details.menu summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details.menu[open]>summary{background:var(--soft)}
+.fxh:has(details.menu[open]),.fxf:has(details.menu[open]),.top:has(details.menu[open]){z-index:75}
+.pop button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media (max-width:640px){
+ details.menu[open]>summary::before{content:'';position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.38);cursor:default}
+ details.menu>.pop,details.menu>.pop.al,details.menu>.pop.up{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));min-width:0;max-height:min(72vh,560px);padding:8px;border-radius:16px;box-shadow:0 -6px 40px rgba(0,0,0,.28);animation:sheetIn .16s ease-out}
+ details.menu>.pop button{min-height:48px;font-size:16px;border-radius:10px}
+ details.menu>.pop .poph{font-size:13px;padding:8px 12px 4px}
+ html.menu-sheet .live{visibility:hidden}
+}
+@keyframes sheetIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){details.menu>.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -2963,6 +2980,42 @@ async function analyze(sid){
 
 /* ---------- eventos ---------- */
 const armIt=(k,rer)=>{arm.add(k);rer();setTimeout(()=>{if(arm.delete(k))rer()},4000)};
+
+/* ---------- menus ···: posição inteligente, folha no celular, teclado ---------- */
+const MENU_SHEET=640;
+function menuPlace(d){
+  const pop=d.querySelector(':scope>.pop'),sm=d.querySelector(':scope>summary');if(!pop||!sm)return;
+  pop.classList.remove('al','up');pop.style.maxHeight='';
+  if(innerWidth<=MENU_SHEET)return;
+  const r=sm.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.scrollHeight;
+  if(r.right-pw<8&&r.left+pw<=innerWidth-8)pop.classList.add('al');
+  const nav=document.querySelector('#top.side');let floor=innerHeight;
+  if(nav){const n=nav.getBoundingClientRect();if(n.top>innerHeight/2)floor=Math.min(floor,n.top)}
+  const below=floor-r.bottom-12,above=r.top-12;
+  if(ph>below&&above>below){pop.classList.add('up');pop.style.maxHeight=Math.max(140,above)+'px'}
+  else pop.style.maxHeight=Math.max(140,below)+'px';
+}
+let menuKb=false;
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.menu'))return;
+  if(d.open){for(const m of document.querySelectorAll('details.menu[open]'))if(m!==d)m.removeAttribute('open');
+    menuPlace(d);document.documentElement.classList.toggle('menu-sheet',innerWidth<=MENU_SHEET);
+    if(menuKb||innerWidth<=MENU_SHEET&&false){menuKb=false;d.querySelector(':scope>.pop button:not([disabled])')?.focus()}}
+  else if(!document.querySelector('details.menu[open]'))document.documentElement.classList.remove('menu-sheet');
+},true);
+addEventListener('resize',()=>{const d=document.querySelector('details.menu[open]');if(d){menuPlace(d);document.documentElement.classList.toggle('menu-sheet',innerWidth<=MENU_SHEET)}});
+document.addEventListener('keydown',e=>{
+  const sm=e.target.closest&&e.target.closest('details.menu>summary');
+  if(sm&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown')){menuKb=!sm.parentElement.open;if(e.key==='ArrowDown'&&!sm.parentElement.open){e.preventDefault();sm.parentElement.open=true}return}
+  const d=e.target.closest&&e.target.closest('details.menu[open]');if(!d)return;
+  const items=[...d.querySelectorAll(':scope>.pop button:not([disabled])')];if(!items.length)return;
+  const i=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus()}
+  else if(e.key==='Home'){e.preventDefault();items[0].focus()}
+  else if(e.key==='End'){e.preventDefault();items[items.length-1].focus()}
+  else if(e.key==='Escape'){d.querySelector(':scope>summary')?.focus()}
+  else if(e.key==='Tab'){d.removeAttribute('open')}
+},true);
 const reopen=sel=>{render();const b=document.querySelector(sel);b?.closest('details.menu')?.setAttribute('open','');b?.focus()};
 document.addEventListener('click',async ev=>{
   for(const m of document.querySelectorAll('details.menu[open]'))if(!m.contains(ev.target))m.removeAttribute('open');
