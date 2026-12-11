@@ -48,6 +48,29 @@ svg.hm rect.hmsel{stroke:var(--ink);stroke-width:1.4}
 .hmday{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px}.hmday span{font-weight:600}
 #hmTip{position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;box-shadow:var(--sh)}
 #hmTip span{display:block;opacity:.75;margin-top:1px}
+
+.vmic{flex:none;width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.vmic:hover:not(:disabled){border-color:var(--acc)}
+.vmic.on{background:var(--red);border-color:var(--red);color:#fff;animation:vpulse 1.4s ease-in-out infinite}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--red) 0%,transparent)}}
+.vconv{display:inline-flex;align-items:center;gap:6px}
+.vconv.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.vspk{display:flex;align-items:center;gap:5px;margin-top:8px;padding:3px 9px;font-size:12px;min-height:0;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px}
+.vspk:hover{color:var(--ink);border-color:var(--acc)}
+.vspk.on{color:var(--acc);border-color:var(--acc)}
+.vst{display:flex;align-items:center;gap:8px;margin:8px 0 0}
+.vst.on{color:var(--red);font-weight:600}
+.vdot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:vblink 1s infinite}
+@keyframes vblink{50%{opacity:.3}}
+.vmsg{margin:8px 0 0;color:var(--mut)}
+.vbar{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 8px 6px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:13px}
+.vbar[hidden]{display:none}
+.vbar button{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.vwave{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.vwave i{width:3px;background:var(--acc);border-radius:2px;animation:vw 0.9s ease-in-out infinite}
+.vwave i:nth-child(2){animation-delay:.15s}.vwave i:nth-child(3){animation-delay:.3s}
+@keyframes vw{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.vmic.on,.vdot,.vwave i{animation:none}}
 </style>
 </head>
 <body>
@@ -693,6 +716,7 @@ Object.assign(EN,{'Arrastar para mover':'Drag to move'});
 Object.assign(EN,{' etapas':' milestones',' passo':' step',' passos':' steps'});
 Object.assign(EN,{"Roadmap": "Roadmap", "Gerar com a IA agora": "Generate with AI now", "A IA monta módulos e itens a partir do objetivo.": "The AI builds modules and items from your goal.", "Começar vazio": "Start empty", "Você adiciona os itens conforme estuda: à mão ou pedindo à IA.": "You add items as you study: by hand or by asking the AI.", "Criar assunto vazio": "Create empty subject", "Gerar roadmap": "Generate roadmap", "Objetivo opcional. Ajuda a IA nos exercícios e quando você pedir itens.": "Goal is optional. It helps the AI with exercises and when you ask for items.", "Roadmap vazio": "Empty roadmap", "Monte do seu jeito: acrescente itens conforme estuda (uma página de documentação, um vídeo, um capítulo, uma aula), escrevendo você mesmo ou pedindo à IA.": "Build it your way: add items as you study (a documentation page, a video, a chapter, a class), writing them yourself or asking the AI.", "Adicionar item": "Add item", "Gerar roadmap completo": "Generate full roadmap", "Montando o roadmap…": "Building the roadmap…", "Dica: em “Expandir com IA”, escolha “Um tema específico” e descreva o que você acabou de ver, ex.: “resolvers e o problema N+1, do vídeo que assisti”.": "Tip: in “Expand with AI”, choose “A specific topic” and describe what you just saw, e.g.: “resolvers and the N+1 problem, from the video I watched”.", "Não deu para gerar o roadmap: ": "Couldn’t generate the roadmap: "});
 Object.assign(EN,{"Atividade":"Activity","exercício no último ano":"exercise in the last year","exercícios no último ano":"exercises in the last year","Mapa de atividade: ":"Activity map: ","dia seguido":"day streak","dias seguidos":"day streak","maior sequência":"longest streak","dia ativo":"active day","dias ativos":"active days","Menos":"Less","Mais":"More","exercício":"exercise","exercícios":"exercises","Nenhum exercício":"No exercises","Mostrando ":"Showing ","Ver todos":"Show all"});
+Object.assign(EN,{"O microfone foi negado para este artefato. Dá para liberar no menu Permissões do artefato.":"The microphone was denied for this artifact. You can allow it in the artifact's Permissions menu.","O ditado não está disponível nesta visualização.":"Dictation isn't available in this view.","O ditado está ocupado. Tente de novo em instantes.":"Dictation is busy. Try again in a moment.","O microfone ou o serviço de voz falhou. Tente de novo.":"The microphone or the speech service failed. Try again.","Não consegui abrir o microfone.":"I couldn't open the microphone."," (o código está na tela) ":" (the code is on screen) ","A leitura em voz alta foi desligada para este artefato.":"Reading aloud was turned off for this artifact.","Muita leitura em pouco tempo. Tente de novo daqui a pouco.":"Too much reading in a short time. Try again shortly.","Toque em Ouvir para escutar a resposta.":"Tap Listen to hear the reply.","O microfone está em uso. Ouça a resposta quando terminar de falar.":"The microphone is in use. Listen to the reply when you finish speaking.","Parar":"Stop","Ouvir":"Listen","Ouvir esta resposta":"Listen to this reply","Você fala, a mensagem vai sozinha quando você para, e a resposta é lida em voz alta":"You speak, the message sends itself when you pause, and the reply is read aloud","Conversa por voz":"Voice chat","Parar de ouvir":"Stop listening","Falar":"Speak","Falar (Ctrl+M)":"Speak (Ctrl+M)","Lendo a resposta":"Reading the reply","Ouvindo… a mensagem vai quando você parar de falar.":"Listening… the message sends when you stop talking.","Ouvindo… toque no microfone para parar.":"Listening… tap the mic to stop.","Conversa por voz ligada: toque no microfone ou use Ctrl+M para falar.":"Voice chat is on: tap the mic or press Ctrl+M to speak."});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -1817,12 +1841,13 @@ function asstToolsAll(){
   ];
 }
 const asstErr=e=>({rate_limited:TL('Você atingiu o limite de uso do Claude por agora. Tente mais tarde.'),not_granted:TL('O uso do Claude não foi permitido nesta página.'),tools_unavailable:TL('Este app ainda não permite que a IA use as ferramentas da página.'),prompt_too_large:TL('A conversa ficou grande demais. Clique em “Nova conversa”.'),refused:TL('A IA recusou este pedido.'),session_expired:TL('Sua sessão expirou. Entre de novo no Claude.')}[e?.code]||TL('Algo deu errado ao falar com o Claude. Tente de novo.'));
-async function runAssistant(text){
-  text=String(text||'').trim();if(!text||asst.running)return;
+const VOICE_RULE='\n\nO aluno está conversando POR VOZ e vai OUVIR sua resposta em voz alta (o texto também aparece na tela). Responda como numa conversa falada: frases curtas, no máximo 4 ou 5, sem títulos, tabelas, listas longas nem emojis. Se precisar mostrar código, comando ou uma lista longa, diga em uma frase que deixou na tela e coloque esse trecho no fim da resposta.';
+async function runAssistant(text,opt={}){
+  text=String(text||'').trim();const spoken=!!opt.voice&&voz.conv&&!!voz.t;if(vSpeaking())vStopSpeak();if(!text||asst.running)return;
   if(!sample){asst.err=TL('A IA não está disponível nesta visualização.');asst.errDetail='';renderAsst();return}
   asst.turns.push({role:'user',content:text});asst.turns=asst.turns.slice(-12);
   Object.assign(asst,{steps:[],actions:[],err:'',errDetail:'',after:null,live:'',draft:'',running:true,ctl:new AbortController()});renderAsst();
-  const input=[{role:'user',content:asstRules()+'\n\nA conversa com o aluno começa abaixo.'},...asst.turns];
+  const input=[{role:'user',content:asstRules()+(spoken?VOICE_RULE:'')+'\n\nA conversa com o aluno começa abaixo.'},...asst.turns];
   try{
     const lim=await sample.limits?.().catch(()=>null),max=lim?.tools?.maxCount||16;
     const r=await sample(input,{tools:asstTools().slice(0,max),signal:asst.ctl.signal,modelTier:'default',onText:({text})=>{asst.live=text;updLive()}});
@@ -1832,6 +1857,7 @@ async function runAssistant(text){
     else{asst.err=asstErr(e);asst.errDetail=[e?.code,e?.message].filter(Boolean).join(': ').slice(0,300);if(e?.text)asst.turns.push({role:'assistant',content:e.text})}
   }
   asst.running=false;asst.live='';renderAsst();
+  if(spoken&&!asst.err){const last=asst.turns[asst.turns.length-1];if(last?.role==='assistant')vSpeak(last.content,Math.min(asst.turns.length,8)-1)}
   if(asst.after){const f=asst.after;asst.after=null;closeAsst();f()}
 }
 function mdLite(t){
@@ -1854,23 +1880,106 @@ function asstChips(){
   const top=[...subjects].sort((a,b)=>dueOf(b.id).length-dueOf(a.id).length)[0];
   return [TL('O que eu tenho para revisar hoje?'),TL('Como estou indo em ')+top.name+'?',subjects.length>1?TL('Sugira um projeto que junte meus assuntos e ataque minhas fraquezas'):TL('Busque materiais para me aprofundar em ')+top.name,TL('Quero estudar um assunto novo')];
 }
+
+/* ---------- voz: ditado e leitura em voz alta ---------- */
+const voz={d:null,t:null,state:'idle',tstate:'idle',conv:false,base:'',partial:'',timer:null,auto:false,spk:-1,msg:''};
+try{voz.conv=localStorage.getItem('praxis-voz')==='1'}catch(e){}
+const vLang=()=>LANG==='en'?'en':'pt-BR';
+claude.use('dictation').then(d=>{if(!d)return;voz.d=d;
+  d.onPartial(({text})=>{voz.partial=text||'';vFill();vArm()});
+  d.onFinal(({text})=>{let t=text||'';if(!voz.base)t=t.replace(/^\s+/,'');voz.base+=t;voz.partial='';vFill();vArm()});
+  d.onState(({state,reason})=>{voz.state=state;
+    if(state==='idle'){clearTimeout(voz.timer);voz.partial='';vFill();
+      if(reason==='not_granted'){voz.d=null;voz.msg=TL('O microfone foi negado para este artefato. Dá para liberar no menu Permissões do artefato.')}
+      else if(reason==='unavailable'){voz.d=null;voz.msg=TL('O ditado não está disponível nesta visualização.')}
+      else if(reason==='rate_limited')voz.msg=TL('O ditado está ocupado. Tente de novo em instantes.');
+      else if(reason==='upstream_error')voz.msg=TL('O microfone ou o serviço de voz falhou. Tente de novo.');
+      const go=voz.auto&&reason==='stopped';voz.auto=false;
+      if(go){const t=voz.base.trim();voz.base='';asst.draft='';if(t){renderAsst();runAssistant(t,{voice:true});return}}
+    }
+    if(state==='listening')voz.msg='';
+    renderAsst()});
+  renderAsst()}).catch(()=>{});
+claude.use('tts').then(t=>{if(!t)return;voz.t=t;
+  t.onState(({state,reason})=>{voz.tstate=state;if(state==='idle'){voz.spk=-1;if(reason==='not_granted'||reason==='unavailable'){voz.t=null;if(voz.conv){voz.conv=false;voz.msg=TL('A leitura em voz alta foi desligada para este artefato.')}}}vPaint()});
+  renderAsst()}).catch(()=>{});
+const vListening=()=>voz.state!=='idle';
+const vSpeaking=()=>voz.tstate!=='idle';
+function vFill(){
+  const ta=document.querySelector('#asIn');const v=(voz.base+(voz.partial?(voz.base&&!/\s$/.test(voz.base)?' ':'')+voz.partial:''));
+  asst.draft=v;if(ta){ta.value=v;asFit(ta);ta.scrollTop=ta.scrollHeight}
+}
+function vArm(){clearTimeout(voz.timer);if(!voz.conv||!vListening())return;
+  voz.timer=setTimeout(()=>{if(voz.state==='listening'&&(voz.base+voz.partial).trim()){voz.auto=true;voz.d.stop().catch(()=>{})}},1700)}
+function vMic(){
+  const d=voz.d;if(!d||asst.running)return;
+  if(vListening()){if(voz.conv&&(voz.base+voz.partial).trim())voz.auto=true;d.stop().catch(()=>{});return}
+  if(vSpeaking())voz.t?.stop().catch(()=>{});
+  const ta=document.querySelector('#asIn');voz.base=ta?ta.value:asst.draft;if(voz.base&&!/\s$/.test(voz.base))voz.base+=' ';if(!voz.base.trim())voz.base='';voz.partial='';voz.msg='';
+  d.start({language:vLang()}).catch(e=>{const c=e?.code;
+    if(c==='unavailable')d.start().catch(()=>{});
+    else if(c==='not_granted'){voz.d=null;voz.msg=TL('O microfone foi negado para este artefato. Dá para liberar no menu Permissões do artefato.');renderAsst()}
+    else if(c==='rate_limited'){voz.msg=TL('O ditado está ocupado. Tente de novo em instantes.');renderAsst()}
+    else if(c&&c!=='stopped'&&c!=='dismissed'){voz.msg=TL('Não consegui abrir o microfone.');renderAsst()}});
+}
+function vClean(md){
+  return String(md||'').replace(/```[\s\S]*?```/g,TL(' (o código está na tela) ')).replace(/`([^`]+)`/g,'$1').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^\s*\|.*\|\s*$/gm,'').replace(/\(Interrompido\.\)/g,'');
+}
+function vLines(md){
+  const out=[];for(let p of vClean(md).split(/\n\s*\n/)){p=p.trim();if(!p)continue;
+    while(p.length>1900){let k=p.lastIndexOf('. ',1900);if(k<400)k=1900;out.push(p.slice(0,k+1));p=p.slice(k+1).trim()}
+    if(p)out.push(p)}
+  return out.slice(0,100).map((text,i)=>({text,id:'p'+i}));
+}
+function vSpeak(md,idx){
+  const t=voz.t;if(!t)return;const lines=vLines(md);if(!lines.length)return;
+  voz.spk=idx;vPaint();
+  t.speak(lines,{language:vLang()}).catch(e=>{const c=e?.code;
+    if(c==='not_granted'){voz.t=null;voz.conv=false;voz.msg=TL('A leitura em voz alta foi desligada para este artefato.');renderAsst()}
+    else if(c==='rate_limited'){voz.msg=TL('Muita leitura em pouco tempo. Tente de novo daqui a pouco.');renderAsst()}
+    else if(c==='no_gesture'&&voz.conv){voz.msg=TL('Toque em Ouvir para escutar a resposta.');renderAsst()}
+    else if(c==='busy'){voz.msg=TL('O microfone está em uso. Ouça a resposta quando terminar de falar.');renderAsst()}});
+}
+function vStopSpeak(){voz.t?.stop().catch(()=>{})}
+function vPaint(){
+  document.querySelectorAll('[data-aspk]').forEach(b=>{const on=vSpeaking()&&+b.dataset.aspk===voz.spk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');const l=b.querySelector('span');if(l)l.textContent=on?TL('Parar'):TL('Ouvir')});
+  const bar=document.querySelector('#vbar');if(bar)bar.hidden=!vSpeaking();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-amic],[data-avoz],[data-aspk],[data-avstop]');if(!b)return;
+  if(b.hasAttribute('data-amic')){e.preventDefault();vMic();return}
+  if(b.hasAttribute('data-avstop')){vStopSpeak();return}
+  if(b.hasAttribute('data-avoz')){voz.conv=!voz.conv;try{localStorage.setItem('praxis-voz',voz.conv?'1':'0')}catch(x){}if(!voz.conv)vStopSpeak();voz.msg='';renderAsst();return}
+  if(b.hasAttribute('data-aspk')){const i=+b.dataset.aspk;if(vSpeaking()&&voz.spk===i){vStopSpeak();return}const t=asst.turns.slice(-8)[i];if(t)vSpeak(t.content,i);return}
+});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='m'||e.key==='M')&&voz.d&&document.querySelector('#asIn')){e.preventDefault();vMic()}});
+
+function vStatus(){
+  const msg=voz.msg?'<p class="vmsg small">'+esc(voz.msg)+'</p>':'';
+  const bar='<div class="vbar" id="vbar"'+(vSpeaking()?'':' hidden')+'><span class="vwave" aria-hidden="true"><i></i><i></i><i></i></span><span>'+TL('Lendo a resposta')+'</span><button type="button" class="sm sec" data-avstop><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'+TL('Parar')+'</button></div>';
+  let st='';
+  if(vListening())st='<p class="vst on small" role="status"><span class="vdot" aria-hidden="true"></span>'+(voz.conv?TL('Ouvindo… a mensagem vai quando você parar de falar.'):TL('Ouvindo… toque no microfone para parar.'))+'</p>';
+  else if(voz.conv&&voz.d&&!asst.running)st='<p class="vst small mut">'+TL('Conversa por voz ligada: toque no microfone ou use Ctrl+M para falar.')+'</p>';
+  return bar+st+msg;
+}
 function asstPanel(){
   const c=ctxSubject(),vis=asVisSteps(),turns=asst.turns.slice(-8);
   const lastAi=!asst.running&&turns.length&&turns[turns.length-1].role==='assistant'?turns.length-1:-1;
   const sum=lastAi>=0&&vis.length?'<details class="asum"><summary>'+vis.length+(vis.length===1?TL(' passo'):TL(' passos'))+'</summary><ul class="asteps">'+vis.map(s=>'<li class="'+s.state+'">'+esc(s.label)+(s.state==='err'?TL(' (falhou)'):'')+'</li>').join('')+'</ul></details>':'';
-  const thread=turns.map((t,i)=>(i===lastAi?sum:'')+(t.role==='user'?'<div class="bub me">'+esc(t.content)+'</div>':'<div class="bub ai md">'+mdLite(t.content)+'</div>')).join('');
+  const thread=turns.map((t,i)=>(i===lastAi?sum:'')+(t.role==='user'?'<div class="bub me">'+esc(t.content)+'</div>':'<div class="bub ai md">'+mdLite(t.content)+(voz.t&&t.content?'<button type="button" class="vspk'+(vSpeaking()&&voz.spk===i?' on':'')+'" data-aspk="'+i+'" aria-pressed="'+(vSpeaking()&&voz.spk===i?'true':'false')+'" title="'+TL('Ouvir esta resposta')+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>'+(vSpeaking()&&voz.spk===i?TL('Parar'):TL('Ouvir'))+'</span></button>':'')+'</div>')).join('');
   const live=asst.running?'<ul class="asteps" id="asSteps"'+(vis.length?'':' hidden')+'>'+stepsHTML()+'</ul><div class="bub ai md alive" id="asLive">'+(asst.live?mdLite(asst.live):TL('<span class="mut">Pensando…</span>'))+'</div>':'';
   const canRetry=asst.err&&!asst.running&&asst.turns.length&&asst.turns[asst.turns.length-1].role==='user';
   const ph=c?TL('Peça algo sobre ')+c.name+'…':TL('Peça algo: um assunto novo, o que revisar, materiais…');
   return TL('<div class="asst"><div class="asth"><h2>Assistente')+(c?'<span class="actx"> · '+esc(c.name)+'</span>':'')+'</h2><div class="asth-act">'+
+    (voz.d&&voz.t?'<button type="button" class="sm ghost vconv'+(voz.conv?' on':'')+'" data-avoz aria-pressed="'+(voz.conv?'true':'false')+'" title="'+TL('Você fala, a mensagem vai sozinha quando você para, e a resposta é lida em voz alta')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>'+TL('Conversa por voz')+'</span></button>':'')+
     (asst.turns.length&&!asst.running?TL('<button class="sm ghost" data-anew>Nova conversa</button>'):'')+
     (asst.open?TL('<button class="ghost aclose" data-aclose aria-label="Fechar assistente" title="Fechar (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'):'')+'</div></div>'+
   (asst.toolsOk===false?TL('<p class="msg small">Este app do Claude ainda não permite que a IA use as ferramentas da página. Use os botões da plataforma ou peça pelo chat.</p>'):'')+
   '<div class="athread" id="asThread" role="log" aria-live="polite" aria-busy="'+(asst.running?'true':'false')+'">'+thread+live+'</div>'+
   (asst.err?'<div class="msg err small aerr"><span>'+esc(asst.err)+'</span>'+(asst.errDetail?TL('<details><summary>Detalhes</summary><code>')+esc(asst.errDetail)+'</code></details>':'')+(canRetry?TL('<button type="button" class="sm sec" data-aretry>Tentar de novo</button>'):'')+'</div>':'')+
   (!asst.running&&asst.actions.length?'<div class="aacts">'+asst.actions.map((a,i)=>'<button class="sm'+(a.danger?' danger sec':'')+'" data-aact="'+i+'">'+esc(a.label)+'</button>').join('')+'</div>':'')+
-  '<form class="ain" id="asForm"><textarea id="asIn" rows="1" placeholder="'+esc(ph)+TL('" aria-label="Pedido para o assistente"')+(asst.running?' disabled':'')+'>'+esc(asst.draft)+'</textarea>'+
-  (asst.running?TL('<button type="button" class="sec" data-astop>Parar</button>'):'<button'+(sample&&asst.toolsOk!==false?'':' disabled')+TL('>Enviar</button>'))+'</form>'+
+  '<form class="ain" id="asForm"><textarea id="asIn" rows="1" placeholder="'+esc(ph)+TL('" aria-label="Pedido para o assistente"')+(asst.running?' disabled':'')+'>'+esc(asst.draft)+'</textarea>'+(voz.d?'<button type="button" class="vmic'+(vListening()?' on':'')+'" data-amic aria-pressed="'+(vListening()?'true':'false')+'" aria-label="'+(vListening()?TL('Parar de ouvir'):TL('Falar'))+'" title="'+(vListening()?TL('Parar de ouvir'):TL('Falar (Ctrl+M)'))+'"'+(asst.running?' disabled':'')+'><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':'')+
+  (asst.running?TL('<button type="button" class="sec" data-astop>Parar</button>'):'<button'+(sample&&asst.toolsOk!==false?'':' disabled')+TL('>Enviar</button>'))+'</form>'+vStatus()+
   (!asst.turns.length&&!asst.running?'<div class="achips">'+asstChips().map(t=>'<button type="button" class="sm sec" data-aex="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>':'')+
   TL('<p class="tiny mut ahint">Enter envia · Shift+Enter quebra linha · Ctrl+K abre e fecha</p></div>');
 }
@@ -2751,7 +2860,7 @@ document.addEventListener('click',async ev=>{
   if(d.asst!==undefined){openAsst();return}
   if(d.aclose!==undefined){closeAsst();return}
   if(d.astop!==undefined){asst.ctl?.abort();return}
-  if(d.anew!==undefined){Object.assign(asst,{turns:[],steps:[],actions:[],err:'',live:''});renderAsst();return}
+  if(d.anew!==undefined){vStopSpeak();Object.assign(asst,{turns:[],steps:[],actions:[],err:'',live:''});renderAsst();return}
   if(d.aex){asst.draft=d.aex;renderAsst();const ta=$('#asIn');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
   if(d.aact!==undefined){const a=asst.actions[+d.aact];if(a)asstAction(a);return}
   if(d.pfe){prefEdit=d.pfe;render();$('#pfv')?.focus();return}
