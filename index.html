@@ -71,6 +71,71 @@ svg.hm rect.hmsel{stroke:var(--ink);stroke-width:1.4}
 .vwave i:nth-child(2){animation-delay:.15s}.vwave i:nth-child(3){animation-delay:.3s}
 @keyframes vw{0%,100%{height:4px}50%{height:14px}}
 @media (prefers-reduced-motion:reduce){.vmic.on,.vdot,.vwave i{animation:none}}
+
+.hist .hmcard{margin-top:0}
+.htb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:24px 0 6px}
+.hsrch{position:relative;flex:1 1 280px;min-width:220px}
+.hsrch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.hsrch input{width:100%;padding-left:36px;min-height:42px}
+.htb select{width:auto;min-height:42px}
+.hchips{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.hchip{min-height:32px;padding:4px 10px;border:0;border-radius:7px;background:transparent;color:var(--mut);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.hchip:hover{color:var(--ink);background:var(--soft)}
+.hchip.on{background:var(--accs);color:var(--acct);font-weight:600}
+.hchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.bok{background:var(--ok)}.bmid{background:var(--mid)}.bbad{background:var(--red)}
+.hchip.hday{border:1px solid var(--acc);padding-right:4px}
+.hchip.hday button{border:0;background:transparent;color:inherit;min-height:24px;width:24px;padding:0;font-size:16px;line-height:1;border-radius:5px}
+.hchip.hday button:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.hxsum{margin:12px 2px 4px}
+.hxday{margin-top:18px}
+.hxday h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);margin:0 2px 8px;text-transform:none;letter-spacing:0}
+.hxday h3 span{font-weight:500;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.hxl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.hx+.hx{border-top:1px solid var(--line)}
+.hxh{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+.hxh:hover{background:var(--soft)}
+.hxh:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.hg{display:flex;align-items:baseline;justify-content:center;gap:1px;border-radius:9px;padding:7px 0;font-variant-numeric:tabular-nums}
+.hg b{font:700 17px "Inter Tight",sans-serif}.hg small{font-size:11px;opacity:.75}
+.hg.bok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.hg.bmid{background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--mid)}
+.hg.bbad{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.hg.bx{background:var(--soft);color:var(--mut)}
+.hxm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hxt{font-weight:600;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hxs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;color:var(--mut)}
+.hxs i{font-style:normal;opacity:.6}
+.hxs .sico,.hxs .sdot{flex:none}
+.hits{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.hit{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 4px 2px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);max-width:100%}
+.hit b{font-variant-numeric:tabular-nums;min-width:18px;text-align:center;border-radius:4px;padding:0 3px;font-size:11px}
+.hit.gok b{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.hit.gmid b{background:color-mix(in srgb,var(--mid) 20%,transparent);color:var(--mid)}
+.hit.gbad b{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.hit.gx b{color:var(--mut)}
+.hxc{color:var(--mut);transition:transform .15s}
+.hx.open .hxc{transform:rotate(180deg)}
+.hx.open .hxh{background:var(--soft)}
+.hxb{padding:6px 16px 18px 86px;display:grid;gap:18px}
+.hxb h4{margin:0 0 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.hxp{font-size:14px;line-height:1.6}
+.hxp p{margin:0 0 .6em}.hxp p:last-child{margin:0}
+.hxcmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hxcmp.one{grid-template-columns:1fr}
+.hxcmp section{min-width:0}
+.hxcmp pre{margin:0;max-height:420px;overflow:auto;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px}
+.hxact{display:flex;flex-wrap:wrap;gap:8px}
+.hxmore{display:flex;justify-content:center;margin:18px 0 8px}
+.hxe{margin-top:16px}
+@media (max-width:760px){
+ .htb{gap:8px}.hsrch{flex-basis:100%}.htb select{flex:1 1 100%}
+ .hchips{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+ .hxh{grid-template-columns:48px minmax(0,1fr) 16px;gap:10px;padding:12px}
+ .hxb{padding:4px 12px 16px}
+ .hxcmp{grid-template-columns:1fr}
+ .hxt{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -717,6 +782,7 @@ Object.assign(EN,{' etapas':' milestones',' passo':' step',' passos':' steps'});
 Object.assign(EN,{"Roadmap": "Roadmap", "Gerar com a IA agora": "Generate with AI now", "A IA monta módulos e itens a partir do objetivo.": "The AI builds modules and items from your goal.", "Começar vazio": "Start empty", "Você adiciona os itens conforme estuda: à mão ou pedindo à IA.": "You add items as you study: by hand or by asking the AI.", "Criar assunto vazio": "Create empty subject", "Gerar roadmap": "Generate roadmap", "Objetivo opcional. Ajuda a IA nos exercícios e quando você pedir itens.": "Goal is optional. It helps the AI with exercises and when you ask for items.", "Roadmap vazio": "Empty roadmap", "Monte do seu jeito: acrescente itens conforme estuda (uma página de documentação, um vídeo, um capítulo, uma aula), escrevendo você mesmo ou pedindo à IA.": "Build it your way: add items as you study (a documentation page, a video, a chapter, a class), writing them yourself or asking the AI.", "Adicionar item": "Add item", "Gerar roadmap completo": "Generate full roadmap", "Montando o roadmap…": "Building the roadmap…", "Dica: em “Expandir com IA”, escolha “Um tema específico” e descreva o que você acabou de ver, ex.: “resolvers e o problema N+1, do vídeo que assisti”.": "Tip: in “Expand with AI”, choose “A specific topic” and describe what you just saw, e.g.: “resolvers and the N+1 problem, from the video I watched”.", "Não deu para gerar o roadmap: ": "Couldn’t generate the roadmap: "});
 Object.assign(EN,{"Atividade":"Activity","exercício no último ano":"exercise in the last year","exercícios no último ano":"exercises in the last year","Mapa de atividade: ":"Activity map: ","dia seguido":"day streak","dias seguidos":"day streak","maior sequência":"longest streak","dia ativo":"active day","dias ativos":"active days","Menos":"Less","Mais":"More","exercício":"exercise","exercícios":"exercises","Nenhum exercício":"No exercises","Mostrando ":"Showing ","Ver todos":"Show all"});
 Object.assign(EN,{"O microfone foi negado para este artefato. Dá para liberar no menu Permissões do artefato.":"The microphone was denied for this artifact. You can allow it in the artifact's Permissions menu.","O ditado não está disponível nesta visualização.":"Dictation isn't available in this view.","O ditado está ocupado. Tente de novo em instantes.":"Dictation is busy. Try again in a moment.","O microfone ou o serviço de voz falhou. Tente de novo.":"The microphone or the speech service failed. Try again.","Não consegui abrir o microfone.":"I couldn't open the microphone."," (o código está na tela) ":" (the code is on screen) ","A leitura em voz alta foi desligada para este artefato.":"Reading aloud was turned off for this artifact.","Muita leitura em pouco tempo. Tente de novo daqui a pouco.":"Too much reading in a short time. Try again shortly.","Toque em Ouvir para escutar a resposta.":"Tap Listen to hear the reply.","O microfone está em uso. Ouça a resposta quando terminar de falar.":"The microphone is in use. Listen to the reply when you finish speaking.","Parar":"Stop","Ouvir":"Listen","Ouvir esta resposta":"Listen to this reply","Você fala, a mensagem vai sozinha quando você para, e a resposta é lida em voz alta":"You speak, the message sends itself when you pause, and the reply is read aloud","Conversa por voz":"Voice chat","Parar de ouvir":"Stop listening","Falar":"Speak","Falar (Ctrl+M)":"Speak (Ctrl+M)","Lendo a resposta":"Reading the reply","Ouvindo… a mensagem vai quando você parar de falar.":"Listening… the message sends when you stop talking.","Ouvindo… toque no microfone para parar.":"Listening… tap the mic to stop.","Conversa por voz ligada: toque no microfone ou use Ctrl+M para falar.":"Voice chat is on: tap the mic or press Ctrl+M to speak."});
+Object.assign(EN,{"<1 min":"<1 min","Hoje":"Today","Ontem":"Yesterday","Enunciado":"Prompt","Sua resposta":"Your answer","Resposta sugerida":"Suggested answer","Correção":"Feedback","Abrir assunto":"Open subject","Perguntar ao assistente":"Ask the assistant","Nota média":"Average grade","Exercício":"Exercise","Nenhum exercício com esses filtros":"No exercises match these filters","Tente outro termo ou limpe os filtros.":"Try another term or clear the filters.","Limpar filtros":"Clear filters","média ":"average "," de prática":" of practice","Sem data":"No date","Mostrar mais":"Show more","Buscar por título, item ou enunciado":"Search by title, item or prompt","Buscar no histórico":"Search history","Assunto":"Subject","Todos os assuntos":"All subjects","Resultado":"Result","Todos":"All","Errei":"Missed","Parcial":"Partial","Acertei":"Got it","Tipo":"Type","Aprendizado":"Learning","Revisão":"Review","Reaprendizado":"Relearning","Remover filtro de dia":"Remove day filter","Histórico":"History","Sobre o exercício \"":"About the exercise \"","\" que fiz em ":"\" I did on "});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -833,7 +899,7 @@ function render(){
   else app.innerHTML=pgHome();
   try{hmScroll()}catch(e){}
 }
-function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'||a.id==='sfrenIn'||a.id==='fNewIn'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
+function soft(){const a=document.activeElement;if(a&&(a.id==='matFocus'||a.id==='pfv'||a.id==='abarIn'||a.id==='qaIn'||a.id==='projFocus'||a.id==='gpFocus'||a.id==='gpPri'||a.id==='gpLim'||a.id==='sfrenIn'||a.id==='fNewIn'||a.id==='hq'))return;if(a&&a.id==='asIn'&&!a.closest('#asModal')){const s0=a.selectionStart,s1=a.selectionEnd;render();const n=document.querySelector('#asIn');if(n&&!n.disabled){n.focus();try{n.setSelectionRange(s0,s1)}catch(e){}}return}if(route()==='exercicio'){renderEx($('#app'));return}if(a&&a.closest&&a.closest('form')&&!a.closest('#asModal'))return;if(document.querySelector('details.menu[open]'))return;render()}
 
 /* ---------- ícones dos assuntos (traço, grade 24, mesmo estilo da barra lateral) ---------- */
 const ICONS={
@@ -1296,13 +1362,84 @@ document.addEventListener('click',e=>{
 });
 function hmScroll(){document.querySelectorAll('.hmwrap').forEach(w=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=w.scrollWidth})}
 
-function pgHist(){
-  const g=exs.filter(e=>e.status==='graded'&&(!histF||e.subject===histF)&&(!histDay||exDay(e)===histDay));
-  return TL('<div class="page"><div class="ph"><h1>Histórico</h1>')+(subjects.length>1?TL('<label class="filter small">Assunto<select id="hf"><option value="">Todos</option>')+subjects.map(s=>'<option value="'+esc(s.id)+'"'+(histF===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>':'')+'</div>'+heatHTML(histF,{sel:1})+(histDay?'<div class="hmday"><span>'+TL('Mostrando ')+esc(fmtD(histDay))+'</span><button class="sm ghost" data-hdayx>'+TL('Ver todos')+'</button></div>':'')+
-  (g.length?'<div class="items">'+g.map(e=>{const fg=e.finalGrades||{};const ids=exItems(e);const avg=ids.length?ids.reduce((a,id)=>a+(+fg[id]||0),0)/ids.length:0;
-    return '<details class="h"><summary><div class="hrow"><div><b>'+esc(e.titulo||TL('Exercício'))+'</b><div class="mut small">'+esc(subj(e.subject)?.name||'')+' · '+modeLbl(e,1)+' · '+esc(fmtD((e.gradedAt||'').slice(0,10)))+' · '+fmtT(e.secs)+'</div><div class="small">'+esc(ids.map(id=>(itm(id)?.name||id)+': '+(fg[id]??'–')).join(' · '))+'</div></div><span class="score" style="color:'+gradeColor(Math.round(avg))+'">'+avg.toFixed(1).replace('.',DEC)+'</span></div></summary>'+
-    '<p class="prompt small" style="margin-top:12px">'+esc(e.enunciado)+TL('</p><p class="small"><b>Sua resposta</b></p><pre>')+esc(e.solution)+'</pre>'+(e.answer?.diagram?.nodes?.length?diagramSVG(e.answer.diagram):'')+TL('<p class="small"><b>Correção</b></p><p class="prompt small">')+esc(e.feedback)+'</p>'+((e.resposta_sugerida||e.solucao_sugerida)?TL('<p class="small"><b>Resposta sugerida</b></p><pre>')+esc(e.resposta_sugerida||e.solucao_sugerida)+'</pre>':'')+'</details>'}).join('')+'</div>':TL('<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>'))+'</div>';
+/* ---------- histórico ---------- */
+let histQ='',histR='',histM='',histN=30,histOpen='';
+const exAvg=e=>{const fg=e.finalGrades||{},ids=exItems(e).filter(id=>fg[id]!=null&&fg[id]!=='');return ids.length?ids.reduce((a,id)=>a+(+fg[id]||0),0)/ids.length:null};
+const exBand=a=>a==null?'':a>=3.75?'ok':a>=2.75?'mid':'bad';
+const fmtG=a=>a==null?'–':(Math.round(a*10)/10).toFixed(1).replace('.',DEC);
+const fmtDur=sec=>{const m=Math.round((+sec||0)/60);return m<1?TL('<1 min'):m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')};
+function histDayLbl(ds){
+  const t=today();if(ds===t)return TL('Hoje');if(ds===addDays(t,-1))return TL('Ontem');
+  const [y,m,d]=ds.split('-').map(Number),dt=new Date(y,m-1,d),diff=Math.round((new Date(t+'T00:00')-dt)/864e5);
+  const o=diff<7?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'long',...(y!==new Date().getFullYear()?{year:'numeric'}:{})};
+  const l=dt.toLocaleDateString(LOC,o);return l.charAt(0).toUpperCase()+l.slice(1);
 }
+function histBase(){return exs.filter(e=>e.status==='graded'&&(!histF||e.subject===histF))}
+function histFiltered(){
+  const q=nrm(histQ.trim());
+  return histBase().filter(e=>{
+    if(histDay&&exDay(e)!==histDay)return false;
+    if(histM&&(e.mode||'review')!==histM)return false;
+    if(histR&&exBand(exAvg(e))!==histR)return false;
+    if(q){const hay=nrm([e.titulo,e.enunciado,subj(e.subject)?.name,...exItems(e).map(id=>itm(id)?.name||'')].join(' '));if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+    return true}).sort((a,b)=>String(b.gradedAt||b.created||'').localeCompare(String(a.gradedAt||a.created||'')));
+}
+function histRow(e){
+  const fg=e.finalGrades||{},ids=exItems(e),a=exAvg(e),band=exBand(a),open=histOpen===e.id,s=subj(e.subject);
+  const its=ids.map(id=>{const g=fg[id];return '<span class="hit g'+(g==null||g===''?'x':exBand(+g))+'">'+esc(itm(id)?.name||id)+'<b>'+(g==null||g===''?'–':esc(String(g)))+'</b></span>'}).join('');
+  const t=e.gradedAt?new Date(e.gradedAt):null,hh=t&&!isNaN(t)?t.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'';
+  const sug=e.resposta_sugerida||e.solucao_sugerida;
+  const body=open?'<div class="hxb">'+
+    '<section><h4>'+TL('Enunciado')+'</h4><div class="md hxp">'+mdLite(e.enunciado)+'</div></section>'+
+    '<div class="hxcmp'+(sug?'':' one')+'"><section><h4>'+TL('Sua resposta')+'</h4><pre>'+esc(e.solution||'')+'</pre>'+(e.answer?.diagram?.nodes?.length?diagramSVG(e.answer.diagram):'')+'</section>'+
+      (sug?'<section><h4>'+TL('Resposta sugerida')+'</h4><pre>'+esc(sug)+'</pre></section>':'')+'</div>'+
+    '<section><h4>'+TL('Correção')+'</h4><div class="md hxp">'+mdLite(e.feedback||'')+'</div></section>'+
+    '<div class="hxact">'+(s?'<button type="button" class="sm sec" data-nav="a-'+esc(s.id)+'">'+TL('Abrir assunto')+'</button>':'')+
+      '<button type="button" class="sm sec" data-hask="'+esc(e.id)+'">'+TL('Perguntar ao assistente')+'</button></div></div>':'';
+  return '<li class="hx'+(open?' open':'')+'"><button type="button" class="hxh" data-hx="'+esc(e.id)+'" aria-expanded="'+(open?'true':'false')+'">'+
+    '<span class="hg b'+(band||'x')+'" title="'+TL('Nota média')+'"><b>'+fmtG(a)+'</b><small>/5</small></span>'+
+    '<span class="hxm"><span class="hxt">'+esc(e.titulo||TL('Exercício'))+'</span>'+
+      '<span class="hxs">'+(s?sdot(s.id)+'<span>'+esc(s.name)+'</span><i>·</i>':'')+'<span>'+modeLbl(e)+'</span><i>·</i><span>'+fmtDur(e.secs)+'</span>'+(hh?'<i>·</i><span>'+hh+'</span>':'')+'</span>'+
+      (its?'<span class="hits">'+its+'</span>':'')+'</span>'+
+    '<svg class="hxc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+body+'</li>';
+}
+function histListHTML(){
+  const all=histFiltered(),list=all.slice(0,histN);
+  if(!all.length)return '<div class="card empty hxe"><h2>'+TL('Nenhum exercício com esses filtros')+'</h2><p class="mut">'+TL('Tente outro termo ou limpe os filtros.')+'</p><button type="button" class="sm sec" data-hclr>'+TL('Limpar filtros')+'</button></div>';
+  const avgs=all.map(exAvg).filter(x=>x!=null),secs=all.reduce((a,e)=>a+(+e.secs||0),0);
+  let out='<p class="hxsum small mut" role="status">'+plural(all.length,TL('exercício'),TL('exercícios'))+(avgs.length?' · '+TL('média ')+fmtG(avgs.reduce((a,b)=>a+b,0)/avgs.length):'')+' · '+fmtDur(secs)+TL(' de prática')+'</p>';
+  let cur='';
+  for(const e of list){const d=exDay(e)||'';if(d!==cur){if(cur)out+='</ul></section>';cur=d;const n=all.filter(x=>exDay(x)===d).length;out+='<section class="hxday"><h3>'+esc(d?histDayLbl(d):TL('Sem data'))+'<span>'+n+'</span></h3><ul class="hxl">'}out+=histRow(e)}
+  if(cur)out+='</ul></section>';
+  if(all.length>list.length)out+='<div class="hxmore"><button type="button" class="sec" data-hmore>'+TL('Mostrar mais')+' ('+(all.length-list.length)+')</button></div>';
+  return out;
+}
+function histToolbar(){
+  const chip=(v,l,cur,attr)=>'<button type="button" class="hchip'+(cur===v?' on':'')+'" '+attr+'="'+v+'" aria-pressed="'+(cur===v?'true':'false')+'">'+l+'</button>';
+  return '<div class="htb"><div class="hsrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="'+TL('Buscar por título, item ou enunciado')+'" aria-label="'+TL('Buscar no histórico')+'" value="'+esc(histQ)+'"></div>'+
+    (subjects.length>1?'<select id="hf" aria-label="'+TL('Assunto')+'"><option value="">'+TL('Todos os assuntos')+'</option>'+subjects.map(s=>'<option value="'+esc(s.id)+'"'+(histF===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>':'')+
+    '<div class="hchips" role="group" aria-label="'+TL('Resultado')+'">'+chip('',TL('Todos'),histR,'data-hr')+chip('bad','<i class="bbad"></i>'+TL('Errei'),histR,'data-hr')+chip('mid','<i class="bmid"></i>'+TL('Parcial'),histR,'data-hr')+chip('ok','<i class="bok"></i>'+TL('Acertei'),histR,'data-hr')+'</div>'+
+    '<div class="hchips" role="group" aria-label="'+TL('Tipo')+'">'+chip('',TL('Todos'),histM,'data-hm2')+chip('learn',TL('Aprendizado'),histM,'data-hm2')+chip('review',TL('Revisão'),histM,'data-hm2')+chip('relearn',TL('Reaprendizado'),histM,'data-hm2')+'</div>'+
+    (histDay?'<span class="hchip on hday">'+esc(histDayLbl(histDay))+'<button type="button" data-hdayx aria-label="'+TL('Remover filtro de dia')+'">×</button></span>':'')+'</div>';
+}
+function pgHist(){
+  if(!histBase().length&&!histF)return '<div class="page"><div class="ph"><h1>'+TL('Histórico')+'</h1></div>'+heatHTML('',{sel:1})+TL('<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>')+'</div>';
+  return '<div class="page hist"><div class="ph"><h1>'+TL('Histórico')+'</h1></div>'+heatHTML(histF,{sel:1})+histToolbar()+'<div id="hlist">'+histListHTML()+'</div></div>';
+}
+function histRefresh(){const l=document.querySelector('#hlist');if(l)l.innerHTML=histListHTML()}
+document.addEventListener('input',e=>{if(e.target.id==='hq'){histQ=e.target.value;histN=30;histOpen='';histRefresh()}});
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-hx],[data-hr],[data-hm2],[data-hmore],[data-hclr],[data-hask]');if(!el)return;
+  const d=el.dataset;
+  if(d.hx!=null){histOpen=histOpen===d.hx?'':d.hx;const li=el.closest('li.hx');const ex=exs.find(x=>x.id===d.hx);if(li&&ex){const n=document.createElement('div');n.innerHTML=histRow(ex);const nl=n.firstChild;li.replaceWith(nl);
+    document.querySelectorAll('li.hx.open').forEach(o=>{if(o!==nl){const id=o.querySelector('[data-hx]')?.dataset.hx;const x=exs.find(y=>y.id===id);if(x){const m=document.createElement('div');m.innerHTML=histRow(x);o.replaceWith(m.firstChild)}}});
+    const b=nl.querySelector('[data-hx]');b?.focus({preventScroll:true});if(histOpen){const r=nl.getBoundingClientRect();if(r.top<70)nl.scrollIntoView({block:'start',behavior:'smooth'})}}return}
+  if(d.hr!=null){histR=d.hr;histN=30;histOpen='';render();return}
+  if(d.hm2!=null){histM=d.hm2;histN=30;histOpen='';render();return}
+  if(d.hmore!=null){histN+=30;histRefresh();return}
+  if(d.hclr!=null){histQ='';histR='';histM='';histDay='';histN=30;render();return}
+  if(d.hask){const x=exs.find(y=>y.id===d.hask);if(!x)return;asst.draft=TL('Sobre o exercício "')+(x.titulo||'')+TL('" que fiz em ')+fmtD(exDay(x))+': ';openAsst();renderAsst();const ta=document.querySelector('#asIn');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
+});
 
 /* ---------- exercício (modo foco) ---------- */
 const exitHTML=(label=TL('Sair'))=>'<button class="ghost sm" data-exit>← '+label+'</button>';
@@ -2912,7 +3049,7 @@ document.addEventListener('click',async ev=>{
     const fresh={...ex,status:'submitted',solution:sol,perceived,secs};perceived=null;if(sample)grade(fresh);return}
   if(d.grade!==undefined)grade(ex);
 });
-document.addEventListener('change',e=>{const pm=e.target.dataset?.pms;if(pm){const p=projects.find(x=>x.id===pm);if(p){const ms=(p.milestones||[]).map((m,i)=>i===+e.target.dataset.i?{...m,done:e.target.checked}:m);p.milestones=ms;db.doc('projects/'+p.id).update({milestones:ms}).catch(()=>{});const bar=e.target.closest('.proj')?.querySelector('.bar i');if(bar)bar.style.width=(100*ms.filter(m=>m.done).length/ms.length)+'%'}return}if(e.target.id==='hf'){histF=e.target.value;render()}if(e.target.id==='gpPri'||e.target.id==='gpLim')gpSaveProfile();if(e.target.id==='bfile')pickBook(e.target.files?.[0]);if(e.target.name==='sec')updEst()});
+document.addEventListener('change',e=>{const pm=e.target.dataset?.pms;if(pm){const p=projects.find(x=>x.id===pm);if(p){const ms=(p.milestones||[]).map((m,i)=>i===+e.target.dataset.i?{...m,done:e.target.checked}:m);p.milestones=ms;db.doc('projects/'+p.id).update({milestones:ms}).catch(()=>{});const bar=e.target.closest('.proj')?.querySelector('.bar i');if(bar)bar.style.width=(100*ms.filter(m=>m.done).length/ms.length)+'%'}return}if(e.target.id==='hf'){histF=e.target.value;histN=30;histOpen='';render()}if(e.target.id==='gpPri'||e.target.id==='gpLim')gpSaveProfile();if(e.target.id==='bfile')pickBook(e.target.files?.[0]);if(e.target.name==='sec')updEst()});
 document.addEventListener('dragover',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.add('over')}});
 document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest?.('#drop');if(z){e.preventDefault();z.classList.remove('over');pickBook(e.dataTransfer?.files?.[0])}});
