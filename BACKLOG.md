@@ -9,6 +9,25 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 - [ ] Qualquer assunto (química, teologia, música, hardware…): blocos de prática combinados pela IA numa "receita do assunto", sem mudar o que existe. Plano completo em `docs/proposta-multidisciplinar.md` (seção 0)
 
+## Entender um conceito: próximos passos
+
+Ideias levantadas depois da primeira versão da tela Entender. Ficaram de fora da segunda leva (pré-teste, lacunas, fontes, biblioteca e voz).
+
+### 1. Modo "eu explico primeiro" (Feynman ao contrário)
+O aluno explica o conceito sem ver nada, e a IA aponta os furos, as imprecisões e o que ficou de fora, sem dar a explicação completa logo de cara. Bom para revisar algo que ele acha que já sabe. Reaproveita a correção da checagem; muda só a ordem e o prompt.
+
+### 2. Comparar conceitos ("X vs Y")
+Pedidos como REST vs GraphQL, processo vs thread ou SQL vs NoSQL viram uma tabela de diferenças (quando usar, custos, armadilhas) mais um exemplo concreto em que a escolha muda o resultado. Muitas dúvidas reais são comparações, e uma explicação de um conceito só não responde.
+
+### 3. Pré-requisitos visíveis
+A explicação diz de que outros conceitos ela depende e marca quais o aluno já domina (itens em revisão ou com domínio alto). Os que faltam viram links para explicar. Exige pedir uma lista de pré-requisitos no JSON e casar com os itens existentes.
+
+### 4. "Sua versão" como resumo salvo
+A resposta do aluno na checagem, já corrigida (com a correção aplicada pela IA, mas na voz dele), vira o resumo do conceito. Na revisão, ele relê o próprio texto, o que ativa melhor a memória do que reler a explicação da IA (efeito de geração).
+
+### 5. Sequência curta de perguntas
+Em vez de uma pergunta de checagem, 2 ou 3 progressivas: entender, aplicar num caso novo e um caso de borda. A nota final combina as três. Aumenta um pouco o custo por sessão (uma correção por pergunta).
+
 ## Ciência da aprendizagem
 
 Melhorias tiradas da comparação da praxis com as técnicas de estudo com mais evidência. A base já está alinhada: prática de recuperação (você produz a resposta, não só reconhece), repetição espaçada, dificuldade desejável (correção rigorosa, ver a solução limita a nota), aprendizado por domínio (pré-requisitos), feedback elaborado e transferência (projetos e laboratórios). Os itens abaixo estão em ordem de impacto.

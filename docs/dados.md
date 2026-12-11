@@ -130,10 +130,12 @@ Explicações da sessão "Entender um conceito".
 | Campo | Tipo | Notas |
 |---|---|---|
 | question, stuck | string | o que o aluno quer entender e onde travou |
-| source | objeto | `{kind, excerpt}`; kind `livro` \| `doc` \| `video` \| `artigo` \| `aula` \| `outro`; excerpt = trecho colado (até 4.000 caracteres guardados) |
+| source | objeto | `{kind, excerpt, url?, chunk?, image?}`; url = link buscado pelo Exa; chunk = capítulo de livro importado; image = veio de uma foto (excerpt = texto transcrito pela IA); kind `livro` \| `doc` \| `video` \| `artigo` \| `aula` \| `outro`; excerpt = trecho colado (até 4.000 caracteres guardados) |
 | subject, item | string? | assunto e item relacionados (de onde veio ou onde foi guardado) |
 | title | string | nome curto do conceito, dado pela IA |
-| exp | objeto | `{core, bridge, analogy, example, pitfalls[], diagram}`; textos em markdown, diagram em Mermaid |
+| pretest | string? | tentativa do aluno antes de ler (pré-teste) |
+| parent | string? | id do conceito do qual este é uma lacuna |
+| exp | objeto | `{attempt, core, bridge, analogy, example, pitfalls[], diagram}`; attempt = comentário da IA sobre o pré-teste; textos em markdown, diagram em Mermaid |
 | check | objeto | `{q, expected, criteria[]}`: pergunta de checagem |
 | attempts | array (máx. 10) | `{date, answer, grade, feedback, gaps[]}` |
 | grade | 0–5? | última nota da checagem |
