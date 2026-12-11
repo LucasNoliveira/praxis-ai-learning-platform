@@ -144,6 +144,17 @@ Explicações da sessão "Entender um conceito".
 | revisit, interval | YYYY-MM-DD?, dias | só para conceitos avulsos: quando volta em Hoje; nota 4+ multiplica o intervalo por 2,5 (mínimo 3), senão volta em 1 dia |
 | created, updated | ISO | |
 
+### `notes/n<base36>`
+Anotações do aluno.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| text | string | markdown, até 8.000 caracteres |
+| subject, item, concept, exercise | string | vínculos (vazio = sem vínculo); `item` ligado faz a nota entrar nos prompts de gerar e corrigir exercícios desse item |
+| items | string[] | itens do exercício em que a nota foi escrita |
+| review | objeto? | `{date, verdict: ok \| ajustar, points: [{tipo: certo \| impreciso \| faltou, texto}], stale?}`; `stale` = a nota foi editada depois da revisão |
+| created, updated | ISO | |
+
 ### `folders/<id>`
 Pastas que agrupam assuntos. `id` = `f-` + nome em slug.
 

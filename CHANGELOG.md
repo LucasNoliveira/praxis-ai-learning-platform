@@ -5,6 +5,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Notas.** Anotações com as suas palavras, ligadas ao que você está estudando:
+  - **Captura em qualquer tela:** botão "Anotar" (ou Alt+N) abre um painel que já liga a nota ao contexto (assunto, item, conceito ou exercício e seus itens); dá para remover o vínculo, ditar por voz e salvar com Ctrl+Enter. No menu de cada item: "Anotar sobre este item" e "Ver notas".
+  - **No contexto:** seção "Suas notas" no conceito; contador de notas no card do item; aba Notas no assunto (gerais e por item); aba Notas na biblioteca da tela Entender, com busca e filtro por assunto.
+  - **A IA usa as notas:** ao explicar um conceito, gerar um exercício (pode montar o exercício para expor uma ideia errada da nota) e corrigir (aponta quando o erro vem de algo anotado errado).
+  - **Revisar com IA:** confere a nota sem reescrever: o que está certo, impreciso ou faltando. A revisão fica marcada como antiga se você editar a nota.
+  - **No exercício:** painel "Suas notas" dos itens, fechado por padrão para você tentar sem olhar. **Depois da correção:** "Suas notas sobre estes itens" para reler logo após tentar lembrar, e "Anotar o que aprendi".
+  - **Transformar:** "Não entendi o que anotei" abre a tela Entender com a nota como trecho; "Transformar em item do roadmap" cria o item e liga a nota a ele.
 - Entender um conceito, segunda leva:
   - **Prever antes de ler:** opção (ligada por padrão, lembrada entre sessões) de tentar explicar antes de ver a explicação. A IA parte da tentativa e mostra "Sobre sua tentativa": o que estava certo e qual ideia errada a explicação corrige.
   - **Lacunas viram próximos passos:** cada "ainda falta entender" da checagem vira um botão que gera uma explicação curta e focada, ligada ao conceito de origem (navegação "Lacuna de…" e "Lacunas exploradas"). O encaminhamento prefere guardar a lacuna junto do item do conceito maior.
