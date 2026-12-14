@@ -17,6 +17,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | analysis | objeto? | `{date, resumo, fortes[], fracos[], proximo_passo}` |
 | focus | string? | foco opcional informado ao importar um livro |
 | prefs | string? | preferências de exercício do aluno para o assunto (usadas na geração, na correção e no roadmap) |
+| exatas | boolean? | assunto de exatas (problemas com resposta conferida); vazio = decide pelo nome e objetivo |
 | source | objeto? | livro de origem: `{kind pdf\|epub, unit p\|sec, title, file, pages, fp, sections:[{i,title,p0,p1}], imported:[i]}`; `fp` identifica o arquivo ao adicionar capítulos |
 | toc | array? | partes importadas, sem o texto: `[{id, n, title, p0, p1, unit, book, role?}]`; `role: ref` = livro de referência |
 | import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, newIds[], done, total, added, error}` |
@@ -52,6 +53,10 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | items | string[] | |
 | titulo, enunciado | string | |
 | photos | string[]? | ids de assets das fotos da resolução feita à mão (até 4); exibidas em `/_blob/<id>` e enviadas à correção |
+| resposta_final | objeto? | só em problemas de exatas: `{expr, tipo: numero\|expressao\|lista, variavel, tolerancia, unidade}`; expr em sintaxe math.js, já conferida contra `calculo` |
+| calculo | string? | expressão math.js independente que a IA usou para conferir a resposta |
+| final | string? | resposta final digitada pelo aluno |
+| check | objeto? | `{ok: true\|false\|null, s, r, msg}`: conferência por cálculo da resposta final (s = valor do aluno, r = referência) |
 | schema_sql | string | só em exercícios de SQL (SQLite); senão vazio |
 | resposta_referencia, criterios[] | | |
 | minutos_esperados | number | |

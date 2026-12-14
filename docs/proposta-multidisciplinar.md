@@ -6,7 +6,7 @@ Investigação de 8 de dezembro de 2026. O objetivo é que a praxis sirva para h
 
 > **Status:** ideia para o futuro, sem data. Não é o foco agora.
 
-> **14/12/2026:** o bloco de **fórmulas (KaTeX)** e a **resposta com foto da resolução** foram adiantados e valem para todos os assuntos, sem receita. Diferença em relação à regra 1 abaixo: a regra curta de notação matemática foi acrescentada a todos os prompts, inclusive os de tecnologia (cerca de 240 caracteres a mais por pedido). Continuam pendentes o tipo de exercício "problema" com conferência da resposta por cálculo, gráficos de funções e a prática intercalada.
+> **14/12/2026:** o bloco de **fórmulas (KaTeX)** e a **resposta com foto da resolução** foram adiantados e valem para todos os assuntos, sem receita. Diferença em relação à regra 1 abaixo: a regra curta de notação matemática foi acrescentada a todos os prompts, inclusive os de tecnologia (cerca de 240 caracteres a mais por pedido). No mesmo dia entraram o tipo de exercício "problema" com a resposta conferida por cálculo (math.js) para assuntos marcados como exatas, que é uma primeira "receita" além de tecnologia, e os gráficos de funções em blocos ```grafico. Continua pendente a prática intercalada.
 
 ## 0. Decisão de 8/12/2026: blocos combinados pela IA, não perfis fixos
 
