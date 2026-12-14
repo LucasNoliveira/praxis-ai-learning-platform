@@ -152,7 +152,8 @@ Anotações do aluno.
 | text | string | markdown, até 8.000 caracteres |
 | subject, item, concept, exercise | string | vínculos (vazio = sem vínculo); `item` ligado faz a nota entrar nos prompts de gerar e corrigir exercícios desse item |
 | items | string[] | itens do exercício em que a nota foi escrita |
-| review | objeto? | `{date, verdict: ok \| ajustar, points: [{tipo: certo \| impreciso \| faltou, texto}], stale?}`; `stale` = a nota foi editada depois da revisão |
+| images | `{id}`[]? | até 8 imagens anexadas; `id` é o asset do artefato, exibido em `/_blob/<id>`. Nota pode ter só imagens (texto vazio) |
+| review | objeto? | `{date, verdict: ok \| ajustar, points: [{tipo: certo \| impreciso \| faltou, texto}], stale?}`; `stale` = a nota (texto ou imagens) foi editada depois da revisão |
 | created, updated | ISO | |
 
 ### `folders/<id>`

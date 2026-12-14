@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Imagens nas notas.** No painel de nota dá para anexar até 8 imagens: botão "Adicionar imagem", arrastar e soltar, ou colar com Ctrl+V (prints). Fotos grandes são reduzidas para no máximo 2.000 px antes de subir. As imagens aparecem como miniaturas no cartão da nota e abrem em tela cheia ao clicar.
+  - **Transcrever caderno:** cada imagem tem o botão "Transcrever"; a IA lê a foto (caderno manuscrito, quadro, slide) e acrescenta o conteúdo ao texto da nota em markdown, preservando listas, código e diagramas (viram mermaid quando dá) e marcando trechos ilegíveis como `[ilegível]`. O texto fica para você revisar antes de salvar; a foto pode ser mantida ou removida.
+  - "Revisar com IA" também olha as imagens da nota; no contexto dos exercícios a nota aparece com a marca `[imagem]`.
+  - Imagens ficam no armazenamento de arquivos do artefato (capacidade `assets`); remover uma imagem de uma nota, ou apagar a nota, apaga o arquivo.
 - **Notas.** Anotações com as suas palavras, ligadas ao que você está estudando:
   - **Captura em qualquer tela:** botão "Anotar" (ou Alt+N) abre um painel que já liga a nota ao contexto (assunto, item, conceito ou exercício e seus itens); dá para remover o vínculo, ditar por voz e salvar com Ctrl+Enter. No menu de cada item: "Anotar sobre este item" e "Ver notas".
   - **No contexto:** seção "Suas notas" no conceito; contador de notas no card do item; aba Notas no assunto (gerais e por item); aba Notas na biblioteca da tela Entender, com busca e filtro por assunto.
