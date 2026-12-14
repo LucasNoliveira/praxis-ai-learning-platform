@@ -5,6 +5,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Integração com o Notion** (conector Notion da conta do Claude; ferramentas `notion-search`, `notion-fetch`, `notion-create-pages`, `notion-update-page`):
+  - **Importar:** botão "Importar do Notion" nas notas do assunto, na lista de notas e na biblioteca. Busca páginas pelo título ou conteúdo, mostra uma prévia já convertida para markdown (títulos viram negrito, tabelas viram listas, bases de dados e arquivos viram uma menção) e importa como nota ligada ao assunto ou item que você escolher; o praxis sugere o vínculo pelo nome. Importar de novo a mesma página atualiza a nota existente.
+  - **Atualizar do Notion:** no menu de uma nota importada, troca o texto pela versão atual da página (com confirmação).
+  - **Enviar para o Notion:** no menu de qualquer nota e no topo de um conceito do Entender. Cria uma página como rascunho privado ou dentro de uma página que você escolher (a escolha fica salva). Depois do primeiro envio, o botão vira "Atualizar no Notion" e substitui o conteúdo da página.
+  - Nota ligada ao Notion mostra o selo "do Notion ↗" ou "enviada ao Notion ↗" com o link.
+- **Integração com o Google Agenda** (conector Google Calendar; ferramentas `list_events`, `create_event`, `delete_event`):
+  - **Planejar na agenda** (cartão "Agenda" no Hoje): lê os próximos 7 dias, soma o que vence em cada dia (revisões, itens para fixar, conceitos para rever e até 3 itens novos por dia, configurável) e sugere um bloco no primeiro horário livre dentro da sua janela de estudo (padrão 19:00–22:00). Dias sem horário livre ou já com bloco do praxis aparecem riscados. Você ajusta horário, duração e quais dias, e só então os eventos são criados.
+  - Os eventos têm o título "📚 praxis · assuntos" e a lista do que estudar na descrição. Blocos já criados podem ser removidos pela mesma tela (com confirmação).
+  - Depois do primeiro uso, o cartão do Hoje mostra o bloco de hoje e quanto tempo livre sobra na janela de estudo.
 - **Imagens nas notas.** No painel de nota dá para anexar até 8 imagens: botão "Adicionar imagem", arrastar e soltar, ou colar com Ctrl+V (prints). Fotos grandes são reduzidas para no máximo 2.000 px antes de subir. As imagens aparecem como miniaturas no cartão da nota e abrem em tela cheia ao clicar.
   - **Transcrever caderno:** cada imagem tem o botão "Transcrever"; a IA lê a foto (caderno manuscrito, quadro, slide) e acrescenta o conteúdo ao texto da nota em markdown, preservando listas, código e diagramas (viram mermaid quando dá) e marcando trechos ilegíveis como `[ilegível]`. O texto fica para você revisar antes de salvar; a foto pode ser mantida ou removida.
   - "Revisar com IA" também olha as imagens da nota; no contexto dos exercícios a nota aparece com a marca `[imagem]`.

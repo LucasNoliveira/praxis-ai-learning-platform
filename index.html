@@ -933,6 +933,42 @@ body.focus .nfab{bottom:96px}
 .nlb img{position:relative;max-width:min(1200px,96vw);max-height:90vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
 .nlb .npx{position:fixed;top:14px;right:14px;background:var(--card)}
 @media (max-width:640px){.nimg{width:calc(50% - 5px)}.nimgb{width:96px;height:72px}}
+
+.nbtns{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ntimp svg,.ntchip svg,[data-ntcpt] svg{flex:none}
+.ntimp{display:inline-flex;align-items:center;gap:6px}
+[data-ntcpt]{display:inline-flex;align-items:center;gap:6px}
+.ntchip{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.igbox{max-width:620px}
+.igbox h2{display:flex;align-items:center;gap:8px}
+.igq{display:flex;gap:8px;margin:12px 0}
+.igq input{flex:1;min-width:0}
+.igres{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px;max-height:46vh;overflow:auto}
+.igres li{display:flex;align-items:center;gap:8px}
+.igres li>button{all:unset;cursor:pointer;flex:1;display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.igres li>button:hover{border-color:var(--acc)}
+.igres li>button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.igres li>button[disabled]{opacity:.6;cursor:default}
+.igprev{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--soft)}
+.igdest{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.igmd pre{white-space:pre-wrap;max-height:30vh;overflow:auto;font-size:12px;background:var(--soft);padding:10px;border-radius:8px}
+.igcfg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.igcfg label{display:grid;gap:4px;font-size:13px}
+.igplan{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}
+.igplan li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.igplan li.skip{opacity:.7;background:var(--soft)}
+.igplan li>input[type=checkbox]{margin-top:4px;width:18px;height:18px;flex:none}
+.igck{width:18px;text-align:center;flex:none}
+.igpd{display:grid;gap:4px;min-width:0}
+.igpd label b::first-letter{text-transform:uppercase}
+.igpt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.igpt input[type=time]{width:auto}
+.igpt input[type=number]{width:72px}
+.warnc{color:var(--warn,#b45309)}
+.igmine ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.igmine li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.calc .ch{display:flex;align-items:center;justify-content:space-between}
+@media (max-width:640px){.igcfg{gap:8px}.igcfg label{flex:1 1 40%}}
 </style>
 <script>
 {
@@ -953,6 +989,7 @@ Object.assign(EN,{"Livro": "Book", "Documentação": "Documentation", "Vídeo": 
 Object.assign(EN,{"Antes de ler": "Before reading", "Como você explicaria isso hoje? Tentar antes, mesmo errando, faz a explicação grudar mais. A IA usa sua tentativa para corrigir exatamente o que estiver torto.": "How would you explain this today? Trying first, even if you're wrong, makes the explanation stick. The AI uses your attempt to fix exactly what's off.", "Escreva o que você acha, do seu jeito. Vale chutar.": "Write what you think, your way. Guessing is fine.", "Ver a explicação": "See the explanation", "Pular e ver direto": "Skip and see it now", "Montando a explicação a partir da sua tentativa…": "Building the explanation from your attempt…", "Trecho que será usado": "Passage that will be used", "Tentar explicar antes de ver a explicação": "Try to explain it before seeing the explanation", "Ainda falta entender:": "Still to understand:", "Sobre sua tentativa": "About your attempt", "da foto": "from the photo", "Lacuna de ": "Gap of ", "Lacunas exploradas: ": "Gaps explored: ", "Ouvir explicação": "Listen", "Uma analogia: ": "An analogy: ", "Exemplo. ": "Example. ", "Cuidado com: ": "Watch out for: ", "Não achei o texto deste capítulo.": "I couldn't find this chapter's text.", "Trecho grande: usei o começo do capítulo (12 mil caracteres). Para um ponto específico, cole só a parte que interessa.": "Long passage: I used the start of the chapter (12,000 characters). For a specific point, paste only the part that matters.", "Use um link que comece com https://": "Use a link that starts with https://", "Para buscar o conteúdo de um link, conecte o Exa nas configurações do Claude. Ou cole o trecho abaixo.": "To fetch a link's content, connect Exa in Claude's settings. Or paste the passage below.", "A página veio vazia.": "The page came back empty.", "Conteúdo da página carregado. Apague o que não interessa para a explicação focar no ponto certo.": "Page content loaded. Delete what doesn't matter so the explanation focuses on the right point.", "O Exa não está conectado. Conecte nas configurações do Claude ou cole o trecho abaixo.": "Exa isn't connected. Connect it in Claude's settings or paste the passage below.", "Não consegui ler essa página. Cole o trecho abaixo.": "I couldn't read that page. Paste the passage below.", "Livro importado": "Imported book", "Escolher…": "Choose…", "Capítulo": "Chapter", "Nenhum livro importado ainda. Cole o trecho abaixo ou tire uma foto da página.": "No imported books yet. Paste the passage below or take a photo of the page.", "Link da página": "Page link", "Buscar conteúdo": "Fetch content", "Foto anexada": "Attached photo", "Remover foto": "Remove photo", "Foto da página ou slide": "Photo of a page or slide", "Livro físico, slide de aula, print de vídeo.": "Printed book, lecture slide, video screenshot.", "Carregando o conteúdo…": "Loading the content…", "guardado": "saved", "para rever": "to review", "avulso": "standalone", "sem destino": "not saved yet", "conceito": "concept", "conceitos": "concepts", "rever em ": "review on ", "lacuna de ": "gap of ", "Nada com esses filtros.": "Nothing matches these filters.", "Mostrar mais": "Show more", "Biblioteca de conceitos": "Concept library", "Buscar nos seus conceitos": "Search your concepts", "Assunto": "Subject", "Todos os assuntos": "All subjects", "Estado": "Status", "Todos": "All", "Para rever": "To review", "Guardados": "Saved", "Avulsos": "Standalone", "Sem destino": "Not saved", "Isso faltou quando expliquei ": "This was missing when I explained ", "A foto passa de 12 MB. Tente uma menor.": "The photo is over 12 MB. Try a smaller one.", "Parar de ouvir": "Stop listening", "Falar": "Speak", "Parar": "Stop"});
 Object.assign(EN,{"Remover vínculo": "Remove link", "Conceito: ": "Concept: ", "Exercício: ": "Exercise: ", "A IA conferiu: está correta": "The AI checked: it's correct", "A IA sugere ajustar": "The AI suggests adjustments", "Certo": "Right", "Impreciso": "Imprecise", "Faltou": "Missing", "Você editou a nota depois da última revisão.": "You edited the note after the last review.", "Conferindo a nota…": "Checking the note…", "Editar": "Edit", "Revisar com IA": "Review with AI", "Mais ações da nota": "More note actions", "Não entendi o que anotei": "I don't get what I wrote", "Transformar em item do roadmap": "Turn into a roadmap item", "Confirmar: apagar nota": "Confirm: delete note", "Apagar nota": "Delete note", "Nenhuma nota ainda.": "No notes yet.", "Anotar": "Note", "Transformar em item": "Turn into an item", "A nota vira um item novo no roadmap e fica ligada a ele.": "The note becomes a new roadmap item and stays linked to it.", "Assunto": "Subject", "Módulo": "Module", "Conceitos": "Concepts", "Nome do item": "Item name", "Criar item": "Create item", "Voltar": "Back", "Todas": "All", "Notas: ": "Notes: ", "Nova nota": "New note", "Nenhuma nota aqui ainda. Escreva com suas palavras o que fez sentido.": "No notes here yet. Write in your own words what made sense.", "Editar nota": "Edit note", "Nota solta, sem vínculo. Abra a partir de um assunto, item, conceito ou exercício para ligar automaticamente.": "Standalone note, not linked. Open it from a subject, item, concept or exercise to link it automatically.", "Escreva com as suas palavras o que fez sentido. Markdown funciona: listas, `código`, **negrito**, blocos ```.": "Write in your own words what made sense. Markdown works: lists, `code`, **bold**, ``` blocks.", "Salvar": "Save", "Cancelar": "Cancel", "Fechar": "Close", "Escreva alguma coisa antes de salvar.": "Write something before saving.", "Não consegui revisar a nota agora.": "I couldn't review the note right now.", "Criado a partir de uma nota sua.": "Created from one of your notes.", "Suas anotações sobre este assunto. A IA lê as notas de cada item ao gerar e corrigir exercícios.": "Your notes on this subject. The AI reads each item's notes when generating and grading exercises.", "Nenhuma nota ainda": "No notes yet", "Anote com suas palavras o que fez sentido enquanto estuda. Use o botão Anotar (ou Alt+N) em qualquer tela.": "Write in your own words what made sense while you study. Use the Note button (or Alt+N) on any screen.", "Gerais": "General", "Suas notas": "Your notes", "fechado por padrão: tente sem olhar": "closed by default: try without peeking", "Nenhuma nota sobre estes itens.": "No notes on these items.", "Suas notas sobre estes itens": "Your notes on these items", "Anotar o que aprendi": "Note what I learned", "Releia agora, depois de ter tentado lembrar. Se algo estiver errado, edite ou peça para a IA revisar.": "Reread now, after trying to remember. If something is wrong, edit it or ask the AI to review it.", "Anote com suas palavras o que esta correção te ensinou. É o que mais ajuda a fixar.": "Write in your own words what this feedback taught you. It's what helps most to make it stick.", "Anotei isso, mas não entendi direito": "I wrote this down but didn't really get it", "Anotar (Alt+N)": "Note (Alt+N)", "Anotar sobre este item": "Note about this item", "Ver notas": "See notes", "Notas": "Notes", "Biblioteca": "Library", "nota": "note", "notas": "notes", "Nada com esses filtros.": "Nothing matches these filters.", "Mostrar mais": "Show more", "Escreva com suas palavras o que fez sentido. Reler a própria nota fixa mais do que reler a explicação.": "Write in your own words what made sense. Rereading your own note sticks better than rereading the explanation."});
 Object.assign(EN,{"No máximo 8 imagens por nota.": "At most 8 images per note.", "Imagem acima de 20 MB. Tente uma menor.": "Image over 20 MB. Try a smaller one.", "A IA não conseguiu ler a imagem.": "The AI couldn't read the image.", "O envio de imagens para a IA não está liberado neste artefato.": "Sending images to the AI isn't enabled for this artifact.", "Não consegui transcrever.": "I couldn't transcribe it.", "Guardar imagens não está disponível nesta visualização. Transcreva e remova a imagem, ou salve sem ela.": "Saving images isn't available in this view. Transcribe and remove the image, or save without it.", "Uma das imagens passa do limite de 20 MB.": "One of the images is over the 20 MB limit.", "O espaço de arquivos do artefato acabou.": "The artifact's file storage is full.", "Não consegui enviar a imagem. Tente de novo.": "I couldn't upload the image. Try again.", "Imagem anexada": "Attached image", "Lendo…": "Reading…", "Transcrever de novo": "Transcribe again", "Transcrever": "Transcribe", "Remover imagem": "Remove image", "Adicionar imagem": "Add image", "ou arraste e solte, ou cole (Ctrl+V). Foto do caderno? Use Transcrever.": "or drag and drop, or paste (Ctrl+V). Photo of your notebook? Use Transcribe.", "Só transcrição: guardar imagens não está disponível aqui.": "Transcription only: saving images isn't available here.", "Abrir imagem": "Open image", "Imagem da nota": "Note image", "Fechar": "Close", "Salvando…": "Saving…", "Salvar": "Save", "Escreva alguma coisa ou adicione uma imagem antes de salvar.": "Write something or add an image before saving."});
+Object.assign(EN,{"base de dados do Notion: ": "Notion database: ", "imagem no Notion": "image in Notion", "arquivo no Notion": "file in Notion", "imagem no praxis": "image in praxis", "imagem anexada no praxis": "image attached in praxis", "imagens anexadas no praxis": "images attached in praxis", "Núcleo": "Core idea", "Ponte com o que você já sabe": "Bridge to what you know", "Analogia": "Analogy", "Exemplo": "Example", "Armadilhas": "Pitfalls", "Diagrama": "Diagram", "Minha nota": "My note", "Importar do Notion": "Import from Notion", "O ": "", "não está conectado na sua conta. Conecte em claude.ai → Configurações → Conectores e tente de novo.": " isn't connected to your account. Connect it in claude.ai → Settings → Connectors and try again.", " não está conectado na sua conta. Conecte em claude.ai → Configurações → Conectores e tente de novo.": " isn't connected to your account. Connect it in claude.ai → Settings → Connectors and try again.", "A conexão com o ": "The connection to ", " expirou. Reconecte em claude.ai → Configurações → Conectores.": " expired. Reconnect it in claude.ai → Settings → Connectors.", "Você não liberou o ": "You haven't allowed ", " para esta página. Libere pelo aviso do claude.ai ou nas configurações do artefato.": " for this page. Allow it from the claude.ai prompt or the artifact settings.", "Essa ação precisa da sua aprovação. Clique de novo e aprove o pedido do claude.ai.": "This action needs your approval. Click again and approve the claude.ai prompt.", "A sua organização bloqueou essa ação do ": "Your organization blocked this action in ", "Você tem mais de uma conexão do ": "You have more than one connection to ", ". Escolha uma no aviso do claude.ai.": ". Pick one in the claude.ai prompt.", " não respondeu. Tente de novo em instantes.": " didn't respond. Try again in a moment.", " recusou: ": " refused: ", "Algo deu errado com o ": "Something went wrong with ", "Sem vínculo": "No link", " (assunto)": " (subject)", "Busque uma página sua. Ela vira uma nota no praxis, com o link para a original.": "Search for one of your pages. It becomes a note in praxis, linked to the original.", "Título ou palavra da página…": "Page title or a word in it…", "Buscar no Notion": "Search Notion", "Buscar": "Search", "Buscando no Notion…": "Searching Notion…", "Sem título": "Untitled", "já importada": "already imported", "Nenhuma página encontrada.": "No pages found.", "Lendo a página…": "Reading the page…", "Página do Notion": "Notion page", "A página é longa: importei só os primeiros 8.000 caracteres.": "The page is long: I imported only the first 8,000 characters.", "A página está vazia ou só tem blocos que não viram texto.": "The page is empty or only has blocks that don't become text.", "Ligar a": "Link to", "Importando…": "Importing…", "Importar como nota": "Import as note", "Voltar": "Back", "Atualizar no Notion": "Update in Notion", "Enviar para o Notion": "Send to Notion", "Isto substitui o conteúdo da página no Notion pelo texto atual do praxis.": "This replaces the page's content in Notion with the current praxis text.", "Abrir página": "Open page", "Onde criar: ": "Where to create: ", "rascunho privado no Notion (você move depois)": "a private draft in Notion (move it later)", "Cancelar": "Cancel", "Trocar": "Change", "Página onde guardar (ex.: Estudos)": "Page to save under (e.g. Studies)", "Buscar página de destino": "Search destination page", "Buscando…": "Searching…", "Rascunho privado": "Private draft", "sem página-mãe": "no parent page", "Ver o texto que vai": "See the text that will be sent", "Fechar": "Close", "Enviando…": "Sending…", "Substituir no Notion": "Replace in Notion", "Criar página": "Create page", "Planejar estudo na agenda": "Plan study time in your calendar", "Olho os próximos 7 dias da sua agenda Google e o que vence no praxis, e sugiro blocos nos horários livres. Nada é criado antes de você confirmar.": "I look at the next 7 days of your Google Calendar and what's due in praxis, and suggest blocks in your free time. Nothing is created until you confirm.", "Estudo entre": "Study between", "e": "and", "Itens novos por dia": "New items per day", "Lendo a sua agenda…": "Reading your calendar…", "Início em ": "Start on ", "Minutos em ": "Minutes on ", "Nada vence nos próximos 7 dias e você não escolheu itens novos.": "Nothing is due in the next 7 days and you chose no new items.", "bloco do praxis já na agenda": "praxis block already in your calendar", "blocos do praxis já na agenda": "praxis blocks already in your calendar", "Confirmar: remover da agenda": "Confirm: remove from calendar", "Remover": "Remove", "Criando…": "Creating…", "Criar ": "Create ", "evento": "event", "eventos": "events", "Atualizada com a versão do Notion.": "Updated with the Notion version.", "Nota do praxis": "praxis note", "Pronto. ": "Done. ", "Abrir no Notion": "Open in Notion", "Pronto. A página foi criada no Notion.": "Done. The page was created in Notion.", "Ela está nos seus rascunhos privados.": "It's in your private drafts.", "Confira no Notion antes de tentar de novo: a página pode ter sido criada.": "Check Notion before trying again: the page may have been created.", "Hoje": "Today", "revisão": "review", "revisões": "reviews", "para fixar": "to lock in", "conceito": "concept", "conceitos": "concepts", "item novo": "new item", "itens novos": "new items", "Já tem bloco do praxis neste dia.": "There's already a praxis block this day.", "Pouco tempo livre: encurtei o bloco.": "Little free time: I shortened the block.", "A janela de hoje já passou.": "Today's window has passed.", "Sem horário livre na janela de estudo.": "No free time in your study window.", "Revisões:": "Reviews:", "Para fixar:": "To lock in:", "Conceitos para rever:": "Concepts to revisit:", "Itens novos:": "New items:", "Bloco criado pelo praxis.": "Block created by praxis.", "Criado às ": "Created at ", "Os blocos anteriores foram criados.": "The earlier blocks were created.", "Confira a agenda: este evento pode ter sido criado.": "Check your calendar: this event may have been created.", "evento criado": "event created", "eventos criados": "events created", " na sua agenda.": " in your calendar.", "Agenda": "Calendar", "Reserve horários de estudo na sua agenda Google a partir do que vence no praxis.": "Block study time in your Google Calendar based on what's due in praxis.", "Planejar na agenda": "Plan in calendar", "Planejar semana": "Plan week", "Lendo a agenda…": "Reading calendar…", "Bloco de estudo hoje: ": "Study block today: ", "Livre na sua janela de estudo: ": "Free in your study window: ", "Sem tempo livre na janela de estudo hoje.": "No free time in your study window today.", "enviada ao Notion": "sent to Notion", "do Notion": "from Notion", "Notion": "Notion", "Buscando a versão do Notion…": "Fetching the Notion version…", "Confirmar: trocar o texto pelo do Notion": "Confirm: replace text with Notion's", "Atualizar do Notion": "Update from Notion", "<section class=\"card\"><div class=\"ch\" style=\"margin:0\"><h2>Próximos 7 dias</h2><span class=\"mut small\">revisões</span></div><div class=\"fc\" role=\"img\" aria-label=\"": "<section class=\"card\"><div class=\"ch\" style=\"margin:0\"><h2>Next 7 days</h2><span class=\"mut small\">reviews</span></div><div class=\"fc\" role=\"img\" aria-label=\""});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -1371,7 +1408,7 @@ function pgHome(){
   TL('<section class="hero" aria-label="Sessão de hoje">')+hero+'</section>'+
   '<div class="hgrid"><div class="hmain">'+asstHome()+
   TL('<section class="card qcard"><div class="ch"><h2>Fila de hoje</h2></div>')+((rows+crow)||TL('<p class="mut small qempty">Nada na fila. As revisões aparecem aqui quando um item vence.</p>'))+'</section></div>'+
-  TL('<aside class="hside"><section class="card"><div class="ch" style="margin:0"><h2>Próximos 7 dias</h2><span class="mut small">revisões</span></div><div class="fc" role="img" aria-label="')+esc(days.map(d=>d.l+': '+d.n).join(', '))+'">'+days.map((d,k)=>'<i'+(k?'':' class="t"')+' style="height:'+Math.round(d.n/mx*100)+'%"></i>').join('')+'</div><div class="fcl">'+days.map(d=>'<span>'+esc(d.l)+'</span>').join('')+'</div></section>'+
+  '<aside class="hside">'+calCard()+TL('<section class="card"><div class="ch" style="margin:0"><h2>Próximos 7 dias</h2><span class="mut small">revisões</span></div><div class="fc" role="img" aria-label="')+esc(days.map(d=>d.l+': '+d.n).join(', '))+'">'+days.map((d,k)=>'<i'+(k?'':' class="t"')+' style="height:'+Math.round(d.n/mx*100)+'%"></i>').join('')+'</div><div class="fcl">'+days.map(d=>'<span>'+esc(d.l)+'</span>').join('')+'</div></section>'+
   TL('<section class="card"><div class="ch"><h2>Progresso</h2><a class="small" href="#assuntos">Ver assuntos</a></div><div class="sprog">')+subjects.map(s=>{const c=counts(s.id);return '<a href="#a-'+esc(s.id)+'"><span class="top2">'+sdot(s.id)+'<span>'+esc(s.name)+'</span><span>'+c.rev+'/'+c.n+'</span></span>'+barHTML(c)+'</a>'}).join('')+'</div></section>'+
   projHome()+'</aside></div>'+heatHTML('')+
   TL('<details class="help card" style="margin-top:26px"><summary>Como funciona</summary><p class="small">Cada item passa por duas fases. <b>Aprendendo:</b> exercícios progressivos até a IA julgar que você domina o item. <b>Em revisão:</b> repetição espaçada. A IA dá uma nota de 0 a 5, que é ajustada pela sua percepção e pelo tempo que você levou. Com nota 0–2 o item volta em 1 dia; com 3, o intervalo é multiplicado por 1,2; com 4, pela facilidade do item; com 5, a facilidade também aumenta.</p><p class="small"><b>Fixar no mesmo dia:</b> com nota 0–2 numa revisão, o item volta no fim da fila de hoje numa variação curta, até você acertar uma vez (no máximo 3 tentativas). Esse acerto não aumenta o intervalo: o item volta amanhã para confirmar.</p><p class="small" style="margin:0">Também dá para usar pelo chat: cole o link desta página numa conversa com o Claude e peça “gera minhas revisões de hoje” ou “como estou em SQL?”. Ele usa o mesmo banco.</p></details></div>');
@@ -1743,7 +1780,7 @@ function entLibBox(){
   const chip=(v,l)=>'<button type="button" class="hchip'+(entLibF===v?' on':'')+'" data-elf="'+v+'" aria-pressed="'+(entLibF===v?'true':'false')+'">'+l+'</button>';
   return '<section class="card elist"><div class="ch elibh"><h2>'+TL('Biblioteca')+'</h2><div class="stabs etabs" role="tablist"><button role="tab" data-elt="c" aria-selected="'+(entLibT==='c')+'">'+TL('Conceitos')+' <span class="cnt">'+concepts.length+'</span></button><button role="tab" data-elt="n" aria-selected="'+(entLibT==='n')+'">'+TL('Notas')+' <span class="cnt">'+notes.length+'</span></button></div></div><div class="htb elibtb"><div class="hsrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="elq" type="search" value="'+esc(entLibQ)+'" placeholder="'+TL('Buscar nos seus conceitos')+'" aria-label="'+TL('Buscar nos seus conceitos')+'"></div>'+
     (subjects.length>1?'<select id="els" aria-label="'+TL('Assunto')+'"><option value="">'+TL('Todos os assuntos')+'</option>'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+(entLibS===x.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+
-    (entLibT==='c'?'<div class="hchips" role="group" aria-label="'+TL('Estado')+'">'+chip('',TL('Todos'))+chip('due',TL('Para rever'))+chip('saved',TL('Guardados'))+chip('loose',TL('Avulsos'))+chip('none',TL('Sem destino'))+'</div>':noteNewBtn({},TL('Nova nota')))+'</div><div id="elib">'+(entLibT==='c'?entLibHTML():entNotesHTML())+'</div></section>';
+    (entLibT==='c'?'<div class="hchips" role="group" aria-label="'+TL('Estado')+'">'+chip('',TL('Todos'))+chip('due',TL('Para rever'))+chip('saved',TL('Guardados'))+chip('loose',TL('Avulsos'))+chip('none',TL('Sem destino'))+'</div>':'<span class="nbtns">'+ntImportBtn({})+noteNewBtn({},TL('Nova nota'))+'</span>')+'</div><div id="elib">'+(entLibT==='c'?entLibHTML():entNotesHTML())+'</div></section>';
 }
 
 function entForm(){
@@ -1818,7 +1855,7 @@ function pgEnt(){
   if(ent.cid!==c.id)ent={...entNew(),cid:c.id,review:ent.review&&ent.cid===c.id};
   const rv=ent.review&&!ent.showExp;
   const par=c.parent&&cpt(c.parent),kids=concepts.filter(x=>x.parent===c.id);
-  return '<div class="page ent"><div class="crumb"><a href="#entender">'+TL('Entender')+'</a> / '+(par?'<a href="#entender/'+esc(par.id)+'">'+esc(par.title)+'</a> / ':'')+esc(c.title)+'</div><div class="ph"><div><h1>'+esc(c.title)+'</h1><p class="mut eq0">'+esc(c.question)+(c.stuck?' · <i>'+esc(c.stuck)+'</i>':'')+'</p></div><div class="ehact">'+(voz.t&&!rv?'<button type="button" class="sm sec vspk espk'+(vSpeaking()&&voz.spk===-9?' on':'')+'" data-espk aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>'+(vSpeaking()&&voz.spk===-9?TL('Parar'):TL('Ouvir explicação'))+'</span></button>':'')+'<button class="sec sm" data-enew>'+TL('Novo conceito')+'</button></div></div>'+
+  return '<div class="page ent"><div class="crumb"><a href="#entender">'+TL('Entender')+'</a> / '+(par?'<a href="#entender/'+esc(par.id)+'">'+esc(par.title)+'</a> / ':'')+esc(c.title)+'</div><div class="ph"><div><h1>'+esc(c.title)+'</h1><p class="mut eq0">'+esc(c.question)+(c.stuck?' · <i>'+esc(c.stuck)+'</i>':'')+'</p></div><div class="ehact">'+(ntState!=='off'&&mcp&&!rv?'<button type="button" class="sm sec" data-ntcpt="'+esc(c.id)+'">'+NT_ICO+(c.notion?.dir==='out'?TL('Atualizar no Notion'):TL('Enviar para o Notion'))+'</button>':'')+(voz.t&&!rv?'<button type="button" class="sm sec vspk espk'+(vSpeaking()&&voz.spk===-9?' on':'')+'" data-espk aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>'+(vSpeaking()&&voz.spk===-9?TL('Parar'):TL('Ouvir explicação'))+'</span></button>':'')+'<button class="sec sm" data-enew>'+TL('Novo conceito')+'</button></div></div>'+
     (par?'<p class="small mut epar">'+TL('Lacuna de ')+'<a href="#entender/'+esc(par.id)+'">'+esc(par.title)+'</a></p>':'')+
     (kids.length?'<p class="small ekids">'+TL('Lacunas exploradas: ')+kids.map(k=>'<a href="#entender/'+esc(k.id)+'">'+esc(k.title)+'</a>').join(' · ')+'</p>':'')+
     (rv?entCheckHTML(c)+'<button type="button" class="ghost" data-eshow>'+TL('Mostrar a explicação')+'</button>':
@@ -1912,14 +1949,243 @@ function noteCard(n,o={}){
   const rv=n.review&&!n.review.stale?n.review:null,dis=np.busy?' disabled':'';
   const d=new Date(n.updated||n.created||Date.now());
   return '<article class="ncard" data-nid="'+esc(n.id)+'">'+(String(n.text||'').trim()?'<div class="ntext md">'+mdFull(n.text)+'</div>':'')+noteImgs(n)+
-    (o.chips===false?'':'<div class="nmeta">'+ctxChips(ctx,false)+'<span class="tiny mut">'+esc(d.toLocaleDateString(LOC,{day:'2-digit',month:'short'}))+'</span></div>')+
+    (o.chips===false&&!n.notion?'':'<div class="nmeta">'+(o.chips===false?'':ctxChips(ctx,false))+(n.notion?(n.notion.url?'<a class="nchip ntchip" href="'+esc(n.notion.url)+'" target="_blank" rel="noopener" title="'+esc(n.notion.title||'')+'">'+NT_ICO+(n.notion.dir==='out'?TL('enviada ao Notion'):TL('do Notion'))+' ↗</a>':'<span class="nchip ntchip">'+NT_ICO+TL('Notion')+'</span>'):'')+(o.chips===false?'':'<span class="tiny mut">'+esc(d.toLocaleDateString(LOC,{day:'2-digit',month:'short'}))+'</span>')+'</div>')+
+    (np.busy==='nt:'+n.id?'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Buscando a versão do Notion…')+'</p>':np.ntMsg?.id===n.id?'<p class="small msg'+(np.ntMsg.err?' err':' ok')+'" role="status">'+esc(np.ntMsg.t)+'</p>':'')+
     (rv?'<div class="nrev"><p class="nrevh">'+(rv.verdict==='ok'?TL('A IA conferiu: está correta'):TL('A IA sugere ajustar'))+'</p><ul>'+(rv.points||[]).map(p=>'<li class="np-'+esc(p.tipo)+'"><b>'+esc({certo:TL('Certo'),impreciso:TL('Impreciso'),faltou:TL('Faltou')}[p.tipo]||'')+':</b> '+esc(p.texto)+'</li>').join('')+'</ul></div>':(n.review?.stale?'<p class="tiny mut">'+TL('Você editou a nota depois da última revisão.')+'</p>':''))+
     (np.busy==='rev:'+n.id?'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Conferindo a nota…')+'</p>':'')+
     '<div class="nacts"><button type="button" class="sm ghost" data-nedit="'+esc(n.id)+'">'+TL('Editar')+'</button><button type="button" class="sm ghost" data-nrev="'+esc(n.id)+'"'+(sample?'':' disabled')+dis+'>'+TL('Revisar com IA')+'</button>'+
-    '<details class="menu"><summary aria-label="'+TL('Mais ações da nota')+'">···</summary><div class="pop"><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button><button data-ntoitem="'+esc(n.id)+'">'+TL('Transformar em item do roadmap')+'</button><button class="danger" data-ndel="'+esc(n.id)+'">'+(np.del===n.id?TL('Confirmar: apagar nota'):TL('Apagar nota'))+'</button></div></details></div></article>';
+    '<details class="menu"><summary aria-label="'+TL('Mais ações da nota')+'">···</summary><div class="pop"><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button><button data-ntoitem="'+esc(n.id)+'">'+TL('Transformar em item do roadmap')+'</button>'+(ntState==='off'||!mcp?'':n.notion?.dir==='in'?'<button data-ntpull="'+esc(n.id)+'">'+(np.ntPull===n.id?TL('Confirmar: trocar o texto pelo do Notion'):TL('Atualizar do Notion'))+'</button>':'<button data-ntout="'+esc(n.id)+'">'+(n.notion?.dir==='out'?TL('Atualizar no Notion'):TL('Enviar para o Notion'))+'</button>')+'<button class="danger" data-ndel="'+esc(n.id)+'">'+(np.del===n.id?TL('Confirmar: apagar nota'):TL('Apagar nota'))+'</button></div></details></div></article>';
 }
 function notesList(l,o={}){return l.length?'<div class="nlist">'+l.map(n=>noteCard(n,o)).join('')+'</div>':'<p class="mut small nempty">'+(o.empty||TL('Nenhuma nota ainda.'))+'</p>'}
 function noteNewBtn(ctx,label){return '<button type="button" class="sm sec nnewb" data-nnew=\''+esc(JSON.stringify(ctx||{}))+'\'>'+NPEN+'<span>'+(label||TL('Anotar'))+'</span></button>'}
+
+
+/* ---------- integrações: Notion e Google Agenda ---------- */
+const NOTION='Notion',GCAL='Google Calendar';
+const integ={notion:{parent:null},cal:{on:false,start:'19:00',end:'22:00',news:1}};
+let ntState='checking',calState='checking';
+function integMerge(d){if(!d||typeof d!=='object')return;if(d.notion)integ.notion={...integ.notion,...d.notion};if(d.cal)integ.cal={...integ.cal,...d.cal}}
+function integSave(){try{db?.doc('settings/integrations').set({notion:integ.notion,cal:integ.cal}).catch(()=>{})}catch(e){}}
+function srvState(list,name){const s=(list||[]).find(x=>x.server===name);return !s?'off':s.authStatus==='needs_reauth'?'reauth':'on'}
+function igErr(e,name){const c=e?.code||'';
+  return c==='server_not_connected'?TL('O ')+name+TL(' não está conectado na sua conta. Conecte em claude.ai → Configurações → Conectores e tente de novo.')
+  :c==='needs_reauth'?TL('A conexão com o ')+name+TL(' expirou. Reconecte em claude.ai → Configurações → Conectores.')
+  :c==='not_in_manifest'?TL('Você não liberou o ')+name+TL(' para esta página. Libere pelo aviso do claude.ai ou nas configurações do artefato.')
+  :c==='approval_required'?TL('Essa ação precisa da sua aprovação. Clique de novo e aprove o pedido do claude.ai.')
+  :c==='blocked_by_policy'?TL('A sua organização bloqueou essa ação do ')+name+'.'
+  :c==='selection_required'?TL('Você tem mais de uma conexão do ')+name+TL('. Escolha uma no aviso do claude.ai.')
+  :c==='server_unavailable'?TL('O ')+name+TL(' não respondeu. Tente de novo em instantes.')
+  :c==='tool_error'?TL('O ')+name+TL(' recusou: ')+String(e.message||'').slice(0,300)
+  :TL('Algo deu errado com o ')+name+(c?' ('+c+')':'')+'.'}
+async function igCall(server,tool,input,opt){if(!mcp)throw {code:'capability_disabled'};const r=await mcp.callTool(server,tool,input,opt);return r?.payload??r}
+function findUrl(p){const m=JSON.stringify(p||{}).match(/https:\/\/[a-z.]*notion\.(?:so|com)\/[^"\\\s]+/);return m?m[0]:''}
+function findNid(p){const m=JSON.stringify(p||{}).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/i);return m?m[0]:''}
+
+/* Notion → markdown simples */
+function ntToMd(t){
+  t=String(t||'');const a=t.indexOf('<content>'),b=t.lastIndexOf('</content>');if(a>=0&&b>a)t=t.slice(a+9,b);
+  const parts=t.split(/(```[\s\S]*?```)/g);
+  return parts.map((x,k)=>{if(k%2)return x;
+    x=x.replace(/<table[^>]*>([\s\S]*?)<\/table>/g,(m,body)=>{const rows=[...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(c=>c[1].replace(/<[^>]+>/g,'').replace(/\|/g,'\\|').replace(/\s+/g,' ').trim()));if(!rows.length)return '';const hd=rows[0];return '\n'+(rows.length>1?rows.slice(1).map(r=>'- '+r.map((c,j)=>hd[j]?'**'+hd[j]+':** '+c:c).filter(Boolean).join(' · ')).join('\n'):'- '+hd.join(' · '))+'\n'});
+    x=x.replace(/<database[^>]*>([\s\S]*?)<\/database>/g,(m,n)=>'\n*('+TL('base de dados do Notion: ')+n.trim()+')*\n');
+    x=x.replace(/<page[^>]*>([\s\S]*?)<\/page>/g,(m,n)=>'\n- 📄 '+n.trim()+'\n');
+    x=x.replace(/!\[[^\]]*\]\([^)]*\)/g,'*('+TL('imagem no Notion')+')*').replace(/<(?:image|file|video|pdf|audio)[^>]*\/?>(?:[\s\S]*?<\/(?:image|file|video|pdf|audio)>)?/g,'*('+TL('arquivo no Notion')+')*');
+    x=x.replace(/<mention-date[^>]*start="([^"]*)"[^>]*\/?>/g,'$1').replace(/<mention-[a-z]+[^>]*>([\s\S]*?)<\/mention-[a-z]+>/g,'$1').replace(/<mention-[a-z]+[^>]*\/>/g,'');
+    x=x.replace(/<\/?b>|<\/?strong>/g,'**').replace(/<\/?i>|<\/?em>/g,'*').replace(/<\/?s>/g,'~~').replace(/<\/?code>/g,'`').replace(/<br\s*\/?>/g,'\n');
+    x=x.replace(/<summary>([\s\S]*?)<\/summary>/g,'**$1**\n');
+    x=x.replace(/^\s*#{1,6}\s+(.+?)\s*$/gm,(m,h)=>'**'+h.replace(/\*\*/g,'')+'**');
+    x=x.replace(/<unknown[^>]*\/>/g,'').replace(/<empty-block\s*\/>/g,'').replace(/<p\s*\/>/g,'');
+    x=x.replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/g,'');
+    x=x.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+    return x}).join('').replace(/^\s*---\s*$/gm,'').replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+}
+function mdForNotion(t){return String(t||'').replace(/!\[[^\]]*\]\(\/_blob\/[^)]*\)/g,'*('+TL('imagem no praxis')+')*')}
+function noteMdOut(n){const imgs=(n.images||[]).length;return mdForNotion(n.text)+(imgs?'\n\n*('+plural(imgs,TL('imagem anexada no praxis'),TL('imagens anexadas no praxis'))+')*':'')}
+function conceptMdOut(c){const x=c.exp||{};const sec=(h,b)=>b&&String(b).trim()?'## '+h+'\n\n'+String(b).trim()+'\n\n':'';
+  return (c.question?'> '+String(c.question).replace(/\n/g,' ')+'\n\n':'')+sec(TL('Núcleo'),x.core)+sec(TL('Ponte com o que você já sabe'),x.bridge)+sec(TL('Analogia'),x.analogy)+sec(TL('Exemplo'),x.example)+
+    ((x.pitfalls||[]).length?'## '+TL('Armadilhas')+'\n\n'+x.pitfalls.map(p=>'- '+p).join('\n')+'\n\n':'')+(x.diagram?'## '+TL('Diagrama')+'\n\n```mermaid\n'+x.diagram+'\n```\n\n':'')+
+    notesForConcept(c).map(n=>'## '+TL('Minha nota')+'\n\n'+noteMdOut(n)+'\n\n').join('')}
+const NT_ICO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v8l6-8v8"/></svg>';
+function ntImportBtn(ctx){return ntState==='off'||!mcp?'':'<button type="button" class="sm ghost ntimp" data-ntimp=\''+esc(JSON.stringify(ctx||{}))+'\'>'+NT_ICO+'<span>'+TL('Importar do Notion')+'</span></button>'}
+
+/* modal das integrações */
+const ig={open:false,mode:'',busy:'',err:'',msg:'',q:'',res:null,page:null,md:'',link:'',ctx:{},target:null,destQ:'',destRes:null,changeDest:false,plan:null,evs:null,evAt:0,del:'',prev:null,trunc:false};
+function igOpen(o){for(const m of document.querySelectorAll('details.menu[open]'))m.removeAttribute('open');if(np.open)npClose();ig.prev=document.activeElement;Object.assign(ig,{open:true,busy:'',err:'',msg:'',res:null,page:null,md:'',destRes:null,changeDest:false,del:''},o);igRender();setTimeout(()=>document.querySelector('#igModal input:not([type=checkbox]),#igModal button:not(.npx)')?.focus(),30)}
+function igClose(){ig.open=false;document.getElementById('igModal')?.remove();document.documentElement.classList.remove('np-open');try{ig.prev?.focus?.()}catch(e){}}
+function linkOpts(sel){return '<option value="">'+TL('Sem vínculo')+'</option>'+subjects.map(s=>'<optgroup label="'+esc(s.name)+'"><option value="s:'+esc(s.id)+'"'+(sel==='s:'+s.id?' selected':'')+'>'+esc(s.name)+TL(' (assunto)')+'</option>'+itemsOf(s.id).map(i=>'<option value="i:'+esc(i.id)+'"'+(sel==='i:'+i.id?' selected':'')+'>'+esc(i.name)+'</option>').join('')+'</optgroup>').join('')}
+function guessLink(title,md,ctx){if(ctx.item)return 'i:'+ctx.item;if(ctx.subject)return 's:'+ctx.subject;const t=nrm(title+' '+String(md).slice(0,1500));let best='',sc=0;
+  for(const i of items){const n=nrm(i.name);if(n.length>3&&t.includes(n)&&n.length>sc){best='i:'+i.id;sc=n.length}}if(best)return best;
+  for(const s of subjects){const n=nrm(s.name);if(n.length>2&&t.includes(n)&&n.length>sc){best='s:'+s.id;sc=n.length}}return best}
+function igRender(){
+  if(!ig.open)return;let m=document.getElementById('igModal');
+  if(!m){m=document.createElement('div');m.id='igModal';m.className='npm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','igH');document.body.appendChild(m);document.documentElement.classList.add('np-open')}
+  const busy=t=>'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+t+'</p>';
+  const err=ig.err?'<p class="msg err small" role="alert">'+esc(ig.err)+'</p>':'';const ok=ig.msg?'<p class="msg ok small" role="status">'+ig.msg+'</p>':'';
+  let body='';
+  if(ig.mode==='ntimp'){
+    if(!ig.page){body='<h2 id="igH">'+NT_ICO+' '+TL('Importar do Notion')+'</h2><p class="small mut">'+TL('Busque uma página sua. Ela vira uma nota no praxis, com o link para a original.')+'</p>'+
+      '<form id="igQ" class="igq"><input type="search" name="q" value="'+esc(ig.q)+'" placeholder="'+TL('Título ou palavra da página…')+'" aria-label="'+TL('Buscar no Notion')+'" autocomplete="off"><button'+(ig.busy?' disabled':'')+'>'+TL('Buscar')+'</button></form>'+err+
+      (ig.busy==='search'?busy(TL('Buscando no Notion…')):'')+
+      (ig.res?(ig.res.length?'<ul class="igres">'+ig.res.map((r,k)=>'<li><button type="button" data-ntpick="'+k+'"'+(ig.busy?' disabled':'')+'><b>'+esc(r.title||TL('Sem título'))+'</b>'+(r.path?'<span class="tiny mut">'+esc(r.path)+'</span>':'')+(r.highlight?'<span class="small mut">'+esc(String(r.highlight).replace(/\*\*/g,''))+'</span>':'')+'</button>'+(notes.some(n=>n.notion?.id===r.id)?'<span class="pill">'+TL('já importada')+'</span>':'')+'</li>').join('')+'</ul>':'<p class="small mut">'+TL('Nenhuma página encontrada.')+'</p>'):'')+
+      (ig.busy==='fetch'?busy(TL('Lendo a página…')):'')}
+    else{body='<h2 id="igH">'+esc(ig.page.title||TL('Página do Notion'))+'</h2>'+
+      (ig.trunc?'<p class="small mut">'+TL('A página é longa: importei só os primeiros 8.000 caracteres.')+'</p>':'')+
+      '<div class="igprev md">'+(ig.md?mdFull(ig.md):'<p class="mut">'+TL('A página está vazia ou só tem blocos que não viram texto.')+'</p>')+'</div>'+
+      '<label class="ef"><span>'+TL('Ligar a')+'</span><select id="igLink">'+linkOpts(ig.link)+'</select></label>'+err+
+      '<div class="eacts"><button type="button" data-ntsave'+(ig.busy||!ig.md?' disabled':'')+'>'+(ig.busy==='save'?TL('Importando…'):TL('Importar como nota'))+'</button><button type="button" class="ghost" data-ntback>'+TL('Voltar')+'</button></div>'}}
+  else if(ig.mode==='ntsend'){const t=ig.target;const dest=integ.notion.parent;const upd=t?.notion?.url&&t.notion.dir==='out';
+    body='<h2 id="igH">'+NT_ICO+' '+(upd?TL('Atualizar no Notion'):TL('Enviar para o Notion'))+'</h2><p class="small"><b>'+esc(t?.title||'')+'</b></p>'+
+      (upd?'<p class="small mut">'+TL('Isto substitui o conteúdo da página no Notion pelo texto atual do praxis.')+' <a href="'+esc(t.notion.url)+'" target="_blank" rel="noopener">'+TL('Abrir página')+'</a></p>':
+      '<div class="igdest"><span class="small">'+TL('Onde criar: ')+'<b>'+(dest?esc(dest.title):TL('rascunho privado no Notion (você move depois)'))+'</b></span> <button type="button" class="sm ghost" data-ntdest>'+(ig.changeDest?TL('Cancelar'):TL('Trocar'))+'</button></div>'+
+      (ig.changeDest?'<form id="igDest" class="igq"><input type="search" name="q" value="'+esc(ig.destQ)+'" placeholder="'+TL('Página onde guardar (ex.: Estudos)')+'" aria-label="'+TL('Buscar página de destino')+'" autocomplete="off"><button'+(ig.busy?' disabled':'')+'>'+TL('Buscar')+'</button></form>'+
+        (ig.busy==='dest'?busy(TL('Buscando…')):'')+(ig.destRes?'<ul class="igres">'+(dest?'<li><button type="button" data-ntdpick="-1"><b>'+TL('Rascunho privado')+'</b><span class="tiny mut">'+TL('sem página-mãe')+'</span></button></li>':'')+ig.destRes.map((r,k)=>'<li><button type="button" data-ntdpick="'+k+'"><b>'+esc(r.title||TL('Sem título'))+'</b>'+(r.path?'<span class="tiny mut">'+esc(r.path)+'</span>':'')+'</button></li>').join('')+'</ul>':''):''))+
+      '<details class="igmd"><summary class="small">'+TL('Ver o texto que vai')+'</summary><pre>'+esc(t?.md||'')+'</pre></details>'+err+ok+
+      (ig.msg?'<div class="eacts"><button type="button" data-igclose>'+TL('Fechar')+'</button></div>':'<div class="eacts"><button type="button" data-ntsend'+(ig.busy?' disabled':'')+'>'+(ig.busy==='send'?TL('Enviando…'):upd?TL('Substituir no Notion'):TL('Criar página'))+'</button><button type="button" class="ghost" data-igclose>'+TL('Cancelar')+'</button></div>')}
+  else if(ig.mode==='cal'){
+    const c=integ.cal;const pl=ig.plan;
+    body='<h2 id="igH">'+TL('Planejar estudo na agenda')+'</h2><p class="small mut">'+TL('Olho os próximos 7 dias da sua agenda Google e o que vence no praxis, e sugiro blocos nos horários livres. Nada é criado antes de você confirmar.')+'</p>'+
+      '<form id="igCalCfg" class="igcfg"><label><span>'+TL('Estudo entre')+'</span><input type="time" name="start" value="'+esc(c.start)+'"></label><label><span>'+TL('e')+'</span><input type="time" name="end" value="'+esc(c.end)+'"></label><label><span>'+TL('Itens novos por dia')+'</span><select name="news">'+[0,1,2,3].map(n=>'<option'+(n==c.news?' selected':'')+'>'+n+'</option>').join('')+'</select></label></form>'+
+      err+(ig.busy==='load'?busy(TL('Lendo a sua agenda…')):'')+
+      (pl?(pl.rows.length?'<ul class="igplan">'+pl.rows.map((r,k)=>'<li class="'+(r.skip?'skip':'')+'">'+(r.skip?'<span class="igck" aria-hidden="true">–</span>':'<input type="checkbox" id="igp'+k+'" data-igpck="'+k+'"'+(r.on?' checked':'')+'>')+
+        '<div class="igpd"><label for="igp'+k+'"><b>'+esc(r.label)+'</b></label>'+(r.skip?'<span class="small mut">'+esc(r.skip)+'</span>':'<span class="igpt"><input type="time" data-igpt="'+k+'" value="'+esc(r.time)+'" aria-label="'+TL('Início em ')+esc(r.label)+'"> · <input type="number" min="10" max="240" step="5" data-igpm="'+k+'" value="'+r.min+'" aria-label="'+TL('Minutos em ')+esc(r.label)+'"> min</span>'+(r.warn?'<span class="tiny warnc">'+esc(r.warn)+'</span>':''))+'<span class="tiny mut">'+esc(r.what)+'</span></div></li>').join('')+'</ul>':'<p class="small mut">'+TL('Nada vence nos próximos 7 dias e você não escolheu itens novos.')+'</p>')+
+        (pl.mine.length?'<details class="igmine"'+(ig.mineOpen?' open':'')+'><summary class="small">'+plural(pl.mine.length,TL('bloco do praxis já na agenda'),TL('blocos do praxis já na agenda'))+'</summary><ul>'+pl.mine.map(e=>'<li><span class="small">'+esc(fmtEv(e))+'</span> <button type="button" class="sm ghost danger" data-igdel="'+esc(e.id)+'"'+(ig.busy?' disabled':'')+'>'+(ig.del===e.id?TL('Confirmar: remover da agenda'):TL('Remover'))+'</button></li>').join('')+'</ul></details>':''):'')+ok+
+      '<div class="eacts">'+(ig.msg&&!pl?.rows.some(r=>r.on&&!r.skip)?'<button type="button" data-igclose>'+TL('Fechar')+'</button>':'<button type="button" data-igcreate'+(ig.busy||!pl||!pl.rows.some(r=>r.on&&!r.skip)?' disabled':'')+'>'+(ig.busy==='create'?TL('Criando…'):TL('Criar ')+plural(pl?pl.rows.filter(r=>r.on&&!r.skip).length:0,TL('evento'),TL('eventos')))+'</button><button type="button" class="ghost" data-igclose>'+TL('Cancelar')+'</button>')+'</div>'}
+  m.innerHTML='<div class="npbg" data-igclose></div><div class="npbox igbox"><button type="button" class="ghost npx" data-igclose aria-label="'+TL('Fechar')+'">×</button>'+body+'</div>';
+}
+
+/* Notion: importar */
+async function ntSearch(q){
+  const p=await igCall(NOTION,'notion-search',{query:q,page_size:10,max_highlight_length:140});
+  return (Array.isArray(p?.results)?p.results:[]).filter(r=>r&&r.id&&(!r.type||r.type==='page')).map(r=>({id:String(r.id),title:String(r.title||''),url:String(r.url||'').startsWith('https://')?String(r.url):'',path:String(r.path||''),highlight:String(r.highlight||'')}));
+}
+async function ntFetch(id){const p=await igCall(NOTION,'notion-fetch',{id});const text=typeof p==='string'?p:String(p?.text||'');return {title:String(p?.title||''),url:String(p?.url||'').startsWith('https://')?String(p.url):'',md:ntToMd(text)}}
+async function ntDoSearch(q){ig.q=q;if(!q.trim())return;ig.busy='search';ig.err='';ig.res=null;igRender();
+  try{ig.res=await ntSearch(q.trim())}catch(e){ig.err=igErr(e,NOTION)}ig.busy='';igRender();document.querySelector('#igModal .igres button')?.focus()}
+async function ntPick(k){const r=ig.res?.[k];if(!r)return;ig.busy='fetch';ig.err='';igRender();
+  try{const f=await ntFetch(r.id);ig.trunc=f.md.length>8000;ig.md=f.md.slice(0,8000);ig.page={id:r.id,title:f.title||r.title,url:f.url||r.url};ig.link=guessLink(ig.page.title,ig.md,ig.ctx||{})}catch(e){ig.err=igErr(e,NOTION)}
+  ig.busy='';igRender()}
+function linkCtx(v,base){const o={subject:'',item:'',concept:base?.concept||'',exercise:'',items:[]};if(v.startsWith('i:')){const it=itm(v.slice(2));if(it){o.item=it.id;o.subject=it.subject}}else if(v.startsWith('s:'))o.subject=v.slice(2);return o}
+async function ntSaveImport(){const pg=ig.page;if(!pg||ig.busy)return;ig.link=document.getElementById('igLink')?.value||'';ig.busy='save';igRender();
+  const now=new Date().toISOString(),cx=linkCtx(ig.link,ig.ctx);const nt={id:pg.id,url:pg.url,title:pg.title,synced:now,dir:'in'};
+  try{const ex=notes.find(n=>n.notion?.id===pg.id);
+    if(ex){const up={text:ig.md,updated:now,notion:nt,...cx};if(ex.review)up.review={...ex.review,stale:true};await db.doc('notes/'+ex.id).update(up);Object.assign(ex,up)}
+    else{const id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),doc={text:ig.md,images:[],...cx,created:now,updated:now,notion:nt};await db.doc('notes/'+id).set(doc);notes=[{id,...doc},...notes]}
+    ig.busy='';igClose();notesRefresh();soft();
+  }catch(e){ig.busy='';ig.err=String(e?.message||e);igRender()}}
+async function ntPull(id){const n=noteOf(id);if(!n?.notion?.id||np.busy)return;np.busy='nt:'+id;notesRefresh();
+  try{const f=await ntFetch(n.notion.id);const now=new Date().toISOString();const up={text:f.md.slice(0,8000),updated:now,notion:{...n.notion,title:f.title||n.notion.title,synced:now}};if(n.review&&n.text!==up.text)up.review={...n.review,stale:true};await db.doc('notes/'+id).update(up);Object.assign(n,up);np.ntMsg={id,t:TL('Atualizada com a versão do Notion.')}}
+  catch(e){np.ntMsg={id,t:igErr(e,NOTION),err:true}}np.busy='';notesRefresh();soft()}
+
+/* Notion: enviar */
+function ntSendOpen(kind,id){
+  if(kind==='note'){const n=noteOf(id);if(!n)return;const first=String(n.text||'').split('\n').find(x=>x.trim())||'';const title=(n.notion?.title||first.replace(/^[#>*\-\s`]+/,'').replace(/[*_`]/g,'').slice(0,90)||TL('Nota do praxis'));
+    igOpen({mode:'ntsend',target:{kind,id,title,md:noteMdOut(n),notion:n.notion}})}
+  else{const c=cpt(id);if(!c)return;igOpen({mode:'ntsend',target:{kind,id,title:c.title,md:conceptMdOut(c),notion:c.notion}})}}
+async function ntSend(){const t=ig.target;if(!t||ig.busy)return;ig.busy='send';ig.err='';igRender();const now=new Date().toISOString();
+  try{let nt;
+    if(t.notion?.id&&t.notion.dir==='out'){await igCall(NOTION,'notion-update-page',{page_id:t.notion.id,command:'replace_content',new_str:t.md.slice(0,60000)});nt={...t.notion,synced:now}}
+    else{const dest=integ.notion.parent;const input={pages:[{properties:{title:t.title.slice(0,200)},content:t.md.slice(0,60000)}],allow_async:false,...(dest?{parent:{type:'page_id',page_id:dest.id}}:{creation_mode:'draft'})};
+      const p=await igCall(NOTION,'notion-create-pages',input);const pg=Array.isArray(p?.pages)?p.pages[0]:null;
+      nt={id:String(pg?.id||findNid(p)||''),url:String(pg?.url||findUrl(p)||''),title:t.title,synced:now,dir:'out'};if(!nt.url.startsWith('https://'))nt.url=''}
+    if(t.kind==='note'){const n=noteOf(t.id);if(n){await db.doc('notes/'+t.id).update({notion:nt});n.notion=nt}}
+    else{const c=cpt(t.id);if(c){await db.doc('concepts/'+t.id).update({notion:nt});c.notion=nt}}
+    t.notion=nt;ig.msg=(t.notion.url?TL('Pronto. ')+'<a href="'+esc(t.notion.url)+'" target="_blank" rel="noopener">'+TL('Abrir no Notion')+'</a>':TL('Pronto. A página foi criada no Notion.'))+(integ.notion.parent||nt.dir!=='out'?'':' '+TL('Ela está nos seus rascunhos privados.'));
+  }catch(e){ig.err=igErr(e,NOTION)+(e?.code==='server_unavailable'||e?.code==='upstream_error'?' '+TL('Confira no Notion antes de tentar de novo: a página pode ter sido criada.'):'')}
+  ig.busy='';igRender();notesRefresh();soft()}
+async function ntDestSearch(q){ig.destQ=q;if(!q.trim())return;ig.busy='dest';ig.err='';igRender();try{ig.destRes=await ntSearch(q.trim())}catch(e){ig.err=igErr(e,NOTION)}ig.busy='';igRender()}
+
+/* Google Agenda */
+const pad2=n=>String(n).padStart(2,'0');
+const locIso=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())+':00';
+const hm=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const PRX='📚 praxis';
+function evParse(p){const l=Array.isArray(p?.items)?p.items:Array.isArray(p?.events)?p.events:Array.isArray(p)?p:[];
+  return l.map(e=>{const st=e.start?.dateTime||e.startTime||e.start?.date||'',en=e.end?.dateTime||e.endTime||e.end?.date||'';const allDay=!!(e.allDay||(!e.start?.dateTime&&e.start?.date)||/^\d{4}-\d\d-\d\d$/.test(st));
+    return {id:String(e.id||e.eventId||''),summary:String(e.summary||''),s:st?new Date(allDay?st+'T00:00:00':st):null,e:en?new Date(allDay?en+'T00:00:00':en):null,allDay,free:e.transparency==='transparent'||e.availability==='AVAILABILITY_FREE',mine:String(e.summary||'').startsWith(PRX)||String(e.description||'').includes('[praxis]'),status:e.status}}).filter(e=>e.s&&e.e&&e.status!=='cancelled')}
+async function calLoad(force){
+  if(!force&&ig.evs&&Date.now()-ig.evAt<5*60e3)return ig.evs;
+  const a=new Date();a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+7);
+  const p=await igCall(GCAL,'list_events',{startTime:locIso(a),endTime:locIso(b),orderBy:'startTime',pageSize:250},{cache:false});
+  ig.evs=evParse(p);ig.evAt=Date.now();return ig.evs}
+const fmtEv=e=>e.s.toLocaleDateString(LOC,{weekday:'short',day:'2-digit',month:'2-digit'})+' '+pad2(e.s.getHours())+':'+pad2(e.s.getMinutes())+'–'+pad2(e.e.getHours())+':'+pad2(e.e.getMinutes())+' · '+e.summary;
+function busyOn(evs,ds){const d0=new Date(ds+'T00:00:00'),d1=new Date(d0);d1.setDate(d1.getDate()+1);
+  return evs.filter(e=>!e.allDay&&!e.free&&e.s<d1&&e.e>d0).map(e=>[Math.max(0,(e.s-d0)/6e4),Math.min(1440,(e.e-d0)/6e4)]).sort((x,y)=>x[0]-y[0])}
+function gapsIn(busy,from,to){const g=[];let t=from;for(const [a,b] of busy){if(b<=t)continue;if(a>=to)break;if(a>t)g.push([t,Math.min(a,to)]);t=Math.max(t,b)}if(t<to)g.push([t,to]);return g.filter(x=>x[1]-x[0]>=10)}
+function dayLoad(k){const d=new Date();d.setDate(d.getDate()+k);const ds=iso(d);
+  const rev=items.filter(i=>i.status==='revisao'&&i.due&&(k?i.due===ds:i.due<=ds));const cs=concepts.filter(c=>c.revisit&&!(c.links||[]).length&&(k?c.revisit===ds:c.revisit<=ds));
+  const rel=k?[]:items.filter(isRel);const nn=+integ.cal.news||0;const news=[];if(nn)for(const s of subjects){const i=nextLearn(s.id);if(i&&news.length<nn)news.push(i)}
+  return {ds,d,rev,cs,rel,news}}
+function calPlan(evs){const c=integ.cal,from=hm(c.start),to=Math.max(hm(c.end),from+15);const rows=[];
+  for(let k=0;k<7;k++){const L=dayLoad(k);const n=L.rev.length+L.cs.length+L.rel.length;if(!n&&!L.news.length)continue;
+    const label=k?L.d.toLocaleDateString(LOC,{weekday:'long',day:'2-digit',month:'2-digit'}):TL('Hoje');
+    const subs=[...new Set([...L.rev,...L.rel,...L.news].map(i=>subj(i.subject)?.name).filter(Boolean))];
+    const what=[L.rev.length?plural(L.rev.length,TL('revisão'),TL('revisões')):'',L.rel.length?plural(L.rel.length,TL('para fixar'),TL('para fixar')):'',L.cs.length?plural(L.cs.length,TL('conceito'),TL('conceitos')):'',L.news.length?plural(L.news.length,TL('item novo'),TL('itens novos')):''].filter(Boolean).join(', ')+(subs.length?' · '+subs.join(', '):'');
+    let min=Math.round((L.rev.length*6+L.rel.length*8+L.cs.length*5+L.news.length*20)/5)*5;min=Math.max(20,Math.min(120,min));
+    const mine=evs.filter(e=>e.mine&&iso(e.s)===L.ds);if(mine.length){rows.push({k,ds:L.ds,label,what,skip:TL('Já tem bloco do praxis neste dia.')});continue}
+    let f=from;if(!k){const now=new Date();f=Math.max(from,Math.ceil((now.getHours()*60+now.getMinutes()+10)/15)*15)}
+    const gaps=gapsIn(busyOn(evs,L.ds),f,to);let g=gaps.find(x=>x[1]-x[0]>=min),warn='';
+    if(!g&&gaps.length){g=gaps.reduce((a,b)=>b[1]-b[0]>a[1]-a[0]?b:a);if(g[1]-g[0]>=20){warn=TL('Pouco tempo livre: encurtei o bloco.');min=Math.floor((g[1]-g[0])/5)*5}else g=null}
+    if(!g){rows.push({k,ds:L.ds,label,what,skip:!k&&f>=to?TL('A janela de hoje já passou.'):TL('Sem horário livre na janela de estudo.')});continue}
+    rows.push({k,ds:L.ds,label,what,time:pad2(Math.floor(g[0]/60))+':'+pad2(g[0]%60),min,on:true,warn,load:L})}
+  return {rows,mine:evs.filter(e=>e.mine&&e.e>new Date())}}
+async function calOpen(){igOpen({mode:'cal',plan:null});ig.busy='load';igRender();
+  try{const evs=await calLoad(true);ig.plan=calPlan(evs)}catch(e){ig.err=igErr(e,GCAL)}ig.busy='';igRender()}
+function calReplan(){if(ig.evs){ig.plan=calPlan(ig.evs);igRender()}}
+async function calCreate(){const pl=ig.plan;if(!pl||ig.busy)return;const todo=pl.rows.filter(r=>r.on&&!r.skip);if(!todo.length)return;ig.busy='create';ig.err='';ig.msg='';igRender();let made=0;
+  for(const r of todo){const st=new Date(r.ds+'T'+r.time+':00'),en=new Date(st.getTime()+r.min*6e4);const L=r.load;
+    const lines=[];const nm=i=>'- '+i.name+(subj(i.subject)?' ('+subj(i.subject).name+')':'');
+    if(L.rev.length)lines.push(TL('Revisões:'),...L.rev.slice(0,15).map(nm));if(L.rel.length)lines.push(TL('Para fixar:'),...L.rel.map(nm));if(L.cs.length)lines.push(TL('Conceitos para rever:'),...L.cs.map(c=>'- '+c.title));if(L.news.length)lines.push(TL('Itens novos:'),...L.news.map(nm));
+    const subs=[...new Set([...L.rev,...L.rel,...L.news].map(i=>subj(i.subject)?.name).filter(Boolean))].slice(0,3);
+    try{await igCall(GCAL,'create_event',{summary:PRX+(subs.length?' · '+subs.join(', '):''),startTime:locIso(st),endTime:locIso(en),description:lines.join('\n')+'\n\n[praxis] '+TL('Bloco criado pelo praxis.'),useDefaultReminders:true});made++;r.on=false;r.skip=TL('Criado às ')+r.time+'.'}
+    catch(e){ig.err=igErr(e,GCAL)+(made?' '+TL('Os blocos anteriores foram criados.'):'')+(e?.code==='server_unavailable'||e?.code==='upstream_error'?' '+TL('Confira a agenda: este evento pode ter sido criado.'):'');break}}
+  if(made){integ.cal.on=true;integSave();ig.msg=plural(made,TL('evento criado'),TL('eventos criados'))+TL(' na sua agenda.');try{const evs=await calLoad(true);ig.plan.mine=evs.filter(e=>e.mine&&e.e>new Date())}catch(e){}}
+  ig.busy='';igRender();soft()}
+async function calDel(id){if(ig.busy)return;if(ig.del!==id){ig.del=id;igRender();document.querySelector('[data-igdel="'+id+'"]')?.focus();return}ig.del='';ig.busy='del';igRender();
+  try{await igCall(GCAL,'delete_event',{eventId:id,notificationLevel:'NONE'});ig.evs=(ig.evs||[]).filter(e=>e.id!==id);if(ig.plan)ig.plan.mine=ig.plan.mine.filter(e=>e.id!==id)}catch(e){ig.err=igErr(e,GCAL)}ig.busy='';igRender();soft()}
+/* linha da agenda no Hoje */
+let calToday={at:0,busy:false,err:'',free:null};
+function calTodayFetch(){if(calToday.busy||!integ.cal.on||calState==='off'||!mcp||Date.now()-calToday.at<10*60e3)return;calToday.busy=true;
+  calLoad(true).then(evs=>{const t=today();const now=new Date();const from=Math.max(hm(integ.cal.start),now.getHours()*60+now.getMinutes()),to=hm(integ.cal.end);
+    calToday.free=from>=to?0:gapsIn(busyOn(evs,t),from,to).reduce((a,g)=>a+g[1]-g[0],0);calToday.gaps=from>=to?[]:gapsIn(busyOn(evs,t),from,to);calToday.blocks=evs.filter(e=>e.mine&&iso(e.s)===t);calToday.err=''})
+  .catch(e=>{calToday.err=igErr(e,GCAL)}).finally(()=>{calToday.busy=false;calToday.at=Date.now();if(route()==='')soft()})}
+function calCard(){if(calState==='off'||!mcp)return '';
+  if(!integ.cal.on)return '<section class="card calc"><div class="ch" style="margin:0 0 6px"><h2>'+TL('Agenda')+'</h2></div><p class="small mut">'+TL('Reserve horários de estudo na sua agenda Google a partir do que vence no praxis.')+'</p><button class="sm sec" data-calplan>'+TL('Planejar na agenda')+'</button></section>';
+  calTodayFetch();const f=calToday.free,b=calToday.blocks||[];const h=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+  const line=calToday.err?'<p class="small msg err">'+esc(calToday.err)+'</p>':f==null?'<p class="small mut">'+TL('Lendo a agenda…')+'</p>':
+    '<p class="small">'+(b.length?TL('Bloco de estudo hoje: ')+'<b>'+esc(b.map(e=>pad2(e.s.getHours())+':'+pad2(e.s.getMinutes())).join(', '))+'</b>. ':'')+(f?TL('Livre na sua janela de estudo: ')+'<b>'+h(f)+'</b>'+(calToday.gaps?.length?' ('+esc(calToday.gaps.slice(0,2).map(g=>pad2(Math.floor(g[0]/60))+':'+pad2(g[0]%60)+'–'+pad2(Math.floor(g[1]/60))+':'+pad2(g[1]%60)).join(', '))+')':''):TL('Sem tempo livre na janela de estudo hoje.'))+'</p>';
+  return '<section class="card calc"><div class="ch" style="margin:0 0 6px"><h2>'+TL('Agenda')+'</h2><button class="sm ghost" data-calplan>'+TL('Planejar semana')+'</button></div>'+line+'</section>'}
+
+/* eventos das integrações */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-ntimp],[data-ntpick],[data-ntsave],[data-ntback],[data-igclose],[data-ntsend],[data-ntdest],[data-ntdpick],[data-ntout],[data-ntpull],[data-calplan],[data-igcreate],[data-igdel],[data-ntcpt]');if(!b)return;const d=b.dataset;
+  if(d.ntimp!=null){let ctx={};try{ctx=JSON.parse(d.ntimp||'{}')}catch(x){}igOpen({mode:'ntimp',ctx,page:null,res:null});return}
+  if(d.ntpick!=null){ntPick(+d.ntpick);return}
+  if(d.ntsave!=null){ntSaveImport();return}
+  if(d.ntback!=null){ig.page=null;ig.err='';igRender();return}
+  if(d.igclose!=null){igClose();return}
+  if(d.ntsend!=null){ntSend();return}
+  if(d.ntdest!=null){ig.changeDest=!ig.changeDest;ig.destRes=null;igRender();document.querySelector('#igDest input')?.focus();return}
+  if(d.ntdpick!=null){const k=+d.ntdpick;integ.notion.parent=k<0?null:(({id,title,url})=>({id,title,url}))(ig.destRes[k]);integSave();ig.changeDest=false;ig.destRes=null;igRender();return}
+  if(d.ntout){ntSendOpen('note',d.ntout);return}
+  if(d.ntcpt){ntSendOpen('concept',d.ntcpt);return}
+  if(d.ntpull){if(np.ntPull!==d.ntpull){np.ntPull=d.ntpull;notesRefresh();soft();setTimeout(()=>{const x=document.querySelector('[data-ntpull="'+d.ntpull+'"]');x?.closest('details.menu')?.setAttribute('open','');x?.focus()},30);return}np.ntPull='';for(const m of document.querySelectorAll('details.menu[open]'))m.removeAttribute('open');ntPull(d.ntpull);return}
+  if(d.calplan!=null){calOpen();return}
+  if(d.igcreate!=null){calCreate();return}
+  if(d.igdel){calDel(d.igdel);return}
+},true);
+document.addEventListener('submit',e=>{const f=e.target;if(!['igQ','igDest','igCalCfg'].includes(f.id))return;e.preventDefault();e.stopImmediatePropagation();
+  if(f.id==='igQ')ntDoSearch(f.elements.q.value);else if(f.id==='igDest')ntDestSearch(f.elements.q.value)},true);
+document.addEventListener('change',e=>{const t=e.target;if(!ig.open)return;
+  if(t.form?.id==='igCalCfg'){const f=t.form;const st=f.elements.start.value||'19:00',en=f.elements.end.value||'22:00';integ.cal={...integ.cal,start:st,end:hm(en)>hm(st)?en:st,news:+f.elements.news.value||0};integSave();calReplan();return}
+  const r=ig.plan?.rows;if(!r)return;
+  if(t.dataset.igpck!=null){r[+t.dataset.igpck].on=t.checked;igRender();document.getElementById('igp'+t.dataset.igpck)?.focus();return}
+  if(t.dataset.igpt!=null){const x=r[+t.dataset.igpt];if(t.value)x.time=t.value;return}
+  if(t.dataset.igpm!=null){const x=r[+t.dataset.igpm];x.min=Math.max(10,Math.min(240,+t.value||x.min));return}
+});
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('igmine'))ig.mineOpen=e.target.open},true);
+document.addEventListener('keydown',e=>{if(!ig.open)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();igClose();return}
+  if(e.key==='Tab'){const f=[...document.querySelectorAll('#igModal button:not([disabled]),#igModal input,#igModal select,#igModal summary,#igModal a[href]')].filter(x=>x.getClientRects().length);if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}},true);
 
 /* imagens das notas */
 const NIMG_MAX=8;
@@ -1983,7 +2249,7 @@ function npRender(){
     body='<h2 id="npH">'+TL('Transformar em item')+'</h2><p class="small mut">'+TL('A nota vira um item novo no roadmap e fica ligada a ele.')+'</p><form id="npItemF" class="eform"><label class="ef"><span>'+TL('Assunto')+'</span><select name="sid">'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===sid?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><label class="ef"><span>'+TL('Módulo')+'</span><input name="mod" list="npMods" placeholder="'+TL('Conceitos')+'"><datalist id="npMods">'+[...new Set(itemsOf(sid).map(i=>i.module))].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist></label><label class="ef"><span>'+TL('Nome do item')+'</span><input name="nm" required value="'+esc(first.replace(/^[#>*\-\s]+/,'').slice(0,80))+'"></label>'+(np.err?'<p class="msg err small">'+esc(np.err)+'</p>':'')+'<div class="eacts"><button'+(np.busy?' disabled':'')+'>'+TL('Criar item')+'</button><button type="button" class="ghost" data-nback>'+TL('Voltar')+'</button></div></form>'}
   else if(np.mode==='list'){const f=np.filter||{};const l=f.item?notesForItem(f.item):f.concept&&cpt(f.concept)?notesForConcept(cpt(f.concept)):f.subject?notesForSubject(f.subject):notesSorted(notes);
     const title=f.item&&itm(f.item)?itm(f.item).name:f.concept&&cpt(f.concept)?cpt(f.concept).title:f.subject&&subj(f.subject)?subj(f.subject).name:TL('Todas');
-    body='<div class="nph"><h2 id="npH">'+TL('Notas: ')+esc(title)+'</h2>'+noteNewBtn(f,TL('Nova nota'))+'</div>'+notesList(l,{empty:TL('Nenhuma nota aqui ainda. Escreva com suas palavras o que fez sentido.')})}
+    body='<div class="nph"><h2 id="npH">'+TL('Notas: ')+esc(title)+'</h2><span class="nbtns">'+ntImportBtn(f)+noteNewBtn(f,TL('Nova nota'))+'</span></div>'+notesList(l,{empty:TL('Nenhuma nota aqui ainda. Escreva com suas palavras o que fez sentido.')})}
   else{const n=np.id&&noteOf(np.id);
     body='<h2 id="npH">'+(n?TL('Editar nota'):TL('Nova nota'))+'</h2>'+(ctxChips(np.ctx,true)?'<div class="nmeta nctx">'+ctxChips(np.ctx,true)+'</div>':'<p class="tiny mut">'+TL('Nota solta, sem vínculo. Abra a partir de um assunto, item, conceito ou exercício para ligar automaticamente.')+'</p>')+
       '<form id="npF"><div class="efield"><textarea id="npText" rows="8" placeholder="'+TL('Escreva com as suas palavras o que fez sentido. Markdown funciona: listas, `código`, **negrito**, blocos ```.')+'">'+esc(np.text)+'</textarea>'+entMicBtn('npText')+'</div>'+npImgsHTML()+
@@ -2026,7 +2292,7 @@ async function noteToItem(f){
 }
 function notesSubPage(s){
   const l=notesForSubject(s.id);const gen=l.filter(n=>!n.item),by={};for(const n of l)if(n.item)(by[n.item]=by[n.item]||[]).push(n);
-  return '<div class="nsub"><div class="nph"><p class="mut small">'+TL('Suas anotações sobre este assunto. A IA lê as notas de cada item ao gerar e corrigir exercícios.')+'</p>'+noteNewBtn({subject:s.id},TL('Nova nota'))+'</div>'+
+  return '<div class="nsub"><div class="nph"><p class="mut small">'+TL('Suas anotações sobre este assunto. A IA lê as notas de cada item ao gerar e corrigir exercícios.')+'</p>'+'<span class="nbtns">'+ntImportBtn({subject:s.id})+noteNewBtn({subject:s.id},TL('Nova nota'))+'</span></div>'+
     (!l.length?'<div class="card empty"><h2>'+TL('Nenhuma nota ainda')+'</h2><p class="mut">'+TL('Anote com suas palavras o que fez sentido enquanto estuda. Use o botão Anotar (ou Alt+N) em qualquer tela.')+'</p></div>':
     (gen.length?'<section class="nsec"><h3>'+TL('Gerais')+'</h3>'+notesList(gen,{chips:false})+'</section>':'')+
     Object.entries(by).sort((a,b)=>(itm(a[0])?.order??0)-(itm(b[0])?.order??0)).map(([id,l])=>'<section class="nsec"><h3>'+esc(itm(id)?.name||id)+'</h3>'+notesList(l,{chips:false})+'</section>').join(''))+'</div>';
@@ -2472,8 +2738,8 @@ const domainOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){
 const resOf=sid=>resources.filter(r=>r.subject===sid);
 async function initMcp(){
   try{mcp=await claude.use('mcp')}catch(e){mcp=null}
-  if(!mcp){exaState='off';soft();return}
-  try{const r=await mcp.listTools();const s=(r.servers||[]).find(x=>x.server===EXA);exaState=!s||!(s.tools||[]).some(t=>t.name===EXA_TOOL)&&s.authStatus!=='unknown'?'off':s.authStatus==='needs_reauth'?'reauth':'on'}catch(e){exaState='off'}
+  if(!mcp){exaState='off';ntState='off';calState='off';soft();return}
+  try{const r=await mcp.listTools();const s=(r.servers||[]).find(x=>x.server===EXA);exaState=!s||!(s.tools||[]).some(t=>t.name===EXA_TOOL)&&s.authStatus!=='unknown'?'off':s.authStatus==='needs_reauth'?'reauth':'on';ntState=srvState(r.servers,NOTION);calState=srvState(r.servers,GCAL)}catch(e){exaState='off';ntState='off';calState='off'}
   soft();
 }
 const exaErr=e=>({server_not_connected:TL('O Exa não está conectado na sua conta. Conecte em claude.ai → Configurações → Conectores e tente de novo.'),needs_reauth:TL('A conexão com o Exa expirou. Reconecte em claude.ai → Configurações → Conectores.'),not_in_manifest:TL('A busca pelo Exa não foi permitida para esta página.'),approval_required:TL('A busca precisa da sua aprovação. Clique em buscar de novo e permita o uso do Exa.'),blocked_by_policy:TL('Sua organização bloqueou o uso do Exa.'),selection_required:TL('Há mais de um conector Exa na sua conta. Escolha um quando o Claude perguntar.'),server_unavailable:TL('O Exa não respondeu agora. Tente de novo em instantes.')}[e?.code]||(TL('A busca falhou: ')+(e?.message||e?.code||e)));
@@ -3853,7 +4119,7 @@ render();
   db.collection('concepts').onSnapshot(s=>{concepts=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({id:d.id,...d.data()}));if(np.open&&np.mode==='list')npRender();if(loaded){if(route()==='exercicio'){fxKey='';renderEx($('#app'))}else soft()}},()=>{});
   db.collection('folders').onSnapshot(s=>{folders=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
-  db.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='profile');profile={priorities:'',limits:'',...(d?d.data():{})};if(profile.lang&&profile.lang!==LANG&&!window.__langSync){window.__langSync=1;try{localStorage.setItem('praxis-lang',profile.lang);if(localStorage.getItem('praxis-lang')===profile.lang)location.reload()}catch(e){}}if(loaded)soft()},()=>{});
+  db.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='profile');const ig0=s.docs.find(x=>x.id==='integrations');if(ig0)integMerge(ig0.data());profile={priorities:'',limits:'',...(d?d.data():{})};if(profile.lang&&profile.lang!==LANG&&!window.__langSync){window.__langSync=1;try{localStorage.setItem('praxis-lang',profile.lang);if(localStorage.getItem('praxis-lang')===profile.lang)location.reload()}catch(e){}}if(loaded)soft()},()=>{});
   db.collection('projects').onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   db.collection('resources').onSnapshot(s=>{resources=s.docs.map(d=>({id:d.id,...d.data()}));if(loaded)soft()},()=>{});
   initMcp().then(initLabs);

@@ -141,6 +141,7 @@ Explicações da sessão "Entender um conceito".
 | grade | 0–5? | última nota da checagem |
 | thread | array (máx. 12) | `{q, a}`: aprofundamentos (mais simples, técnico, outro exemplo, por quê, perguntas) |
 | links | array | `{item, subject}`: onde o conceito foi guardado |
+| notion | objeto? | `{id, url, title, synced, dir: out}`: página criada no Notion por "Enviar para o Notion" |
 | revisit, interval | YYYY-MM-DD?, dias | só para conceitos avulsos: quando volta em Hoje; nota 4+ multiplica o intervalo por 2,5 (mínimo 3), senão volta em 1 dia |
 | created, updated | ISO | |
 
@@ -153,6 +154,7 @@ Anotações do aluno.
 | subject, item, concept, exercise | string | vínculos (vazio = sem vínculo); `item` ligado faz a nota entrar nos prompts de gerar e corrigir exercícios desse item |
 | items | string[] | itens do exercício em que a nota foi escrita |
 | images | `{id}`[]? | até 8 imagens anexadas; `id` é o asset do artefato, exibido em `/_blob/<id>`. Nota pode ter só imagens (texto vazio) |
+| notion | objeto? | `{id, url, title, synced, dir}`; `dir: in` = importada do Notion ("Atualizar do Notion" troca o texto); `dir: out` = enviada ao Notion ("Atualizar no Notion" substitui a página) |
 | review | objeto? | `{date, verdict: ok \| ajustar, points: [{tipo: certo \| impreciso \| faltou, texto}], stale?}`; `stale` = a nota (texto ou imagens) foi editada depois da revisão |
 | created, updated | ISO | |
 
@@ -175,6 +177,16 @@ Perfil global do aluno para os projetos integradores.
 | limits | string | limitações e contexto (tempo, máquina, custo) |
 | diag | objeto | `{text, date}`: última leitura da IA sobre o mapa de habilidades |
 | lang | `pt` \| `en` | idioma da interface e da IA (também em `localStorage` na chave `praxis-lang`) |
+
+### `settings/integrations`
+Preferências das integrações.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| notion.parent | objeto? | `{id, title, url}`: página do Notion onde "Enviar para o Notion" cria as páginas; vazio = rascunho privado |
+| cal | objeto | `{on, start, end, news}`: `on` = já planejou na agenda (liga o resumo do dia no Hoje); `start`/`end` = janela de estudo `HH:MM`; `news` = itens novos por dia no planejamento (0–3) |
+
+Os eventos da agenda não ficam no banco: o praxis reconhece os seus pelo título começando com "📚 praxis" ou pela marca `[praxis]` na descrição.
 
 ### `labs/<id>`
 Laboratórios gravados na pasta playground do computador do aluno.
