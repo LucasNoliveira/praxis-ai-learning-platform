@@ -51,6 +51,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | subject, mode | string | mode `learn` \| `review` \| `relearn` (variação curta para fixar no mesmo dia; tem `relearnOf` = id do item e `attempt` = número da tentativa, 2 ou 3) |
 | items | string[] | |
 | titulo, enunciado | string | |
+| photos | string[]? | ids de assets das fotos da resolução feita à mão (até 4); exibidas em `/_blob/<id>` e enviadas à correção |
 | schema_sql | string | só em exercícios de SQL (SQLite); senão vazio |
 | resposta_referencia, criterios[] | | |
 | minutos_esperados | number | |

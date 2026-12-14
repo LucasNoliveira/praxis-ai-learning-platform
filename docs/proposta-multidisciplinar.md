@@ -6,6 +6,8 @@ Investigação de 8 de dezembro de 2026. O objetivo é que a praxis sirva para h
 
 > **Status:** ideia para o futuro, sem data. Não é o foco agora.
 
+> **14/12/2026:** o bloco de **fórmulas (KaTeX)** e a **resposta com foto da resolução** foram adiantados e valem para todos os assuntos, sem receita. Diferença em relação à regra 1 abaixo: a regra curta de notação matemática foi acrescentada a todos os prompts, inclusive os de tecnologia (cerca de 240 caracteres a mais por pedido). Continuam pendentes o tipo de exercício "problema" com conferência da resposta por cálculo, gráficos de funções e a prática intercalada.
+
 ## 0. Decisão de 8/12/2026: blocos combinados pela IA, não perfis fixos
 
 A meta é poder criar **qualquer** assunto (química, teologia, mecânica, música, hardware, JavaScript, sistemas distribuídos…) sem prever cada área. Em vez dos perfis fixos descritos na seção 4.1, a plataforma terá **blocos de prática**, e a IA monta uma **receita do assunto** quando ele é criado:

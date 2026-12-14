@@ -5,6 +5,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Fórmulas matemáticas (KaTeX).** Trechos em LaTeX entre `$...$` (no texto) ou `$$...$$` / `\[...\]` (destacados) aparecem formatados em toda a plataforma: enunciados, correções, resposta sugerida, explicações do Entender, assistente e notas. A KaTeX carrega do mesmo CDN da Mermaid, só quando aparece uma fórmula. Blocos de código e campos de texto não são tocados, e valores como "R$ 50" ou `$HOME` continuam como texto.
+  - Todo pedido à IA ganhou uma regra curta: fórmulas em LaTeX com esses delimitadores e barra invertida escapada no JSON. Se a barra vier sem escape (`\frac` virando caractere de controle), o praxis conserta os comandos mais comuns ao ler a resposta.
+  - Na resposta em texto do exercício, uma prévia mostra as fórmulas formatadas enquanto você digita.
+- **Resposta com foto da resolução.** No exercício, o botão "Foto da resolução" (até 4 fotos) manda a foto do papel para a IA, que transcreve a resolução na resposta em LaTeX, sem corrigir nem completar. A correção recebe também as fotos e, se a transcrição divergir da foto, vale a foto. As fotos ficam no armazenamento do artefato e aparecem no resultado.
+- **Correção passo a passo.** O pedido de correção agora manda conferir cada passo de resoluções com contas ou demonstração, apontar no feedback o primeiro passo errado e refazer as contas antes de julgar.
+
+### Alterado
+- Transcrição de foto nas notas passa a escrever fórmulas em LaTeX.
+- Listas numeradas: uma lista depois de um parágrafo volta a contar do 1 (antes continuava a numeração da lista anterior).
 - **Integração com o Notion** (conector Notion da conta do Claude; ferramentas `notion-search`, `notion-fetch`, `notion-create-pages`, `notion-update-page`):
   - **Importar:** botão "Importar do Notion" nas notas do assunto, na lista de notas e na biblioteca. Busca páginas pelo título ou conteúdo, mostra uma prévia já convertida para markdown (títulos viram negrito, tabelas viram listas, bases de dados e arquivos viram uma menção) e importa como nota ligada ao assunto ou item que você escolher; o praxis sugere o vínculo pelo nome. Importar de novo a mesma página atualiza a nota existente.
   - **Atualizar do Notion:** no menu de uma nota importada, troca o texto pela versão atual da página (com confirmação).
