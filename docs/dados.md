@@ -148,6 +148,7 @@ Explicações da sessão "Entender um conceito".
 | thread | array (máx. 12) | `{q, a}`: aprofundamentos (mais simples, técnico, outro exemplo, por quê, perguntas) |
 | links | array | `{item, subject}`: onde o conceito foi guardado |
 | notion | objeto? | `{id, url, title, synced, dir: out}`: página criada no Notion por "Enviar para o Notion" |
+| fb | objeto? | `{tags, text, at}`: feedback do aluno sobre a explicação (tags: claro, longa, curta, tecnica, raso, exok, exfalta, anok, anruim, diag) |
 | revisit, interval | YYYY-MM-DD?, dias | só para conceitos avulsos: quando volta em Hoje; nota 4+ multiplica o intervalo por 2,5 (mínimo 3), senão volta em 1 dia |
 | created, updated | ISO | |
 
@@ -183,6 +184,14 @@ Perfil global do aluno para os projetos integradores.
 | limits | string | limitações e contexto (tempo, máquina, custo) |
 | diag | objeto | `{text, date}`: última leitura da IA sobre o mapa de habilidades |
 | lang | `pt` \| `en` | idioma da interface e da IA (também em `localStorage` na chave `praxis-lang`) |
+
+### `settings/explain`
+Preferências de explicação do Entender.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| log | array | últimos 40 feedbacks `{cid, tags, text, at}` (um por conceito; editar substitui). Os 20 mais recentes, com peso 0,85^idade, viram as diretrizes enviadas à IA |
+| manual | string | preferências escritas pelo aluno, enviadas em toda explicação |
 
 ### `settings/integrations`
 Preferências das integrações.
