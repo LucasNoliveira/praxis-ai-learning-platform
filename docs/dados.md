@@ -148,6 +148,8 @@ Explicações da sessão "Entender um conceito".
 | thread | array (máx. 12) | `{q, a}`: aprofundamentos (mais simples, técnico, outro exemplo, por quê, perguntas) |
 | links | array | `{item, subject}`: onde o conceito foi guardado |
 | notion | objeto? | `{id, url, title, synced, dir: out}`: página criada no Notion por "Enviar para o Notion" |
+| guided | objeto? | só em conceitos criados na sessão guiada: `{v, tipo, porque, porque_resposta, passos[{md, pausa, pausa_resposta}], contraste, equivocos[{parece, por_que_parece, na_real}], perguntas[{tipo, pergunta, resposta_modelo, criterios[]}]}`; tipo `comparacao` \| `processo` \| `mecanismo` \| `definicao`; perguntas são 3 (explicar, aplicar, borda). `exp` e `check` continuam preenchidos para o formato clássico |
+| session | objeto? | progresso da sessão guiada: `{step, why: {answer, at}, conf (1–5), answers[{answer, grade, feedback, faltou[], lacuna, at}], summary, apply: {text, due, status?, snooze?}}`; apply.status `used` \| `dropped`; snooze conta os adiamentos; a nota de cada resposta também vai para `grade` |
 | fb | objeto? | `{tags, text, at}`: feedback do aluno sobre a explicação (tags: claro, longa, curta, tecnica, raso, exok, exfalta, anok, anruim, diag) |
 | revisit, interval | YYYY-MM-DD?, dias | só para conceitos avulsos: quando volta em Hoje; nota 4+ multiplica o intervalo por 2,5 (mínimo 3), senão volta em 1 dia |
 | created, updated | ISO | |
