@@ -138,6 +138,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Criar assunto por objetivo usa a mesma rotina do assistente.
 
 ### Corrigido
+- Botões de "Ainda falta entender" no Entender: textos longos agora quebram linha dentro do botão em vez de vazar pela borda.
+- Hoje, no celular: o botão "Abrir" de "Projetos em andamento" não é mais espremido pelo texto ao lado.
 - Voltar para "Entender" depois de abrir um conceito mostrava o formulário preenchido com a pergunta anterior.
 - O item ativo da navegação principal não ficava destacado: o atributo `aria-current` era criado sem o valor `page` que o estilo espera.
 - Menus "···" em telas menores: o menu do assunto abria para fora da tela (à esquerda) em larguras até 1024 px; o menu da pasta no fim da página ficava cortado embaixo ou atrás do botão "Exercício em andamento"; o menu do exercício ficava atrás do rodapé. Agora o menu escolhe o lado e abre para cima quando falta espaço, com rolagem própria; no celular (até 640 px) vira uma folha que sobe de baixo, com fundo escurecido e itens de 48 px. Também ganharam navegação por setas, Home/End, Esc devolvendo o foco e foco visível.
