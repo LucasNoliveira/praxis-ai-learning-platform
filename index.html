@@ -215,6 +215,26 @@ details.menu[open]>summary{background:var(--soft)}
 .hchip .cnt{font-size:11px;opacity:.7}
 @media(max-width:900px){.side .nav a[data-r=notas]{display:none}}
 #npModal .nph{padding-right:38px}
+@media (min-width:901px){
+ #top.side .nav,#top.side .sideh,#top.side .sidef,#top.side .brand{flex:none}
+ #top.side .sidesubs{flex:1 1 0;min-height:132px;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:2px 6px;scrollbar-width:thin}
+ #top.side .sidesubs.st{box-shadow:inset 0 10px 8px -10px rgba(0,0,0,.28)}
+ #top.side .sidesubs.sb{box-shadow:inset 0 -10px 8px -10px rgba(0,0,0,.28)}
+ #top.side .sidesubs.st.sb{box-shadow:inset 0 10px 8px -10px rgba(0,0,0,.28),inset 0 -10px 8px -10px rgba(0,0,0,.28)}
+ #top.side .sidefoot{flex:none}
+ html.side-c #top.side .sidef{display:none}
+ html:not(.side-c) #top.side .sidefoot{grid-template-columns:auto 1fr;gap:8px 6px;padding-top:10px}
+ html:not(.side-c) #top.side .sidefoot .live{grid-column:1/-1}
+ html:not(.side-c) #top.side .sidefoot .langsel button{padding:0 9px}
+ html:not(.side-c) #top.side .sideh{padding-top:12px}
+}
+.sidef{display:flex;align-items:center;gap:6px;margin:2px 0 6px;padding:0 10px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mut)}
+.sidef[hidden]{display:none}
+.sidef:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.sidef input,.sidef input:focus,.sidef input:focus-visible{border:0!important;background:transparent!important;padding:0;min-height:34px;font-size:13px;width:100%;box-shadow:none!important;outline:none!important;color:var(--ink)}
+.sidesubs.filtering .sgrip{display:none}
+.sidesubs .sfnone{margin:6px 10px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.sidef{display:none!important}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.live i,.live i::after{animation:none}}
 .gupc{display:grid;gap:8px;justify-items:start}.gupc p{margin:0}
 /* tela cheia para diagramas, gráficos e imagens */
@@ -1136,6 +1156,7 @@ Object.assign(EN,{'Abrir em tela cheia':'Open full screen','Diminuir zoom':'Zoom
 Object.assign(EN,{'Não consegui montar a sessão guiada deste conceito.':"I couldn't build the guided session for this concept.",'Enquanto isso, a explicação salva está logo abaixo.':'Meanwhile, the saved explanation is right below.','Tentar de novo':'Try again','Preparando a sessão guiada deste conceito…':'Preparing the guided session for this concept…','Este conceito é de antes da sessão guiada. A IA está reorganizando a explicação que você já tem em passos; suas tentativas e notas continuam aqui.':'This concept is from before the guided session. The AI is reorganizing the explanation you already have into steps; your attempts and notes stay here.','A IA não devolveu a sessão.':"The AI didn't return the session."});
 Object.assign(EN,{'Seções do Entender':'Understand sections','Meus conceitos':'My concepts','Nenhum conceito ainda':'No concepts yet','Cada conceito que você estudar no Entender fica guardado aqui, com a nota da checagem e quando rever.':'Every concept you study in Understand is kept here, with your check score and when to review it.','Tudo o que você anotou: sobre itens dos assuntos, conceitos do Entender, exercícios ou solto. O botão Anotar, em qualquer tela, cria uma nota ligada ao que você está vendo.':'Everything you wrote down: about subject items, Understand concepts, exercises, or on its own. The Note button, on any screen, creates a note tied to what you are looking at.','Nenhuma nota ainda':'No notes yet','Buscar nas suas notas':'Search your notes','Ligadas a':'Linked to','Todas':'All','Exercícios':'Exercises','Soltas':'Loose','Ver meus conceitos':'See my concepts'});
 Object.assign(EN,{'Todas as notas':'All notes','Abrir em Notas':'Open in Notes'});
+Object.assign(EN,{'Filtrar assuntos e pastas':'Filter subjects and folders','Nenhum assunto ou pasta com “':'No subject or folder matching “'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -1389,16 +1410,38 @@ function pgSubjects(){
   const loose=subsIn('');
   return head+newF+fSorted().map(f=>sec(f,subsIn(f.id))).join('')+(folders.length?(loose.length?sec(null,loose):''):'<div class="cards">'+loose.map(scardHTML).join('')+'</div>')+'</div>';
 }
+let sideQ='',sideLastR='';
+const SIDE_FMIN=12;
+function sideFilterBox(el){let b=document.getElementById('sideF');
+  if(!b){b=document.createElement('div');b.id='sideF';b.className='sidef';
+    b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sideFq" type="search" autocomplete="off" placeholder="'+TL('Filtrar assuntos e pastas')+'" aria-label="'+TL('Filtrar assuntos e pastas')+'" aria-controls="sideSubs">';
+    el.parentNode.insertBefore(b,el)}
+  b.hidden=subjects.length<SIDE_FMIN&&!sideQ;return b}
+function sideEdges(el){el=el||document.getElementById('sideSubs');if(!el)return;el.classList.toggle('st',el.scrollTop>2);el.classList.toggle('sb',el.scrollTop+el.clientHeight<el.scrollHeight-2)}
 function sideSubs(r){
   const el=document.getElementById('sideSubs');if(!el)return;
+  sideFilterBox(el);const q=nrm(sideQ.trim()),hit=x=>nrm(String(x?.name||'')).includes(q);
   const row=s=>{const d=dueOf(s.id).length;return '<a href="#a-'+esc(s.id)+'" draggable="false" data-ssid="'+esc(s.id)+'" title="'+esc(s.name)+(d?' · '+d+TL(' para revisar'):'')+'"'+(r==='a-'+s.id?' aria-current="page"':'')+'>'+sdot(s.id)+'<span class="nm">'+esc(s.name)+'</span>'+(d?'<span class="n">'+d+'</span>':'')+'<span class="sgrip" draggable="true" data-dsid="'+esc(s.id)+'" title="'+TL('Arrastar para mover')+'" aria-hidden="true"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"6\" r=\"1.7\"/><circle cx=\"15\" cy=\"6\" r=\"1.7\"/><circle cx=\"9\" cy=\"12\" r=\"1.7\"/><circle cx=\"15\" cy=\"12\" r=\"1.7\"/><circle cx=\"9\" cy=\"18\" r=\"1.7\"/><circle cx=\"15\" cy=\"18\" r=\"1.7\"/></svg></span></a>'};
-  const html=fSorted().map(f=>{const l=subsIn(f.id),here=l.some(s=>r==='a-'+s.id),open=!fColl.has(f.id)||here,d=l.reduce((a,s)=>a+dueOf(s.id).length,0);
+  const html=fSorted().map(f=>{const fm=q&&hit(f),l=q&&!fm?subsIn(f.id).filter(hit):subsIn(f.id);if(q&&!fm&&!l.length)return '';
+      const here=l.some(s=>r==='a-'+s.id),open=!!q||!fColl.has(f.id)||here,d=l.reduce((a,s)=>a+dueOf(s.id).length,0);
       if(fSideEdit===f.id)return '<div class="sfold open" data-sfid="'+esc(f.id)+'"><form class="sfren" id="sfRen" data-fid="'+esc(f.id)+'"><span class="fic" style="color:'+fCol(f)+'">'+fIco(f,16)+'</span><input id="sfrenIn" name="n" maxlength="60" value="'+esc(f.name)+'" aria-label="'+TL('Nome da nova pasta')+'" autocomplete="off"></form>'+(l.length?'<div class="sfl">'+l.map(row).join('')+'</div>':'')+'</div>';
       return '<div class="sfold'+(open?' open':'')+'" data-sfid="'+esc(f.id)+'"><button type="button" class="sfh" data-ftog="'+esc(f.id)+'" aria-expanded="'+open+'" title="'+esc(f.name)+'" aria-label="'+TL('Abrir ou fechar a pasta ')+esc(f.name)+'"><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="fic" style="color:'+fCol(f)+'">'+fIco(f,16)+'</span><span class="nm">'+esc(f.name)+'</span>'+(!open&&d?'<span class="n">'+d+'</span>':'')+'</button>'+(open&&l.length?'<div class="sfl">'+l.map(row).join('')+'</div>':'')+'</div>'}).join('')+
-    subsIn('').map(row).join('')+
+    (q?subsIn('').filter(hit):subsIn('')).map(row).join('')+
+    (q&&!subjects.some(hit)&&!folders.some(hit)?'<p class="sfnone">'+TL('Nenhum assunto ou pasta com “')+esc(sideQ.trim())+'”</p>':'')+
     TL('<a class="add" href="#novo" title="Novo assunto"')+(r==='novo'?' aria-current="page"':'')+TL('><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nm">Novo assunto</span></a>');
-  if(el.innerHTML!==html)el.innerHTML=html;
+  const st=el.scrollTop;el.classList.toggle('filtering',!!q);
+  if(el.innerHTML!==html){el.innerHTML=html;el.scrollTop=st}
+  if(r!==sideLastR){sideLastR=r;const a=el.querySelector('a[aria-current]');
+    if(a){const ar=a.getBoundingClientRect(),er=el.getBoundingClientRect();if(ar.top<er.top)el.scrollTop-=er.top-ar.top+8;else if(ar.bottom>er.bottom)el.scrollTop+=ar.bottom-er.bottom+8}}
+  requestAnimationFrame(()=>sideEdges(el));
 }
+document.addEventListener('input',e=>{if(e.target.id!=='sideFq')return;sideQ=e.target.value;sideSubs(route());const el=document.getElementById('sideSubs');if(el)el.scrollTop=0});
+document.addEventListener('keydown',e=>{if(e.target.id!=='sideFq')return;
+  if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';sideQ='';sideSubs(route())}
+  else if(e.key==='Enter'){const a=document.querySelector('#sideSubs a[data-ssid]');if(a){e.preventDefault();location.hash=a.getAttribute('href').slice(1)}}
+  else if(e.key==='ArrowDown'){const a=document.querySelector('#sideSubs a[data-ssid], #sideSubs .sfh');if(a){e.preventDefault();a.focus()}}},true);
+document.addEventListener('scroll',e=>{if(e.target?.id==='sideSubs')sideEdges(e.target)},true);
+window.addEventListener('resize',()=>sideEdges());
 document.addEventListener('click',async e=>{
   const t=e.target.closest?.('[data-ftog],[data-fnew],[data-fnewx],[data-fren],[data-frenx],[data-fdel],[data-fdelok],[data-fdelx],[data-fadd],[data-fmove],[data-fmovenew],[data-fgo]');if(!t)return;
   const d=t.dataset;
