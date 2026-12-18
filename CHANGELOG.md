@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Alterado
+- A bolinha de "Exercício em andamento" agora pulsa, para chamar atenção de que há um exercício aberto. Quem pediu menos movimento no sistema vê a bolinha parada.
+
 ## [1.2.0] - 2026-12-18
 
 ### Adicionado
