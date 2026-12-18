@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Alterado
+- **Notas ganharam área própria.** "Notas" agora é um item da barra lateral, com busca, filtro por assunto e por onde a nota está ligada (assuntos, conceitos, exercícios ou soltas), Nova nota e Importar do Notion. No celular, a barra de baixo continua com 6 itens; as notas ficam a um toque pelo botão Anotar ("Todas as notas").
+- **Entender com abas.** "Novo conceito" (formulário) e "Meus conceitos" (a lista com busca e filtros, que antes era a Biblioteca no pé da página). "Para rever hoje" aparece nas duas. A Biblioteca deixou de existir: conceitos ficam no Entender e notas em Notas.
+- O assistente pode abrir Notas e Meus conceitos.
 - A bolinha de "Exercício em andamento" agora pulsa, para chamar atenção de que há um exercício aberto. Quem pediu menos movimento no sistema vê a bolinha parada.
 
 ## [1.2.0] - 2026-12-18
