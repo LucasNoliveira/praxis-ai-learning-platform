@@ -5,8 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Alterado
+- Os botões do Notion (Importar do Notion, Enviar e Atualizar no Notion) usam o logotipo do Notion, que acompanha o tema claro ou escuro.
 - **Barra lateral aguenta muitos assuntos.** No computador, só a lista de assuntos e pastas rola: o menu principal fica fixo em cima e "Exercício em andamento", idioma e tema ficam fixos embaixo (idioma e tema agora dividem uma linha). Sombras em cima e embaixo indicam quando há mais itens. Ao abrir um assunto que está fora da área visível, a lista rola até ele.
-- **Filtro de assuntos e pastas** no topo da lista, a partir de 12 assuntos. Busca pelo nome do assunto ou da pasta: se a pasta bate, mostra todos os assuntos dela; se só alguns assuntos batem, mostra a pasta aberta só com eles, mesmo que ela esteja fechada. Enter abre o primeiro resultado, Esc limpa. Arrastar para reordenar fica desligado enquanto filtra.
+- **Filtro de assuntos e pastas** sempre visível no topo da lista. Busca pelo nome do assunto ou da pasta: se a pasta bate, mostra todos os assuntos dela; se só alguns assuntos batem, mostra a pasta aberta só com eles, mesmo que ela esteja fechada. Enter abre o primeiro resultado, Esc limpa. Arrastar para reordenar fica desligado enquanto filtra.
 - **Notas ganharam área própria.** "Notas" agora é um item da barra lateral, com busca, filtro por assunto e por onde a nota está ligada (assuntos, conceitos, exercícios ou soltas), Nova nota e Importar do Notion. No celular, a barra de baixo continua com 6 itens; as notas ficam a um toque pelo botão Anotar ("Todas as notas").
 - **Entender com abas.** "Novo conceito" (formulário) e "Meus conceitos" (a lista com busca e filtros, que antes era a Biblioteca no pé da página). "Para rever hoje" aparece nas duas. A Biblioteca deixou de existir: conceitos ficam no Entender e notas em Notas.
 - O assistente pode abrir Notas e Meus conceitos.

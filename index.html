@@ -1411,12 +1411,12 @@ function pgSubjects(){
   return head+newF+fSorted().map(f=>sec(f,subsIn(f.id))).join('')+(folders.length?(loose.length?sec(null,loose):''):'<div class="cards">'+loose.map(scardHTML).join('')+'</div>')+'</div>';
 }
 let sideQ='',sideLastR='';
-const SIDE_FMIN=12;
+const SIDE_FMIN=0;
 function sideFilterBox(el){let b=document.getElementById('sideF');
   if(!b){b=document.createElement('div');b.id='sideF';b.className='sidef';
     b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sideFq" type="search" autocomplete="off" placeholder="'+TL('Filtrar assuntos e pastas')+'" aria-label="'+TL('Filtrar assuntos e pastas')+'" aria-controls="sideSubs">';
     el.parentNode.insertBefore(b,el)}
-  b.hidden=subjects.length<SIDE_FMIN&&!sideQ;return b}
+  b.hidden=false;return b}
 function sideEdges(el){el=el||document.getElementById('sideSubs');if(!el)return;el.classList.toggle('st',el.scrollTop>2);el.classList.toggle('sb',el.scrollTop+el.clientHeight<el.scrollHeight-2)}
 function sideSubs(r){
   const el=document.getElementById('sideSubs');if(!el)return;
@@ -2400,7 +2400,7 @@ function conceptMdOut(c){const x=c.exp||{};const sec=(h,b)=>b&&String(b).trim()?
   return (c.question?'> '+String(c.question).replace(/\n/g,' ')+'\n\n':'')+sec(TL('Núcleo'),x.core)+sec(TL('Ponte com o que você já sabe'),x.bridge)+sec(TL('Analogia'),x.analogy)+sec(TL('Exemplo'),x.example)+
     ((x.pitfalls||[]).length?'## '+TL('Armadilhas')+'\n\n'+x.pitfalls.map(p=>'- '+p).join('\n')+'\n\n':'')+(x.diagram?'## '+TL('Diagrama')+'\n\n```mermaid\n'+x.diagram+'\n```\n\n':'')+
     notesForConcept(c).map(n=>'## '+TL('Minha nota')+'\n\n'+noteMdOut(n)+'\n\n').join('')}
-const NT_ICO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v8l6-8v8"/></svg>';
+const NT_ICO='<svg class="ntico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>';
 function ntImportBtn(ctx){return ntState==='off'||!mcp?'':'<button type="button" class="sm ghost ntimp" data-ntimp=\''+esc(JSON.stringify(ctx||{}))+'\'>'+NT_ICO+'<span>'+TL('Importar do Notion')+'</span></button>'}
 
 /* modal das integrações */
