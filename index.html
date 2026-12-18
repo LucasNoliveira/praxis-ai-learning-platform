@@ -205,6 +205,26 @@ details.menu[open]>summary{background:var(--soft)}
 .eroute.done p{margin:4px 0}
 @media (max-width:640px){.erow,.eman{grid-template-columns:1fr}.eopt{flex-direction:column;align-items:stretch}.eexp{padding:16px}.hent{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* tela cheia para diagramas, gráficos e imagens */
+.zvt{position:relative}
+.dgm.zvt,.plot.zvt,.nimg img.zvt,.eimg img.zvt{cursor:zoom-in}
+.zvb{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink,inherit);opacity:0;transition:opacity .15s;z-index:2;cursor:pointer}
+.zvb svg{width:16px;height:16px}
+.zvt:hover>.zvb,.zvw:hover>.zvb,.zvb:focus-visible{opacity:1}
+@media (hover:none){.zvb{opacity:.85}}
+.zvw{position:relative;display:inline-block;max-width:100%}
+#zv{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column}
+#zv .zvbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+#zv .zvbar .zvt1{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zv .zvbar button{min-width:40px;min-height:40px;padding:0 10px}
+#zv .zvpct{min-width:56px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut)}
+#zv .zvst{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+#zv .zvst.drag{cursor:grabbing}
+#zv .zvc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#zv .zvc>svg,#zv .zvc>img,#zv .zvc>.plot>svg{display:block;max-width:none!important;max-height:none!important}
+#zv .zvc>.plot{border-radius:12px}
+#zv .zvhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;pointer-events:none}
+@media (max-width:640px){#zv .zvhint{display:none}#zv .zvbar .zvfit{display:none}}
 </style>
 </head>
 <body>
@@ -1100,6 +1120,7 @@ Object.assign(EN,{"Foto da resolução": "Photo of your work", "Resolveu no pape
 Object.assign(EN,{"função desativada": "function disabled", "não consegui ler a sua lista": "couldn't read your list", "resposta final vazia": "empty final answer", "não consegui ler: ": "couldn't read: ", "Não consegui carregar o desenhista de gráficos.": "Couldn't load the graph renderer.", "nenhuma função no formato f(x) = ...": "no function in the form f(x) = ...", "Gráfico de ": "Graph of ", ", x de ": ", x from ", " até ": " to ", "Gráfico com erro: ": "Graph error: ", "Resposta final": "Final answer", "vários valores: separe com ;": "several values: separate with ;", "expressão em ": "expression in ", "número ou expressão exata": "number or exact expression", "ex.: 2/3, 2*sqrt(2), x^2 + 1, -3; 2": "e.g. 2/3, 2*sqrt(2), x^2 + 1, -3; 2", "Conferida por cálculo na correção. Use * para multiplicar, ^ para potência, sqrt() para raiz, pi.": "Checked by calculation when graded. Use * to multiply, ^ for powers, sqrt() for roots, pi.", "não entendi a expressão": "couldn't parse the expression", "confere com a referência": "matches the reference", "não confere": "doesn't match", "referência: ": "reference: ", "não deu para conferir automaticamente": "couldn't check automatically", "Conferido por cálculo, não pela IA.": "Checked by calculation, not by the AI.", "Resposta final: ": "Final answer: ", "não consegui carregar o conferidor": "couldn't load the checker", "Assunto de exatas: problemas para resolver no papel, com a resposta final conferida por cálculo": "Math/science subject: problems to solve on paper, with the final answer checked by calculation", "exatas": "math/science", "problema: resolva no papel": "problem: solve it on paper"});
 Object.assign(EN,{"Ficou claro": "It was clear", "Longa demais": "Too long", "Curta demais": "Too short", "Técnica demais": "Too technical", "Superficial": "Too shallow", "O exemplo ajudou": "The example helped", "Faltou exemplo prático": "Needed a practical example", "A analogia ajudou": "The analogy helped", "A analogia confundiu": "The analogy was confusing", "Queria um diagrama": "Wanted a diagram", "Prefere explicações mais curtas e diretas: núcleo enxuto, só o essencial, sem repetir a mesma ideia.": "Prefers shorter, more direct explanations: lean core, only the essentials.", "Prefere explicações mais completas, com mais contexto e detalhe em cada parte.": "Prefers fuller explanations with more context and detail.", "Prefere linguagem mais simples: menos jargão, defina cada termo técnico na primeira vez.": "Prefers simpler language: less jargon, define each technical term the first time.", "Prefere mais profundidade técnica: como funciona por dentro, termos precisos e casos de borda.": "Prefers more technical depth: internals, precise terms and edge cases.", "Exemplos concretos resolvidos passo a passo ajudam muito: sempre inclua um e capriche nele.": "Concrete step-by-step worked examples help a lot: always include a good one.", "Analogias ajudam este aluno: mantenha uma boa analogia.": "Analogies help: keep a good one.", "Analogias costumam confundir este aluno: use só se for muito fiel ao mecanismo e curta; prefira o exemplo concreto.": "Analogies tend to confuse: use only short, faithful ones; prefer the concrete example.", "Gosta de diagramas: inclua um quando houver fluxo, etapas ou estrutura.": "Likes diagrams: include one when there's a flow, steps or structure.", "Seu feedback:": "Your feedback:", "As próximas explicações já levam isso em conta.": "Future explanations take this into account.", "Refazer esta explicação com esse feedback": "Redo this explanation with this feedback", "Editar": "Edit", "Como foi essa explicação?": "How was this explanation?", "Opcional. Seus feedbacks ajustam as próximas explicações.": "Optional. Your feedback adjusts future explanations.", "Algo mais? Ex.: prefiro exemplos em Python; a parte do meio ficou confusa.": "Anything else? E.g.: I prefer examples in Python; the middle part was confusing.", "Comentário sobre a explicação (opcional)": "Comment on the explanation (optional)", "Enviar feedback": "Send feedback", "Cancelar": "Cancel", "Não consegui salvar o feedback. Tente de novo.": "Couldn't save the feedback. Try again.", "Refeita com o seu feedback": "Redone with your feedback", "Seu estilo de explicação": "Your explanation style", "feedback": "feedback", "feedbacks": "feedback entries", "ainda sem feedbacks": "no feedback yet", "O que vai junto em toda explicação nova, aprendido com os seus feedbacks (os mais recentes pesam mais).": "What goes into every new explanation, learned from your feedback (recent feedback counts more).", "Seus comentários recentes: ": "Your recent comments: ", "Ainda não há preferências aprendidas. Dê feedback no fim de uma explicação.": "No learned preferences yet. Give feedback at the end of an explanation.", "Suas preferências (opcional)": "Your preferences (optional)", "Ex.: comece sempre por um exemplo; uso Python no dia a dia; explique como se eu fosse iniciante.": "E.g.: always start with an example; I use Python daily; explain as if I'm a beginner.", "Salvar": "Save", "Confirmar: apagar os feedbacks": "Confirm: delete feedback", "Apagar feedbacks": "Delete feedback"});
 Object.assign(EN,{"Formato do Entender": "Understand format", "Formato:": "Format:", "Sessão guiada": "Guided session", "nova": "new", "Clássica": "Classic", "Tentar": "Try", "Ideia central": "Core idea", "Por quê?": "Why?", "Exemplo": "Example", "Checagem": "Check", "Fechamento": "Wrap-up", "explicar": "explain", "aplicar num caso novo": "apply to a new case", "caso de borda": "edge case", "quase nada": "barely", "pouco": "a little", "o básico": "the basics", "bem": "well", "explico para alguém": "could teach it", "Comparando lado a lado": "Side by side", "Se uma etapa falha ou muda de ordem": "If a step fails or changes order", "Onde isso não se aplica": "Where this doesn't apply", "Exemplo e não-exemplo": "Example and non-example", "Contraste": "Contrast", "Etapas da sessão": "Session steps", "Sobre sua tentativa": "About your attempt", "A ideia central": "The core idea", "Ligando ao que você já sabe": "Connecting to what you know", "Analogia": "Analogy", "Continuar": "Continue", "Uma linha, do seu jeito. Sem nota: é para você mesmo amarrar a ideia.": "One line, your way. Not graded: it's for you to tie the idea together.", "Você": "You", "(pulou)": "(skipped)", "Uma boa resposta": "A good answer", "Porque…": "Because…", "Ver uma boa resposta": "See a good answer", "Pular": "Skip", "Exemplo resolvido": "Worked example", "Antes de seguir: ": "Before you go on: ", "Pense uns segundos e depois veja.": "Think for a few seconds, then look.", "Ver a resposta": "See the answer", "Próximo passo": "Next step", "Ideias que parecem certas": "Ideas that seem right", "Parece que ": "It seems that ", "Soa certo porque ": "It sounds right because ", "Na real: ": "Actually: ", "Armadilhas comuns": "Common pitfalls", "Ir para a checagem": "Go to the check", "pergunta": "question", "perguntas": "questions", ", uns ": ", about ", " minutos, sem consultar": " minutes, no peeking", "Pergunta ": "Question ", " de ": " of ", "Não sei": "I don't know", "Faltou mencionar: ": "Didn't mention: ", "Ponto a entender melhor: ": "Worth understanding better: ", "Explorar isso": "Explore this", "Resposta modelo": "Model answer", "Checagem sem consultar": "Closed-book check", ", uma ideia por vez. A explicação fica escondida até o fim; depois de cada resposta você vê a correção e uma resposta modelo.": ", one idea at a time. The explanation stays hidden until the end; after each answer you see the feedback and a model answer.", "Antes de começar: quanto você acha que entendeu?": "Before you start: how well do you think you understood it?", "Com suas palavras, em 1 a 3 frases.": "In your own words, 1 to 3 sentences.", "Corrigindo…": "Grading…", "Responder": "Answer", "Fechar a sessão": "Wrap up the session", "Escreva uma resposta ou toque em Não sei.": "Write an answer or tap I don't know.", "Tudo bem não saber. Leia a resposta modelo com calma: é aqui que a ideia entra.": "It's fine not to know. Read the model answer carefully: this is where the idea sinks in.", "Não consegui corrigir agora. Tente de novo.": "I couldn't grade it now. Try again.", "Não consegui escrever a sua versão agora.": "I couldn't write your version now.", "Você achou que entendia mais do que mostrou. É normal: explicar sem olhar revela o que a leitura esconde, e é isso que fixa.": "You thought you understood more than you showed. That's normal: explaining without looking reveals what reading hides, and that's what makes it stick.", "Você entendeu mais do que achava.": "You understood more than you thought.", "A sua impressão bateu com o resultado.": "Your impression matched the result.", "Fechando": "Wrapping up", "Você achou": "You thought", "Nas perguntas": "In the questions", "Sua versão": "Your version", "Escrita a partir das suas respostas, já corrigidas. Reler a sua versão fixa mais do que reler a explicação.": "Written from your own answers, corrected. Rereading your version sticks better than rereading the explanation.", "Escrevendo a sua versão…": "Writing your version…", "Escrever a sua versão": "Write your version", "Responda a checagem para ganhar a sua versão do conceito.": "Answer the check to get your own version of the concept.", "Na prática": "In practice", "Você marcou que usou.": "You marked that you used it.", "Você marcou que não vai usar.": "You marked that you won't use it.", "Em ": "On ", ", o Hoje pergunta se você usou.": ", Today will ask whether you used it.", "Onde você usaria isso no trabalho ou num projeto nesta semana? Opcional, uma linha.": "Where would you use this at work or in a project this week? Optional, one line.", "Ex.: revisar o pipeline de vendas pensando nos 5 estágios": "E.g.: review the sales pipeline with the 5 stages in mind", "Combinado": "Deal", "Ver tudo de uma vez (formato clássico)": "See it all at once (classic format)", "Usou no trabalho?": "Did you use it at work?", "Usei": "I used it", "Ainda não": "Not yet", "Não vou usar": "Won't use it", "Este conceito é de antes da sessão guiada, então abre no formato clássico.": "This concept predates the guided session, so it opens in the classic format.", "Ver na clássica": "See in classic", "Ver na sessão guiada": "See in guided session"});
+Object.assign(EN,{'Abrir em tela cheia':'Open full screen','Diminuir zoom':'Zoom out','Aumentar zoom':'Zoom in','Ajustar':'Fit','Fechar tela cheia':'Close full screen','Role ou pince para dar zoom · arraste para mover · Esc fecha':'Scroll or pinch to zoom · drag to move · Esc closes','Gráfico':'Chart','Diagrama':'Diagram','Imagem':'Image'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -4640,6 +4661,85 @@ document.addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 },true);
 
+/* ---------- tela cheia: diagramas, gráficos e imagens ---------- */
+const ZV={el:null,prev:null,s:1,x:0,y:0,w:0,h:0,pts:new Map(),pinch:null,drag:null,moved:false};
+const ZVICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+const ZVSEL='.dgm,.plot,.nimg img,.eimg img';
+function zvMark(root){if(!root||!root.querySelectorAll)return;
+  const l=[...(root.matches?.(ZVSEL)?[root]:[]),...root.querySelectorAll(ZVSEL)];
+  for(const t of l){if(t.classList.contains('zvt')||t.closest('#zv'))continue;
+    if(t.matches('.dgm,.plot')&&!t.querySelector('svg'))continue;
+    t.classList.add('zvt');
+    const b=document.createElement('button');b.type='button';b.className='zvb';b.setAttribute('data-zvopen','');b.setAttribute('aria-label',TL('Abrir em tela cheia'));b.title=TL('Abrir em tela cheia');b.innerHTML=ZVICO;
+    if(t.tagName==='IMG'){let w=t.parentElement;if(!w.classList.contains('zvw')){w=document.createElement('span');w.className='zvw';t.replaceWith(w);w.appendChild(t)}w.appendChild(b)}
+    else t.appendChild(b)}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&!n.closest?.('#zv'))zvMark(n.matches?.('svg,img')?n.parentElement:n)}).observe(document.body,{childList:true,subtree:true});
+function zvTarget(n){return n?.closest?.('.zvw')?.querySelector('img.zvt')||n?.closest?.('.zvt')}
+function zvOpen(t){if(!t)return;zvClose(true);
+  const isImg=t.tagName==='IMG';let node,title;
+  if(isImg){node=document.createElement('img');node.src=t.currentSrc||t.src;node.alt=t.alt||'';title=t.alt||TL('Imagem')}
+  else{const sv0=t.querySelector('svg'),isPlot=t.classList.contains('plot');title=isPlot?TL('Gráfico'):TL('Diagrama');
+    let sv=sv0,wrap=null;if(isPlot){wrap=t.cloneNode(true);wrap.querySelector('.zvb')?.remove();wrap.classList.remove('zvt');sv=sv0}
+    node=sv.cloneNode(true);
+    const r=sv.getBoundingClientRect();let vb=sv.viewBox?.baseVal;
+    const w=vb&&vb.width?vb.width:r.width,h=vb&&vb.height?vb.height:r.height;
+    node.removeAttribute('style');node.setAttribute('width',w);node.setAttribute('height',h);node.style.width=w+'px';node.style.height=h+'px';
+    // ids únicos para não brigar com o original (marcadores de seta, estilos do mermaid)
+    const id=sv.id;if(id){const nid=id+'-zv';node.id=nid;const st=node.querySelectorAll('style');for(const x of st)x.textContent=x.textContent.split('#'+id).join('#'+nid)}
+    if(wrap){wrap.querySelector('svg').replaceWith(node);wrap.style.width=(w+20)+'px';node=wrap}}
+  const h1=document.querySelector('main h1,h1')?.textContent?.trim();if(h1&&!isImg)title+=' · '+h1;
+  const m=document.createElement('div');m.id='zv';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',title);
+  m.innerHTML='<div class="zvbar"><span class="zvt1">'+esc(title)+'</span>'+
+    '<button type="button" class="sm sec" data-zvz="-1" aria-label="'+TL('Diminuir zoom')+'">−</button><span class="zvpct" aria-live="polite"></span>'+
+    '<button type="button" class="sm sec" data-zvz="1" aria-label="'+TL('Aumentar zoom')+'">+</button>'+
+    '<button type="button" class="sm sec zvfit" data-zvfit>'+TL('Ajustar')+'</button>'+
+    '<button type="button" class="sm" data-zvx aria-label="'+TL('Fechar tela cheia')+'">×</button></div>'+
+    '<div class="zvst"><div class="zvc"></div><div class="zvhint">'+TL('Role ou pince para dar zoom · arraste para mover · Esc fecha')+'</div></div>';
+  m.querySelector('.zvc').appendChild(node);
+  ZV.prev=document.activeElement;ZV.el=m;document.body.appendChild(m);document.documentElement.style.overflow='hidden';
+  const go=()=>{const c=m.querySelector('.zvc');ZV.w=c.offsetWidth;ZV.h=c.offsetHeight;zvFit()};
+  if(isImg&&!node.complete)node.onload=go;else go();
+  setTimeout(()=>m.querySelector('.zvhint')?.remove(),3500);
+  m.querySelector('[data-zvx]').focus()}
+function zvClose(silent){const m=ZV.el;if(!m)return;m.remove();ZV.el=null;ZV.pts.clear();ZV.pinch=null;ZV.drag=null;document.documentElement.style.overflow='';if(!silent)try{ZV.prev?.focus?.({preventScroll:true})}catch(e){}}
+function zvApply(){const m=ZV.el;if(!m)return;m.querySelector('.zvc').style.transform='translate('+ZV.x+'px,'+ZV.y+'px) scale('+ZV.s+')';m.querySelector('.zvpct').textContent=Math.round(ZV.s*100)+'%'}
+function zvFit(){const st=ZV.el?.querySelector('.zvst');if(!st||!ZV.w)return;const W=st.clientWidth,H=st.clientHeight,pad=24;
+  ZV.s=Math.max(.05,Math.min((W-pad*2)/ZV.w,(H-pad*2)/ZV.h,ZV.el.querySelector('img')?1:4));ZV.x=(W-ZV.w*ZV.s)/2;ZV.y=(H-ZV.h*ZV.s)/2;zvApply()}
+function zvZoom(f,cx,cy){const st=ZV.el?.querySelector('.zvst');if(!st)return;if(cx==null){cx=st.clientWidth/2;cy=st.clientHeight/2}
+  const ns=Math.max(.05,Math.min(12,ZV.s*f));const k=ns/ZV.s;ZV.x=cx-(cx-ZV.x)*k;ZV.y=cy-(cy-ZV.y)*k;ZV.s=ns;zvApply()}
+function zvLocal(e){const r=ZV.el.querySelector('.zvst').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+document.addEventListener('click',e=>{
+  if(ZV.el){if(e.target.closest('[data-zvx]')){zvClose();return}
+    const z=e.target.closest('[data-zvz]');if(z){zvZoom(z.dataset.zvz==='1'?1.4:1/1.4);return}
+    if(e.target.closest('[data-zvfit]')){zvFit();return}return}
+  const b=e.target.closest('[data-zvopen]');if(b){e.preventDefault();e.stopPropagation();zvOpen(zvTarget(b));return}
+  if(e.target.closest('a,button,input,textarea,select,summary,label'))return;
+  if(window.getSelection&&String(window.getSelection()).length)return;
+  const t=e.target.closest('.zvt');if(t&&!t.closest('#zv')){e.preventDefault();zvOpen(t)}
+},true);
+document.addEventListener('keydown',e=>{if(!ZV.el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();zvClose();return}
+  if(e.key==='+'||e.key==='='){e.preventDefault();zvZoom(1.25);return}
+  if(e.key==='-'){e.preventDefault();zvZoom(1/1.25);return}
+  if(e.key==='0'){e.preventDefault();zvFit();return}
+  const mv={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(mv&&!e.target.closest('button')){e.preventDefault();ZV.x+=mv[0];ZV.y+=mv[1];zvApply();return}
+  if(e.key==='Tab'){const f=[...ZV.el.querySelectorAll('button')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!ZV.el.contains(document.activeElement)){e.preventDefault();a.focus()}}
+},true);
+document.addEventListener('wheel',e=>{if(!ZV.el||!e.target.closest('#zv .zvst'))return;e.preventDefault();const [x,y]=zvLocal(e);zvZoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),x,y)},{passive:false});
+document.addEventListener('pointerdown',e=>{const st=e.target.closest?.('#zv .zvst');if(!st)return;st.setPointerCapture?.(e.pointerId);ZV.pts.set(e.pointerId,zvLocal(e));
+  if(ZV.pts.size===2){const [a,b]=[...ZV.pts.values()];ZV.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:ZV.s};ZV.drag=null}
+  else{ZV.drag={x:e.clientX,y:e.clientY,ox:ZV.x,oy:ZV.y};ZV.moved=false;st.classList.add('drag')}});
+document.addEventListener('pointermove',e=>{if(!ZV.el||!ZV.pts.has(e.pointerId))return;ZV.pts.set(e.pointerId,zvLocal(e));
+  if(ZV.pinch&&ZV.pts.size===2){const [a,b]=[...ZV.pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ZV.pinch.d>0)zvZoom(ZV.pinch.s*d/ZV.pinch.d/ZV.s,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+  if(ZV.drag){const dx=e.clientX-ZV.drag.x,dy=e.clientY-ZV.drag.y;if(Math.abs(dx)+Math.abs(dy)>3)ZV.moved=true;ZV.x=ZV.drag.ox+dx;ZV.y=ZV.drag.oy+dy;zvApply()}});
+function zvUp(e){if(!ZV.pts.has(e.pointerId))return;ZV.pts.delete(e.pointerId);if(ZV.pts.size<2)ZV.pinch=null;
+  if(!ZV.pts.size){ZV.drag=null;ZV.el?.querySelector('.zvst')?.classList.remove('drag')}else{const [p]=[...ZV.pts.values()];const r=ZV.el.querySelector('.zvst').getBoundingClientRect();ZV.drag={x:p[0]+r.left,y:p[1]+r.top,ox:ZV.x,oy:ZV.y}}}
+document.addEventListener('pointerup',zvUp);document.addEventListener('pointercancel',zvUp);
+document.addEventListener('dblclick',e=>{if(!e.target.closest?.('#zv .zvst'))return;const [x,y]=zvLocal(e);const fit=ZV.s;zvZoom(2,x,y)});
+window.addEventListener('resize',()=>{if(ZV.el)zvFit()});
+window.addEventListener('hashchange',()=>{if(ZV.el)zvClose(true)});
+zvMark(document.body);
 
 i18nStatic();
 }</script>
