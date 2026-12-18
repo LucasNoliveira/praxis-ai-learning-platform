@@ -3,7 +3,7 @@
 | Ambiente | Slug do artefato | Link | Versão publicada |
 |---|---|---|---|
 | Produção | `230d1b97-6f2b-44e6-aead-053855330cfc` | https://claude.ai/artifact/5L3JnVe8ZFdALcyKaA9tyq | v1.1.0 |
-| Teste | `56658a29-9423-413d-be3a-a0aa89542f42` | https://claude.ai/artifact/BfnFqHnPvw67HcSrVC5kfB | v1.1.0 |
+| Teste | `56658a29-9423-413d-be3a-a0aa89542f42` | https://claude.ai/artifact/BfnFqHnPvw67HcSrVC5kfB | v1.2.0 |
 
 Capacidades declaradas (o teste já tem o `host:playground`; a produção ganha no lançamento da 1.2.0):
 

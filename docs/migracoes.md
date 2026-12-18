@@ -3,6 +3,7 @@
 Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como os dados antigos foram convertidos. Sempre faça um backup em `backups/` antes.
 
 ## 1.2.0: assistente e preferências
+- Conceitos ganharam `guided` (roteiro da sessão guiada) e `session` (progresso). Conceitos antigos são convertidos sob demanda: ao abrir, a IA gera `guided` a partir de `exp`; nada é apagado nem alterado.
 - Nova coleção `projects`.
 - Nova coleção `folders`; assuntos ganharam `folder` e `order`. Assuntos sem pasta continuam funcionando. Nada a converter.
 - `settings/profile` ganhou `lang` (idioma). Nada a converter.
