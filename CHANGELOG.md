@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- **Notas em páginas, como no Notion.** A página Notas ganhou duas abas: **Páginas** (nova, padrão) e **Lista** (a visualização de antes, sem mudanças).
+  - **Árvore de páginas** num painel à esquerda: páginas dentro de páginas, sem limite de níveis, setinha para abrir e fechar, "+" em cada página para criar uma dentro dela. **Favoritos** no topo. **Arrastar** uma página para dentro de outra (meio da linha) ou para antes/depois (bordas), ou para "primeiro nível"; "Mover para…" faz o mesmo pelo teclado.
+  - **Página aberta** com o caminho no topo (A / B / C), título grande e um editor que já mostra o texto formatado. Barra de botões: texto, títulos 1 a 3, negrito, itálico, riscado, código, lista, lista numerada, checklist (clique na caixinha para marcar), citação, bloco de código, divisor, link, imagem e subpágina (cria a página e põe o link no texto). Tab e Shift+Tab mudam o nível na lista. Salva sozinho enquanto você escreve.
+  - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, aparecem nela. Dá para arrastar de lá para qualquer página.
+  - No celular, a árvore aparece na página inicial de Notas e, com uma página aberta, pelo botão "Páginas"; a barra de formatação vira uma linha que rola para o lado.
+  - Colar texto de outro site mantém títulos, negrito, listas e links, e descarta cores e estilos. Colar ou arrastar uma imagem envia a imagem.
+  - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
+
 ### Alterado
 - Os botões do Notion (Importar do Notion, Enviar e Atualizar no Notion) usam o logotipo do Notion, que acompanha o tema claro ou escuro.
 - **Barra lateral aguenta muitos assuntos.** No computador, só a lista de assuntos e pastas rola: o menu principal fica fixo em cima e "Exercício em andamento", idioma e tema ficam fixos embaixo (idioma e tema agora dividem uma linha). Sombras em cima e embaixo indicam quando há mais itens. Ao abrir um assunto que está fora da área visível, a lista rola até ele.

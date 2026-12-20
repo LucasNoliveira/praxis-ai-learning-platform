@@ -159,10 +159,14 @@ Anotações do aluno.
 
 | Campo | Tipo | Notas |
 |---|---|---|
-| text | string | markdown, até 8.000 caracteres |
+| title | string? | título da página (aba Páginas); sem ele, a primeira linha do texto vira o título |
+| text | string | markdown, até 60.000 caracteres. Além do markdown comum, usa `- [ ]`/`- [x]` (checklist), `![](img:<asset>)` (imagem no meio do texto) e `[[pg:<id>]]` (link para subpágina), cada um numa linha |
+| parent | string? | página de cima: id de outra nota; `""` = primeiro nível; ausente ou `ninbox` = Caixa de entrada (página virtual, sem documento). Pai inexistente também cai na Caixa de entrada |
+| order | number? | posição entre as irmãs na árvore (na Caixa de entrada vale a data de criação, mais nova primeiro) |
+| fav | bool? | aparece em Favoritos |
 | subject, item, concept, exercise | string | vínculos (vazio = sem vínculo); `item` ligado faz a nota entrar nos prompts de gerar e corrigir exercícios desse item |
 | items | string[] | itens do exercício em que a nota foi escrita |
-| images | `{id}`[]? | até 8 imagens anexadas; `id` é o asset do artefato, exibido em `/_blob/<id>`. Nota pode ter só imagens (texto vazio) |
+| images | `{id}`[]? | imagens da nota (na aba Páginas, as que aparecem no texto); `id` é o asset do artefato, exibido em `/_blob/<id>`. Nota pode ter só imagens (texto vazio) |
 | notion | objeto? | `{id, url, title, synced, dir}`; `dir: in` = importada do Notion ("Atualizar do Notion" troca o texto); `dir: out` = enviada ao Notion ("Atualizar no Notion" substitui a página) |
 | review | objeto? | `{date, verdict: ok \| ajustar, points: [{tipo: certo \| impreciso \| faltou, texto}], stale?}`; `stale` = a nota (texto ou imagens) foi editada depois da revisão |
 | created, updated | ISO | |

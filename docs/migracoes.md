@@ -2,6 +2,9 @@
 
 Registre aqui toda mudança na estrutura do banco: o que mudou, por quê e como os dados antigos foram convertidos. Sempre faça um backup em `backups/` antes.
 
+## Não lançado: notas em páginas
+- Notas ganharam `title`, `parent`, `order` e `fav`. Notas antigas não têm `parent` e aparecem na Caixa de entrada; nada é convertido. O texto continua em markdown, então a aba Lista segue lendo as mesmas notas.
+
 ## 1.2.0: assistente e preferências
 - Conceitos ganharam `guided` (roteiro da sessão guiada) e `session` (progresso). Conceitos antigos são convertidos sob demanda: ao abrir, a IA gera `guided` a partir de `exp`; nada é apagado nem alterado.
 - Nova coleção `projects`.
