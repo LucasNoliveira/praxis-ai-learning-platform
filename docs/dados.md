@@ -164,6 +164,7 @@ Anotações do aluno.
 | parent | string? | página de cima: id de outra nota; `""` = primeiro nível; ausente ou `ninbox` = Caixa de entrada (página virtual, sem documento). Pai inexistente também cai na Caixa de entrada |
 | order | number? | posição entre as irmãs na árvore (na Caixa de entrada vale a data de criação, mais nova primeiro) |
 | fav | bool? | aparece em Favoritos |
+| icon | string? | ícone da página, no mesmo formato de `subjects.icon` (nome de ícone geral ou `si:<marca>`) |
 | subject, item, concept, exercise | string | vínculos (vazio = sem vínculo); `item` ligado faz a nota entrar nos prompts de gerar e corrigir exercícios desse item |
 | items | string[] | itens do exercício em que a nota foi escrita |
 | images | `{id}`[]? | imagens da nota (na aba Páginas, as que aparecem no texto); `id` é o asset do artefato, exibido em `/_blob/<id>`. Nota pode ter só imagens (texto vazio) |
