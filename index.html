@@ -324,6 +324,11 @@ body.pgdragging .pgroot{display:block}.pgroot.dropi{border-color:var(--acc);colo
 .pgfbox li[role=option] span{display:grid;min-width:0}.pgfbox li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pgfbox li small{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pgfbox li[aria-selected=true]{background:var(--accs)}
 .pgfnone{padding:12px}
+.pgff{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.pgff .hchips{display:flex;flex-wrap:wrap;gap:4px}.pgff select{min-height:32px;width:auto;font-size:13px;padding:0 8px}
+.pgfbox .pgfsn{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.pgfbox mark{background:light-dark(#fbf3db,#564328);color:inherit;border-radius:3px;padding:0 1px}
+.pgcmm .ntico{flex:none}
 .pgfindb{flex:none;display:inline-flex;align-items:center;gap:6px}
 .pginbar{margin:18px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:light-dark(#f7f7f5,var(--soft))}
 .pginbh{display:flex;align-items:center;gap:12px}.pginbh>.pgi{width:22px;height:22px;color:var(--mut);flex:none}.pginbh>div{flex:1;min-width:0}
@@ -2434,27 +2439,6 @@ async function gUpgrade(c){if(gUp[c.id]?.st==='busy')return;gUp[c.id]={st:'busy'
   catch(err){gUp[c.id]={st:'err',msg:String(err?.message||err).slice(0,160)}}
   if(route().slice(9)===c.id)render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gupr]');if(!b)return;const c=cpt(route().slice(9));if(!c)return;delete gUp[c.id];render()});
-/* ---------- página de Notas ---------- */
-let ntsQ='',ntsS='',ntsF='',ntsN=20;
-const ntsKind=n=>n.concept&&cpt(n.concept)?'cpt':n.exercise?'ex':n.item&&itm(n.item)?'item':n.subject&&subj(n.subject)?'subj':'loose';
-function ntsList(){const q=nrm(ntsQ.trim());
-  let l=notesSorted(notes.filter(n=>(!ntsF||(ntsF==='item'?['item','subj'].includes(ntsKind(n)):ntsKind(n)===ntsF))&&(!ntsS||n.subject===ntsS||itm(n.item)?.subject===ntsS||cpt(n.concept)?.subject===ntsS)&&(!q||nrm([n.text,itm(n.item)?.name,subj(n.subject)?.name,cpt(n.concept)?.title].join(' ')).includes(q))));
-  const total=l.length;l=l.slice(0,ntsN);
-  return '<p class="small mut ecount">'+plural(total,TL('nota'),TL('notas'))+'</p>'+notesList(l,{empty:TL('Nada com esses filtros.')})+(total>l.length?'<div class="hxmore"><button type="button" class="sec sm" data-ntsmore>'+TL('Mostrar mais')+' ('+(total-l.length)+')</button></div>':'')}
-function pgNotas(){
-  const cnt=k=>notes.filter(n=>k==='item'?['item','subj'].includes(ntsKind(n)):ntsKind(n)===k).length;
-  const chip=(v,l,n)=>(v&&!n&&ntsF!==v)?'':'<button type="button" class="hchip'+(ntsF===v?' on':'')+'" data-ntsf="'+v+'" aria-pressed="'+(ntsF===v?'true':'false')+'">'+l+(v?' <span class="cnt">'+n+'</span>':'')+'</button>';
-  const head='<div class="ph"><div><h1>'+TL('Notas')+'</h1><p class="mut">'+TL('Tudo o que você anotou: sobre itens dos assuntos, conceitos do Entender, exercícios ou solto. O botão Anotar, em qualquer tela, cria uma nota ligada ao que você está vendo.')+'</p></div><div class="nbtns">'+ntImportBtn({})+noteNewBtn({},TL('Nova nota'))+'</div></div>'+pgTabsHTML('lista');
-  if(!notes.length)return '<div class="page ntpg">'+head+'<section class="card empty"><h2>'+TL('Nenhuma nota ainda')+'</h2><p class="mut">'+TL('Escreva com suas palavras o que fez sentido. Reler a própria nota fixa mais do que reler a explicação.')+'</p></section></div>';
-  return '<div class="page ntpg">'+head+'<section class="card elist"><div class="htb elibtb"><div class="hsrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ntsq" type="search" value="'+esc(ntsQ)+'" placeholder="'+TL('Buscar nas suas notas')+'" aria-label="'+TL('Buscar nas suas notas')+'"></div>'+
-    (subjects.length>1?'<select id="ntss" aria-label="'+TL('Assunto')+'"><option value="">'+TL('Todos os assuntos')+'</option>'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+(ntsS===x.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+
-    '<div class="hchips" role="group" aria-label="'+TL('Ligadas a')+'">'+chip('',TL('Todas'))+chip('item',TL('Assuntos'),cnt('item'))+chip('cpt',TL('Conceitos'),cnt('cpt'))+chip('ex',TL('Exercícios'),cnt('ex'))+chip('loose',TL('Soltas'),cnt('loose'))+'</div></div><div id="ntslib">'+ntsList()+'</div></section></div>'}
-const ntsPaint=()=>{const b=document.getElementById('ntslib');if(b)b.innerHTML=ntsList()};
-document.addEventListener('input',e=>{if(e.target.id==='ntsq'){ntsQ=e.target.value;ntsN=20;ntsPaint()}});
-document.addEventListener('change',e=>{if(e.target.id==='ntss'){ntsS=e.target.value;ntsN=20;ntsPaint()}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ntsf],[data-ntsmore]');if(!b)return;
-  if(b.dataset.ntsmore!=null){ntsN+=20;ntsPaint();return}ntsF=b.dataset.ntsf;ntsN=20;render()});
-document.addEventListener('click',e=>{if(!e.target.closest?.('[data-npall]'))return;e.preventDefault();npClose();go('notas')});
 /* ================= Notas em páginas (estilo Notion) ================= */
 const PGINBOX='ninbox';
 const PG={open:new Set(),cur:'',dirty:false,saveT:0,del:'',moving:'',drag:'',focusTitle:false,treeOpen:false,link:null,ver:''};
@@ -2591,11 +2575,12 @@ function pgPageHTML(n){
     '<div class="pgtop">'+
       '<nav class="pgcrumb" id="pgCrumb" aria-label="'+TL('Caminho da página')+'">'+pgCrumbHTML(n,path)+'</nav><span class="pgst small mut" id="pgSt" role="status" aria-live="polite"></span>'+pgFindBtn()+
       (inbox?'':'<button type="button" class="ghost sm pgfav'+(n.fav?' on':'')+'" data-pgfav="'+esc(n.id)+'" aria-pressed="'+(n.fav?'true':'false')+'" aria-label="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'" title="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'">'+PGI_STAR+'</button>'+
-      '<details class="menu pgmenu"><summary aria-label="'+TL('Mais ações da página')+'">···</summary><div class="pop"><button data-pgmove="'+esc(n.id)+'">'+TL('Mover para…')+'</button><button data-nrev="'+esc(n.id)+'"'+(sample?'':' disabled')+'>'+TL('Revisar com IA')+'</button><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button>'+
+      '<details class="menu pgmenu"><summary aria-label="'+TL('Mais ações da página')+'">···</summary><div class="pop"><button data-pgmove="'+esc(n.id)+'">'+TL('Mover para…')+'</button>'+(subjects.length?'<button data-ntoitem="'+esc(n.id)+'">'+TL('Transformar em item do roadmap')+'</button>':'')+(ntState==='off'||!mcp?'':n.notion?.dir==='in'?'<button data-ntpull="'+esc(n.id)+'">'+(np.ntPull===n.id?TL('Confirmar: trocar o texto pelo do Notion'):TL('Atualizar do Notion'))+'</button>':'<button data-ntout="'+esc(n.id)+'">'+(n.notion?.dir==='out'?TL('Atualizar no Notion'):TL('Enviar para o Notion'))+'</button>')+'<button data-nrev="'+esc(n.id)+'"'+(sample?'':' disabled')+'>'+TL('Revisar com IA')+'</button><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button>'+
       '<button class="danger" data-pgdel="'+esc(n.id)+'">'+(PG.del===n.id?TL('Confirmar: apagar')+(nd?' ('+plural(nd+1,TL('página'),TL('páginas'))+')':''):TL('Apagar página'))+'</button></div></details>')+'</div>'+
     
     (inbox?'<h1 class="pgtitle pgtitle-s">'+PGI_IN+TL('Caixa de entrada')+'</h1><p class="mut pginh">'+TL('Tudo o que você anota pelo botão Anotar chega aqui. Para organizar, arraste a nota para cima de outra página, ou abra e use “Mover para…”.')+'</p>':
-      (ctxChips(ctx,false)?'<div class="nmeta pgctx">'+ctxChips(ctx,false)+'</div>':'')+
+      (ctxChips(ctx,false)||n.notion?'<div class="nmeta pgctx">'+ctxChips(ctx,false)+(n.notion?(n.notion.url?'<a class="nchip ntchip" href="'+esc(n.notion.url)+'" target="_blank" rel="noopener" title="'+esc(n.notion.title||'')+'">'+NT_ICO+(n.notion.dir==='out'?TL('enviada ao Notion'):TL('do Notion'))+' ↗</a>':'<span class="nchip ntchip">'+NT_ICO+TL('Notion')+'</span>'):'')+'</div>':'')+
+      (np.busy==='nt:'+n.id?'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Buscando a versão do Notion…')+'</p>':np.ntMsg?.id===n.id?'<p class="small msg'+(np.ntMsg.err?' err':' ok')+'" role="status">'+esc(np.ntMsg.t)+'</p>':'')+
       '<textarea id="pgTitle" class="pgtitle" rows="1" maxlength="200" placeholder="'+esc(TL('Sem título'))+'" aria-label="'+TL('Título da página')+'">'+esc(n.title||'')+'</textarea>'+
       pgToolbar()+'<div id="pgEd" class="pged" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="'+TL('Conteúdo da página')+'" data-ph="'+esc(TL('Escreva aqui. Use os botões acima para títulos, listas, checklist, imagens e subpáginas.'))+'">'+pgMdToHtml(n.text||'')+missing.map(x=>'<p><img src="/_blob/'+esc(x.id)+'" data-aid="'+esc(x.id)+'" alt=""></p>').join('')+'</div>'+
       (n.review&&!n.review.stale?'<div class="nrev"><p class="nrevh">'+(n.review.verdict==='ok'?TL('A IA conferiu: está correta'):TL('A IA sugere ajustar'))+'</p><ul>'+(n.review.points||[]).map(p=>'<li class="np-'+esc(p.tipo)+'"><b>'+esc({certo:TL('Certo'),impreciso:TL('Impreciso'),faltou:TL('Faltou')}[p.tipo]||'')+':</b> '+esc(p.texto)+'</li>').join('')+'</ul></div>':'')+
@@ -2615,7 +2600,7 @@ function pgHomeHTML(){const fav=pgFavs(),top=pgKids('').filter(n=>n.kind!=='inbo
   const bar='<div class="pgtop"><nav class="pgcrumb" id="pgCrumb" aria-label="'+TL('Caminho da página')+'">'+pgCrumbHTML(null)+'</nav><div class="nbtns">'+pgFindBtn()+ntImportBtn({})+'</div></div>';
   return '<div class="pghome">'+bar+pgInboxBar()+(fav.length?'<h2 class="pgh2">'+TL('Favoritos')+'</h2><ul class="pgcg">'+fav.map(pgBigCard).join('')+'</ul>':'')+'<h2 class="pgh2">'+TL('Páginas')+'</h2><ul class="pgcg">'+top.map(pgBigCard).join('')+pgNewCard('',TL('Nova página'))+'</ul></div>'}
 function pgMount(app){
-  const r=route();if(r==='notas/lista'){pgFlush();PG.cur='';document.body.classList.remove('pgwhite');app.innerHTML=pgNotas();return}
+  const r=route();if(r==='notas/lista'){location.replace('#notas');return}
   const id=r.startsWith('notas/')?r.slice(6):'',n=id?pgNote(id):null,w=app.querySelector('.pgwrap');
   if(w&&w.dataset.id===id&&(!n||w.querySelector('.pgv')?.dataset.id===n.id||!id)){
     if(n){const c=document.getElementById('pgCrumb');if(c&&!c.contains(document.activeElement))c.innerHTML=pgCrumbHTML(n,pgPath(n));const k=document.getElementById('pgKids');if(k&&!k.contains(document.activeElement))k.innerHTML=pgKidsHTML(n);const m=document.getElementById('pgMeta');if(m)m.innerHTML=pgMetaTxt(n);
@@ -2625,7 +2610,7 @@ function pgMount(app){
     else if(!id){const h=w.querySelector('.pghome');if(h&&!h.contains(document.activeElement))h.outerHTML=pgHomeHTML()}
     return}
   document.body.classList.add('pgwhite');const same=PG.cur===id;pgFlush();if(!same){PG.del='';PG.moving='';PG.link=null}PG.cur=id;PG.ver=n?.updated||'';
-  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div></div>'+pgTabsHTML('pg')+
+  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div></div>'+
     '<div class="pgwrap lay-cards" data-id="'+esc(id)+'">'+(id?(n?pgPageHTML(n):'<div class="card empty"><h2>'+TL('Página não encontrada')+'</h2><p class="mut">'+TL('Ela pode ter sido apagada.')+'</p><a href="#notas">'+TL('Voltar para as páginas')+'</a></div>'):pgHomeHTML())+'</div></div>';
   pgPost()}
 function pgPost(){
@@ -2820,6 +2805,7 @@ document.addEventListener('dragend',()=>{if(!PG.drag)return;PG.drag='';pgDropCle
 Object.assign(EN,{'nota na caixa de entrada':'note in the inbox','notas na caixa de entrada':'notes in the inbox','Chegaram pelo botão Anotar. Arraste cada uma para uma página, ou abra a caixa para organizar.':'They came from the Note button. Drag each one onto a page, or open the inbox to organize.','Organizar':'Organize'});
 Object.assign(EN,{'Opções de':'Options for','Opções':'Options','Renomear':'Rename','Duplicar':'Duplicate','Apagar':'Delete',' (cópia)':' (copy)','Novo nome':'New name'});
 Object.assign(EN,{'Cor do texto e do fundo':'Text and background color','Cores':'Colors','Cor do texto':'Text color','Cor de fundo':'Background color','Padrão':'Default','padrão':'default','Fundo':'Background','Cinza':'Gray','Marrom':'Brown','Laranja':'Orange','Amarelo':'Yellow','Verde':'Green','Azul':'Blue','Roxo':'Purple','Rosa':'Pink','Vermelho':'Red','Selecione o trecho que quer colorir.':'Select the text you want to color.'});
+Object.assign(EN,{'resultado':'result','resultados':'results','Nada encontrado com esses filtros.':'Nothing found with these filters.','Buscar no título e no texto das notas…':'Search note titles and text…'});
 window.addEventListener('hashchange',()=>{const r=route();if(!(r==='notas'||r.startsWith('notas/'))||r==='notas/lista')document.body.classList.remove('pgwhite')});
 /* menu do cartão: renomear, duplicar, mover, apagar */
 function pgMoveOpen(id){const n=noteOf(id);if(!n)return;pgCMClose();PG.moving=id;PG.mvPrev=document.activeElement;
@@ -2829,8 +2815,8 @@ function pgMoveClose(silent){const m=document.getElementById('pgMV');PG.moving='
 function pgCMClose(){const d=document.getElementById('pgCM');if(d){d.remove();document.querySelector('.pgcmb[aria-expanded="true"]')?.setAttribute('aria-expanded','false')}PG.cmdel=''}
 function pgCMOpen(btn){const id=btn.dataset.pgcm,was=btn.getAttribute('aria-expanded')==='true';pgCMClose();if(was)return;const n=noteOf(id);if(!n)return;
   const d=document.createElement('div');d.id='pgCM';d.className='pgcmm';d.setAttribute('role','menu');d.setAttribute('aria-label',TL('Opções de')+' '+pgTitle(n));
-  d.innerHTML=[['fav',n.fav?TL('Tirar dos favoritos'):TL('Favoritar'),'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"'+(n.fav?' fill="currentColor"':'')+'/>'],['rename',TL('Renomear'),'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'],['dup',TL('Duplicar'),'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'],['move',TL('Mover para…'),'<path d="M5 12h14M13 6l6 6-6 6"/>'],['del',TL('Apagar'),'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>']]
-    .map(([k,l,ic])=>'<button type="button" role="menuitem" data-pgca="'+k+'" data-id="'+esc(id)+'"'+(k==='del'?' class="danger"':'')+'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span></button>').join('');
+  d.innerHTML=[['fav',n.fav?TL('Tirar dos favoritos'):TL('Favoritar'),'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"'+(n.fav?' fill="currentColor"':'')+'/>'],['rename',TL('Renomear'),'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'],['dup',TL('Duplicar'),'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'],['move',TL('Mover para…'),'<path d="M5 12h14M13 6l6 6-6 6"/>'],...(subjects.length?[['item',TL('Transformar em item do roadmap'),'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>']]:[]),...(ntState==='off'||!mcp||n.notion?.dir==='in'?[]:[['notion',n.notion?.dir==='out'?TL('Atualizar no Notion'):TL('Enviar para o Notion'),'']]),['del',TL('Apagar'),'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>']]
+    .map(([k,l,ic])=>'<button type="button" role="menuitem" data-pgca="'+k+'" data-id="'+esc(id)+'"'+(k==='del'?' class="danger"':'')+'>'+(k==='notion'?NT_ICO:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg>')+'<span>'+l+'</span></button>').join('');
   document.body.appendChild(d);const b=btn.getBoundingClientRect();d.style.top=(b.bottom+window.scrollY+4)+'px';d.style.left=Math.max(8,Math.min(b.right+window.scrollX-d.offsetWidth,window.scrollX+window.innerWidth-d.offsetWidth-8))+'px';
   btn.setAttribute('aria-expanded','true');d.querySelector('button')?.focus()}
 function pgRename(id){const n=noteOf(id),li=document.querySelector('.pgc[data-pgdrop="'+CSS.escape(id)+'"]');if(!n||!li)return;
@@ -2851,6 +2837,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   const b=t.closest('[data-pgcm]');if(b){e.preventDefault();e.stopPropagation();pgCMOpen(b);return}
   const a=t.closest('#pgCM [data-pgca]');if(a){e.preventDefault();e.stopPropagation();const id=a.dataset.id,k=a.dataset.pgca;
     if(k==='del'){const nd=pgDesc(id).length;if(PG.cmdel!==id){PG.cmdel=id;a.querySelector('span').textContent=TL('Confirmar: apagar')+(nd?' ('+plural(nd+1,TL('página'),TL('páginas'))+')':'');a.classList.add('confirm');return}pgCMClose();pgDelete(id);return}
+    if(k==='item'||k==='notion'){pgCMClose();const x=document.createElement('button');x.type='button';x.hidden=true;if(k==='item')x.dataset.ntoitem=id;else x.dataset.ntout=id;document.body.appendChild(x);x.click();x.remove();return}
     pgCMClose();if(k==='fav'){const n=noteOf(id);if(n){n.fav=!n.fav;db.doc('notes/'+id).update({fav:n.fav}).catch(()=>{});pgRerender();setTimeout(()=>document.querySelector('.pgcg:last-of-type .pgc[data-pgdrop="'+CSS.escape(id)+'"] .pgcmb, .pgc[data-pgdrop="'+CSS.escape(id)+'"] .pgcmb')?.focus(),0)}return}
     if(k==='rename')pgRename(id);else if(k==='dup')pgDuplicate(id);else if(k==='move')pgMoveOpen(id);return}
   if(!t.closest('#pgCM'))pgCMClose();
@@ -2865,24 +2852,39 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Tab'&&document.getElementById('pgMV')){const f=[...document.querySelectorAll('#pgMV button:not([disabled])')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 window.addEventListener('hashchange',()=>{pgCMClose();pgMoveClose(true)});window.addEventListener('resize',pgCMClose);
 /* buscar página (Ctrl+P) */
-const PGF={q:'',i:0};
-function pgFindList(){const q=nrm(PGF.q.trim());let l=notes.filter(n=>!q||nrm(pgTitle(n)+' '+(n.title?'':String(n.text||'').slice(0,200))).includes(q));
-  l=q?l.sort((a,b)=>(nrm(pgTitle(a)).startsWith(q)?0:1)-(nrm(pgTitle(b)).startsWith(q)?0:1)):notesSorted(l);l=l.slice(0,30);if(!q)l=[PG_VINBOX,...l];
-  PGF.i=Math.max(0,Math.min(PGF.i,l.length-1));PGF.list=l;
-  return l.length?l.map((n,i)=>{const path=pgPath(n).map(pgTitle).join(' / ');return '<li role="option" id="pgfo'+i+'" aria-selected="'+(i===PGF.i?'true':'false')+'" data-pgfi="'+i+'">'+(n.kind==='inbox'?PGI_IN:PGI_DOC)+'<span><b>'+esc(pgTitle(n))+'</b>'+(path?'<small>'+esc(path)+'</small>':'')+'</span></li>'}).join(''):'<li class="mut small pgfnone">'+TL('Nenhuma página com esse nome.')+'</li>'}
-function pgFindOpen(){if(document.getElementById('pgFind'))return;PGF.q='';PGF.i=0;PGF.prev=document.activeElement;
-  const m=document.createElement('div');m.id='pgFind';m.className='pgfind';m.innerHTML='<div class="pgfbox" role="dialog" aria-modal="true" aria-label="'+TL('Buscar página')+'"><input id="pgFindIn" type="search" autocomplete="off" placeholder="'+TL('Buscar página pelo nome…')+'" role="combobox" aria-expanded="true" aria-controls="pgFindL" aria-activedescendant="pgfo0"><ul id="pgFindL" role="listbox" aria-label="'+TL('Páginas')+'">'+pgFindList()+'</ul></div>';
+const PGF={q:'',i:0,f:'',s:''};
+const pgKind=n=>n.concept&&cpt(n.concept)?'cpt':n.exercise?'ex':(n.item&&itm(n.item))||(n.subject&&subj(n.subject))?'item':'loose';
+const pgSubOf=n=>n.subject||itm(n.item)?.subject||cpt(n.concept)?.subject||'';
+const pgFlat=t=>String(t||'').replace(PG_CRE,'$3').replace(/!\[\]\(img:[^)]+\)|\[\[pg:[^\]]+\]\]/g,' ').replace(/\\([*_`~\[\]\\])/g,'$1').replace(/[*_`~#>]/g,'').replace(/\s+/g,' ').trim();
+function pgFindList(){const q=nrm(PGF.q.trim());
+  let l=notes.filter(n=>(!PGF.f||pgKind(n)===PGF.f)&&(!PGF.s||pgSubOf(n)===PGF.s));
+  const hit=n=>{if(!q)return {n,t:0};const ti=nrm(pgTitle(n)).indexOf(q);if(ti>=0)return {n,t:ti===0?3:2};const flat=pgFlat(n.text),k=nrm(flat).indexOf(q);return k>=0?{n,t:1,k,flat}:null};
+  let hs=l.map(hit).filter(Boolean);hs=q?hs.sort((a,b)=>b.t-a.t||String(b.n.updated||'').localeCompare(String(a.n.updated||''))):notesSorted(hs.map(h=>h.n)).map(n=>({n,t:0}));
+  const total=hs.length;hs=hs.slice(0,40);if(!q&&!PGF.f&&!PGF.s)hs=[{n:PG_VINBOX,t:0},...hs];
+  PGF.i=Math.max(0,Math.min(PGF.i,hs.length-1));PGF.list=hs.map(h=>h.n);
+  const cnt=document.getElementById('pgFindN');if(cnt)cnt.textContent=q||PGF.f||PGF.s?plural(total,TL('resultado'),TL('resultados')):'';
+  return hs.length?hs.map((h,i)=>{const n=h.n,path=pgPath(n).map(pgTitle).join(' / ');let sn='';
+    if(h.t===1){const a=Math.max(0,h.k-50),e=Math.min(h.flat.length,h.k+q.length+70);sn=(a?'…':'')+esc(h.flat.slice(a,h.k))+'<mark>'+esc(h.flat.slice(h.k,h.k+q.length))+'</mark>'+esc(h.flat.slice(h.k+q.length,e))+(e<h.flat.length?'…':'')}
+    return '<li role="option" id="pgfo'+i+'" aria-selected="'+(i===PGF.i?'true':'false')+'" data-pgfi="'+i+'">'+(n.kind==='inbox'?PGI_IN:PGI_DOC)+'<span><b>'+esc(pgTitle(n))+'</b>'+(path?'<small>'+esc(path)+'</small>':'')+(sn?'<em class="pgfsn">'+sn+'</em>':'')+'</span></li>'}).join(''):'<li class="mut small pgfnone">'+TL('Nada encontrado com esses filtros.')+'</li>'}
+function pgFindFilters(){const cnt=k=>notes.filter(n=>pgKind(n)===k).length;
+  const chip=(v,l)=>{const c=v?cnt(v):0;return v&&!c&&PGF.f!==v?'':'<button type="button" class="hchip'+(PGF.f===v?' on':'')+'" data-pgff="'+v+'" aria-pressed="'+(PGF.f===v?'true':'false')+'">'+l+(v?' <span class="cnt">'+c+'</span>':'')+'</button>'};
+  return '<div class="pgff"><div class="hchips" role="group" aria-label="'+TL('Ligadas a')+'">'+chip('',TL('Todas'))+chip('item',TL('Assuntos'))+chip('cpt',TL('Conceitos'))+chip('ex',TL('Exercícios'))+chip('loose',TL('Soltas'))+'</div>'+
+    (subjects.length>1?'<select id="pgFindS" aria-label="'+TL('Assunto')+'"><option value="">'+TL('Todos os assuntos')+'</option>'+subjects.map(x=>'<option value="'+esc(x.id)+'"'+(PGF.s===x.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+'<span class="small mut" id="pgFindN" aria-live="polite"></span></div>'}
+function pgFindOpen(){if(document.getElementById('pgFind'))return;PGF.q='';PGF.i=0;PGF.f='';PGF.s='';PGF.prev=document.activeElement;
+  const m=document.createElement('div');m.id='pgFind';m.className='pgfind';m.innerHTML='<div class="pgfbox" role="dialog" aria-modal="true" aria-label="'+TL('Buscar página')+'"><input id="pgFindIn" type="search" autocomplete="off" placeholder="'+TL('Buscar no título e no texto das notas…')+'" role="combobox" aria-expanded="true" aria-controls="pgFindL" aria-activedescendant="pgfo0">'+pgFindFilters()+'<ul id="pgFindL" role="listbox" aria-label="'+TL('Páginas')+'">'+pgFindList()+'</ul></div>';
   document.body.appendChild(m);document.getElementById('pgFindIn').focus()}
 function pgFindClose(go){const m=document.getElementById('pgFind');if(!m)return;const n=go!=null?PGF.list?.[go]:null;m.remove();if(n){pgFlush();location.hash='notas/'+n.id}else try{PGF.prev?.focus?.()}catch(e){}}
 const pgFindPaint=()=>{const l=document.getElementById('pgFindL'),i=document.getElementById('pgFindIn');if(l)l.innerHTML=pgFindList();if(i)i.setAttribute('aria-activedescendant','pgfo'+PGF.i);document.getElementById('pgfo'+PGF.i)?.scrollIntoView({block:'nearest'})};
 document.addEventListener('input',e=>{if(e.target.id==='pgFindIn'){PGF.q=e.target.value;PGF.i=0;pgFindPaint()}});
+document.addEventListener('change',e=>{if(e.target.id==='pgFindS'){PGF.s=e.target.value;PGF.i=0;pgFindPaint()}});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pgff]');if(!b)return;e.preventDefault();PGF.f=b.dataset.pgff;PGF.i=0;for(const x of document.querySelectorAll('#pgFind [data-pgff]')){const on=x.dataset.pgff===PGF.f;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')}pgFindPaint();document.getElementById('pgFindIn')?.focus()});
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'&&route().startsWith('notas')&&route()!=='notas/lista'){e.preventDefault();pgFindOpen();return}
   if(!document.getElementById('pgFind'))return;
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();pgFindClose();return}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=PGF.list?.length||0;if(n){PGF.i=(PGF.i+(e.key==='ArrowDown'?1:-1)+n)%n;pgFindPaint()}return}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.id==='pgFindIn'){e.preventDefault();const n=PGF.list?.length||0;if(n){PGF.i=(PGF.i+(e.key==='ArrowDown'?1:-1)+n)%n;pgFindPaint()}return}
   if(e.key==='Enter'&&e.target.id==='pgFindIn'){e.preventDefault();if(PGF.list?.length)pgFindClose(PGF.i);return}
-  if(e.key==='Tab'){e.preventDefault();document.getElementById('pgFindIn')?.focus()}},true);
+  if(e.key==='Tab'){const f=[...document.querySelectorAll('#pgFind input,#pgFind button,#pgFind select')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-pgfind]')){e.preventDefault();pgFindOpen();return}
   const m=document.getElementById('pgFind');if(!m)return;const o=e.target.closest('[data-pgfi]');if(o){pgFindClose(+o.dataset.pgfi);return}if(!e.target.closest('.pgfbox'))pgFindClose()});
 function pgEnt(){
