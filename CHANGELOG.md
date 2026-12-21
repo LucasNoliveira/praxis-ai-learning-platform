@@ -21,6 +21,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
 ### Alterado
+- O cartão Agenda, em Hoje, mostra o ícone do Google Agenda.
 - Os botões do Notion (Importar do Notion, Enviar e Atualizar no Notion) usam o logotipo do Notion, que acompanha o tema claro ou escuro.
 - **Barra lateral aguenta muitos assuntos.** No computador, só a lista de assuntos e pastas rola: o menu principal fica fixo em cima e "Exercício em andamento", idioma e tema ficam fixos embaixo (idioma e tema agora dividem uma linha). Sombras em cima e embaixo indicam quando há mais itens. Ao abrir um assunto que está fora da área visível, a lista rola até ele.
 - **Filtro de assuntos e pastas** sempre visível no topo da lista. Busca pelo nome do assunto ou da pasta: se a pasta bate, mostra todos os assuntos dela; se só alguns assuntos batem, mostra a pasta aberta só com eles, mesmo que ela esteja fechada. Enter abre o primeiro resultado, Esc limpa. Arrastar para reordenar fica desligado enquanto filtra.
