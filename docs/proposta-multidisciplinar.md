@@ -1,5 +1,7 @@
 # Proposta: praxis para qualquer área de estudo
 
+> **Descartada em 21/12/2026.** O praxis vai focar em programação e matemática; esta proposta fica só como registro e saiu do backlog.
+
 Investigação de 8 de dezembro de 2026. O objetivo é que a praxis sirva para história do Japão, biologia, japonês e uma base de conhecimento pessoal, não só para tecnologia.
 
 ---
