@@ -122,7 +122,9 @@ Ele mostra os passos ao vivo e tem botão Parar. Ações que mexem no progresso 
 ### Materiais recomendados
 A página busca no **Exa** (documentação oficial, artigos, vídeos, livros, cursos e prática) e a IA escolhe e explica cada material. Só entram links que vieram da busca. Sem o Exa, a IA dá sugestões sem link, marcadas como tal. Cada material pode ser salvo, marcado como visto ou descartado.
 
-### Entender um conceito
+### Conceitos (antes "Entender")
+No menu, a página se chama **Conceitos**; no código e no endereço continua `entender` (`#entender`, `ent*`, coleção `concepts`). Os botões usam o verbo: "+ Entender um conceito" e, no assistente, "Entender a fundo: …".
+
 Página `#entender`: abre na lista de conceitos ("Para rever hoje" no topo, depois busca e filtros), com o botão "+ Novo conceito" que leva ao formulário em `#entender/novo` (sem nenhum conceito ainda, `#entender` já mostra o formulário). `#entender/<id>` abre um conceito salvo; o antigo `#entender/conceitos` volta para `#entender`. O aluno traz uma dúvida de algo que leu, assistiu ou estudou, com trecho opcional. A IA (`sample.json`, nível default) devolve a explicação em camadas e uma pergunta de checagem; a página guarda tudo em `concepts`. Aprofundamentos usam `sample()` e ficam em `thread`. A checagem é corrigida de 0 a 5. Depois, uma segunda chamada recebe os assuntos e itens do aluno e propõe até 3 destinos (`item_existente`, `novo_item`, `novo_assunto`, `avulso`), validados contra o banco antes de aparecer; o aluno confirma cada um. Ligar a um item põe o item em "aprendendo" (se era novo) e registra o conceito em `items.concepts`. Conceitos avulsos têm `revisit` e aparecem na fila de Hoje no modo "responda de memória". O assistente abre a página com `open_page` (`page: entender`, `conceito`, `travou`, `trecho`, `item_id`), porque o limite de 16 ferramentas já estava cheio.
 
 ### Notas
