@@ -2769,7 +2769,7 @@ function pgMoveClose(silent){const m=document.getElementById('pgMV');PG.moving='
 function pgCMClose(){const d=document.getElementById('pgCM');if(d){d.remove();document.querySelector('.pgcmb[aria-expanded="true"]')?.setAttribute('aria-expanded','false')}PG.cmdel=''}
 function pgCMOpen(btn){const id=btn.dataset.pgcm,was=btn.getAttribute('aria-expanded')==='true';pgCMClose();if(was)return;const n=noteOf(id);if(!n)return;
   const d=document.createElement('div');d.id='pgCM';d.className='pgcmm';d.setAttribute('role','menu');d.setAttribute('aria-label',TL('Opções de')+' '+pgTitle(n));
-  d.innerHTML=[['rename',TL('Renomear'),'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'],['dup',TL('Duplicar'),'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'],['move',TL('Mover para…'),'<path d="M5 12h14M13 6l6 6-6 6"/>'],['del',TL('Apagar'),'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>']]
+  d.innerHTML=[['fav',n.fav?TL('Tirar dos favoritos'):TL('Favoritar'),'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"'+(n.fav?' fill="currentColor"':'')+'/>'],['rename',TL('Renomear'),'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'],['dup',TL('Duplicar'),'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'],['move',TL('Mover para…'),'<path d="M5 12h14M13 6l6 6-6 6"/>'],['del',TL('Apagar'),'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>']]
     .map(([k,l,ic])=>'<button type="button" role="menuitem" data-pgca="'+k+'" data-id="'+esc(id)+'"'+(k==='del'?' class="danger"':'')+'><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span></button>').join('');
   document.body.appendChild(d);const b=btn.getBoundingClientRect();d.style.top=(b.bottom+window.scrollY+4)+'px';d.style.left=Math.max(8,Math.min(b.right+window.scrollX-d.offsetWidth,window.scrollX+window.innerWidth-d.offsetWidth-8))+'px';
   btn.setAttribute('aria-expanded','true');d.querySelector('button')?.focus()}
@@ -2791,7 +2791,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   const b=t.closest('[data-pgcm]');if(b){e.preventDefault();e.stopPropagation();pgCMOpen(b);return}
   const a=t.closest('#pgCM [data-pgca]');if(a){e.preventDefault();e.stopPropagation();const id=a.dataset.id,k=a.dataset.pgca;
     if(k==='del'){const nd=pgDesc(id).length;if(PG.cmdel!==id){PG.cmdel=id;a.querySelector('span').textContent=TL('Confirmar: apagar')+(nd?' ('+plural(nd+1,TL('página'),TL('páginas'))+')':'');a.classList.add('confirm');return}pgCMClose();pgDelete(id);return}
-    pgCMClose();if(k==='rename')pgRename(id);else if(k==='dup')pgDuplicate(id);else if(k==='move')pgMoveOpen(id);return}
+    pgCMClose();if(k==='fav'){const n=noteOf(id);if(n){n.fav=!n.fav;db.doc('notes/'+id).update({fav:n.fav}).catch(()=>{});pgRerender();setTimeout(()=>document.querySelector('.pgcg:last-of-type .pgc[data-pgdrop="'+CSS.escape(id)+'"] .pgcmb, .pgc[data-pgdrop="'+CSS.escape(id)+'"] .pgcmb')?.focus(),0)}return}
+    if(k==='rename')pgRename(id);else if(k==='dup')pgDuplicate(id);else if(k==='move')pgMoveOpen(id);return}
   if(!t.closest('#pgCM'))pgCMClose();
   if(t.closest('[data-pgrenx]')){pgRerender();return}},true);
 document.addEventListener('submit',e=>{const f=e.target.closest?.('[data-pgren]');if(f){e.preventDefault();pgRenSave(f)}});
