@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Assistente em página inteira.** O botão "Página inteira" no cabeçalho do assistente (na janela do Ctrl+K e na caixa de Hoje) abre `#assistente`: a conversa ocupa a tela toda, com todas as mensagens, o campo fixo embaixo e o que você estava escrevendo preservado. É a mesma conversa da janela; dali, Ctrl+K só leva o cursor ao campo. Sem conversa, a página mostra o que dá para pedir e as sugestões.
 - **Notas em páginas, como no Notion.** Notas virou um conjunto de páginas que podem ter outras páginas dentro. A visualização em lista, de antes, saiu; o que só ela fazia passou para as páginas (busca no texto, Transformar em item, Notion por nota).
   - **Páginas em cartões, sem barra lateral.** O início mostra Favoritos e as páginas de primeiro nível como cartões; dentro de uma página, a subpágina criada pelo botão da barra aparece como link no próprio texto; as que entraram de outro jeito (arrastadas ou movidas) aparecem como cartões no fim, em "Páginas dentro desta". "Editada em…" fica no pé da página. Caminho no topo (Notas / A / B) para subir de nível e "Buscar" com Ctrl+P para achar qualquer página pelo nome.
   - **Arrastar para mover:** soltar um cartão no meio de outro coloca dentro dele; na borda esquerda ou direita, reordena; numa parte do caminho, leva para aquele nível ("Notas" = primeiro nível). "Mover para…" no menu da página faz o mesmo sem arrastar.

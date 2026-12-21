@@ -112,7 +112,9 @@ A produção ainda não tem `host:playground`. Ele entra no lançamento da 1.2.0
 - **IA do exercício:** um chat que enxerga o rascunho e tem ferramentas: dar dica, revelar a solução, reescrever o enunciado, trocar por outro exercício, escrever na resposta (texto ou código), desenhar o diagrama, ler o material do livro e rodar query. Tudo fica registrado e afeta a nota.
 - Rascunho salvo ao sair. Só um exercício aberto por vez.
 
-### Assistente (Ctrl+K e caixa em Hoje)
+### Assistente (Ctrl+K, caixa em Hoje e página `#assistente`)
+A mesma conversa aparece em três lugares: a caixa em Hoje, a janela do Ctrl+K e a página inteira `#assistente`, aberta pelo botão "Página inteira" no cabeçalho do assistente. A página mostra a conversa toda (a janela e a caixa mostram as últimas 8 mensagens), com o campo fixo no pé; lá, Ctrl+K só põe o cursor no campo.
+
 O assistente usa ferramentas da plataforma: listar e detalhar assuntos, criar assunto com roadmap, ajustar objetivo e preferências, acrescentar e editar itens, reagendar revisões, ver o histórico, ler o trecho do livro, ver o que vence hoje, iniciar exercício (com pedidos pontuais como "estilo entrevista"), buscar materiais, analisar o progresso, sugerir e listar projetos, criar laboratório, abrir páginas e pedir um livro.
 
 Ele mostra os passos ao vivo e tem botão Parar. Ações que mexem no progresso (remover, marcar como sabido, recomeçar) chegam como **proposta com "Confirmar"**. O assistente nunca apaga nada sozinho.
