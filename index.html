@@ -389,6 +389,12 @@ body.pgwhite .pgtb{box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .pgsw.tc-def,.pgsw[class*="bg-"]{color:var(--ink)}.pgsw.bg-def{background:var(--card);position:relative}
 .pgsw.bg-def::after,.pgsw.tc-def::after{content:"";position:absolute;width:20px;height:1.5px;background:var(--mut);transform:rotate(-45deg)}.pgsw.tc-def{position:relative}
 .pged:focus,.pged:focus-visible{outline:none}
+.pgv{display:flex;flex-direction:column;min-height:calc(100dvh - 200px)}
+.pgv>.pged{flex:1 1 auto}
+.pgv>.pgmeta{margin-top:auto;padding-top:18px}
+.pgv>#pgKids:empty{display:none}
+.pgv>#pgKids .pgkc{margin:18px 0 0}
+@media (max-width:900px){.pgv{min-height:calc(100dvh - 300px)}}
 .pgfloat{position:absolute;z-index:40;max-width:100%}.pgfloat[hidden]{display:none}
 .pgfloat .pgtb{position:static;margin:0;flex-wrap:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .pged{min-height:220px;padding:6px 2px 30px;outline:none;font-size:16px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
@@ -2572,8 +2578,8 @@ function pgTbInner(){return '<div class="pgtb" role="toolbar" aria-label="'+TL('
 function pgMetaTxt(n){const d=new Date(n.updated||n.created||Date.now());return n.kind==='inbox'?'':TL('Editada em ')+esc(d.toLocaleString(LOC,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}
 function pgCard(n){const prev=pgPlain(String(n.text||'').split('\n').slice(1).join('\n'))||'';const ctx={concept:n.concept,item:n.item,subject:n.subject,exercise:n.exercise,items:n.items};const d=new Date(n.updated||n.created||Date.now());
   return '<li class="pgcard" data-pgdrop="'+esc(n.id)+'" data-pgdrag="'+esc(n.id)+'" draggable="true"><a href="#notas/'+esc(n.id)+'">'+PGI_DOC+'<span class="pgct"><b>'+esc(pgTitle(n))+'</b>'+(prev&&!n.title?'':'<span class="mut small">'+esc((n.title?pgPlain(n.text):prev).slice(0,110))+'</span>')+'</span><span class="tiny mut">'+esc(d.toLocaleDateString(LOC,{day:'2-digit',month:'short'}))+'</span></a>'+(ctxChips(ctx,false)?'<div class="nmeta">'+ctxChips(ctx,false)+'</div>':'')+'</li>'}
-function pgKidsHTML(n){const inbox=n.kind==='inbox',ks=pgKids(n.id);if(!inbox&&!ks.length)return '';
-  return '<section class="pgkc" aria-label="'+(inbox?TL('Notas da caixa de entrada'):TL('Páginas dentro desta'))+'"><ul class="pgcg">'+ks.map(pgBigCard).join('')+'</ul>'+(inbox&&!ks.length?'<p class="mut">'+TL('Nada na caixa de entrada. O que você anotar pelo botão Anotar chega aqui.')+'</p>':'')+'</section>'}
+function pgKidsHTML(n){const inbox=n.kind==='inbox',linked=inbox?new Set():new Set([...String(n.text||'').matchAll(/\[\[pg:([^\]]+)\]\]/g)].map(m=>m[1])),ks=pgKids(n.id).filter(k=>!linked.has(k.id));if(!inbox&&!ks.length)return '';
+  return '<section class="pgkc" aria-label="'+(inbox?TL('Notas da caixa de entrada'):TL('Páginas dentro desta'))+'">'+(inbox?'':'<h2 class="pgh2">'+TL('Páginas dentro desta')+'</h2>')+'<ul class="pgcg">'+ks.map(pgBigCard).join('')+'</ul>'+(inbox&&!ks.length?'<p class="mut">'+TL('Nada na caixa de entrada. O que você anotar pelo botão Anotar chega aqui.')+'</p>':'')+'</section>'}
 function pgMoveHTML(n){const bad=new Set([n.id,...pgDesc(n.id).map(x=>x.id)]);const rows=[];
   const walk=(pid,l)=>{for(const k of pgKids(pid)){if(bad.has(k.id))continue;rows.push('<button type="button" class="pgmvt" data-pgmvto="'+esc(k.id)+'" style="--l:'+l+'"'+(pgPar(n)===k.id?' disabled':'')+'>'+(k.kind==='inbox'?PGI_IN:PGI_DOC)+'<span>'+esc(pgTitle(k))+'</span></button>');if(k.kind!=='inbox')walk(k.id,l+1)}};walk('',0);
   return '<section class="card pgmv" aria-labelledby="pgMvH"><div class="ch"><h2 id="pgMvH">'+TL('Mover “')+esc(pgTitle(n))+TL('” para…')+'</h2><button type="button" class="sm ghost" data-pgmvx>'+TL('Cancelar')+'</button></div>'+
@@ -2587,14 +2593,14 @@ function pgPageHTML(n){
       (inbox?'':'<button type="button" class="ghost sm pgfav'+(n.fav?' on':'')+'" data-pgfav="'+esc(n.id)+'" aria-pressed="'+(n.fav?'true':'false')+'" aria-label="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'" title="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'">'+PGI_STAR+'</button>'+
       '<details class="menu pgmenu"><summary aria-label="'+TL('Mais ações da página')+'">···</summary><div class="pop"><button data-pgmove="'+esc(n.id)+'">'+TL('Mover para…')+'</button><button data-nrev="'+esc(n.id)+'"'+(sample?'':' disabled')+'>'+TL('Revisar com IA')+'</button><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button>'+
       '<button class="danger" data-pgdel="'+esc(n.id)+'">'+(PG.del===n.id?TL('Confirmar: apagar')+(nd?' ('+plural(nd+1,TL('página'),TL('páginas'))+')':''):TL('Apagar página'))+'</button></div></details>')+'</div>'+
-    (inbox?'':'<div id="pgKids">'+pgKidsHTML(n)+'</div>')+
+    
     (inbox?'<h1 class="pgtitle pgtitle-s">'+PGI_IN+TL('Caixa de entrada')+'</h1><p class="mut pginh">'+TL('Tudo o que você anota pelo botão Anotar chega aqui. Para organizar, arraste a nota para cima de outra página, ou abra e use “Mover para…”.')+'</p>':
       (ctxChips(ctx,false)?'<div class="nmeta pgctx">'+ctxChips(ctx,false)+'</div>':'')+
       '<textarea id="pgTitle" class="pgtitle" rows="1" maxlength="200" placeholder="'+esc(TL('Sem título'))+'" aria-label="'+TL('Título da página')+'">'+esc(n.title||'')+'</textarea>'+
       pgToolbar()+'<div id="pgEd" class="pged" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="'+TL('Conteúdo da página')+'" data-ph="'+esc(TL('Escreva aqui. Use os botões acima para títulos, listas, checklist, imagens e subpáginas.'))+'">'+pgMdToHtml(n.text||'')+missing.map(x=>'<p><img src="/_blob/'+esc(x.id)+'" data-aid="'+esc(x.id)+'" alt=""></p>').join('')+'</div>'+
       (n.review&&!n.review.stale?'<div class="nrev"><p class="nrevh">'+(n.review.verdict==='ok'?TL('A IA conferiu: está correta'):TL('A IA sugere ajustar'))+'</p><ul>'+(n.review.points||[]).map(p=>'<li class="np-'+esc(p.tipo)+'"><b>'+esc({certo:TL('Certo'),impreciso:TL('Impreciso'),faltou:TL('Faltou')}[p.tipo]||'')+':</b> '+esc(p.texto)+'</li>').join('')+'</ul></div>':'')+
       (np.busy==='rev:'+n.id?'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Conferindo a nota…')+'</p>':''))+
-    (inbox?'<div id="pgKids">'+pgKidsHTML(n)+'</div>':'')+'<p class="tiny mut pgmeta" id="pgMeta">'+pgMetaTxt(n)+'</p></article>'}
+    '<div id="pgKids">'+pgKidsHTML(n)+'</div><p class="tiny mut pgmeta" id="pgMeta">'+pgMetaTxt(n)+'</p></article>'}
 function pgRerender(){const w=document.querySelector('.pgwrap');if(w)w.dataset.id='\u0000';render()}
 function pgCrumbHTML(n,path){
   if(!n)return '<span aria-current="page">'+TL('Notas')+'</span>';
