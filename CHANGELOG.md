@@ -22,6 +22,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
 ### Alterado
+- **Cor dos ícones** de assuntos, pastas e páginas de notas: o seletor de ícone ganhou a linha "Cor do ícone" (automática ou 9 cores, ajustadas ao tema claro e escuro). A cor vale também para logos de tecnologia e, nos assuntos sem ícone, para o ponto colorido. "Automática" volta à cor de antes.
 - O cartão Agenda, em Hoje, mostra o ícone do Google Agenda.
 - Os botões do Notion (Importar do Notion, Enviar e Atualizar no Notion) usam o logotipo do Notion, que acompanha o tema claro ou escuro.
 - **Barra lateral aguenta muitos assuntos.** No computador, só a lista de assuntos e pastas rola: o menu principal fica fixo em cima e "Exercício em andamento", idioma e tema ficam fixos embaixo (idioma e tema agora dividem uma linha). Sombras em cima e embaixo indicam quando há mais itens. Ao abrir um assunto que está fora da área visível, a lista rola até ele.
