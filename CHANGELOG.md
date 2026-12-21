@@ -6,7 +6,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 - **Notas em páginas, como no Notion.** A página Notas ganhou duas abas: **Páginas** (nova, padrão) e **Lista** (a visualização de antes, sem mudanças).
-  - **Árvore de páginas** num painel à esquerda: páginas dentro de páginas, sem limite de níveis, setinha para abrir e fechar, "+" em cada página para criar uma dentro dela. **Favoritos** no topo. **Arrastar** uma página para dentro de outra (meio da linha) ou para antes/depois (bordas), ou para "primeiro nível"; "Mover para…" faz o mesmo pelo teclado.
+  - **Sem barra lateral, três layouts em teste** (seletor "Layout em teste" no topo de Notas; a escolha fica guardada no navegador). Em todos: caminho no topo (Notas / A / B), Favoritos, Caixa de entrada, "Buscar" com Ctrl+P (procura qualquer página pelo nome) e arrastar para mover — soltar em cima de uma página coloca dentro dela, soltar numa parte do caminho leva para aquele nível.
+    - **Cartões:** o início mostra as páginas de primeiro nível como cartões; dentro de uma página, as subpáginas aparecem como cartões acima do texto. Arrastar um cartão para o meio de outro aninha; para a borda, reordena.
+    - **Índice:** o início é um índice recolhível com recuo; a página abre só com o texto e lista as subpáginas no fim.
+    - **Caminho:** a seta depois de cada parte do caminho abre um menu com as páginas que estão dentro dela; o início é uma lista simples.
   - **Página aberta** com o caminho no topo (A / B / C), título grande e um editor que já mostra o texto formatado. Barra de botões: texto, títulos 1 a 3, negrito, itálico, riscado, código, lista, lista numerada, checklist (clique na caixinha para marcar), citação, bloco de código, divisor, link, imagem e subpágina (cria a página e põe o link no texto). Tab e Shift+Tab mudam o nível na lista. Salva sozinho enquanto você escreve.
   - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, aparecem nela. Dá para arrastar de lá para qualquer página.
   - No celular, a árvore aparece na página inicial de Notas e, com uma página aberta, pelo botão "Páginas"; a barra de formatação vira uma linha que rola para o lado.
