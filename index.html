@@ -1170,6 +1170,35 @@ body.focus .nfab{bottom:96px}
 .npbox textarea{width:100%;min-height:180px;resize:vertical}
 .npbox .eacts{margin-top:10px}
 .nctx{margin:0 0 12px}
+.sjtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px}
+.sjsearch{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;color:var(--mut)}
+.sjsearch input{border:0;background:transparent;min-height:42px;padding:0;flex:1;min-width:0;outline:none;box-shadow:none}
+.sjsearch:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.sjsort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.sjsort select{min-height:42px;width:auto}
+.sjview{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card)}
+.sjview button{min-height:34px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;font-weight:500}
+.sjview button[aria-pressed="true"]{background:var(--soft);font-weight:700}
+.sjcol{display:inline-grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border:0;background:transparent;color:var(--mut);border-radius:6px}
+.sjsec.coll .sjcol svg{transform:rotate(-90deg)}.sjsec.coll{margin-bottom:6px}
+.sjdue{display:inline-block;background:var(--wbg,#fdecd8);color:var(--late,#9a4a07);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.sjdue.sm{padding:0 7px;font-size:12px}
+.sja{gap:8px}.sjah{display:flex;align-items:center;gap:10px}.sjah h3{font-size:20px;line-height:1.2;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.sjago{font-size:12.5px;color:var(--mut);white-space:nowrap;margin-left:auto}.sjago.stale,.sjrl.stale{color:var(--late,#9a4a07)}
+.sjam{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.sjtag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px}.sjtag.ok{background:var(--accs);color:var(--acct)}.sjtag.stale{background:var(--wbg,#fdecd8);color:var(--late,#9a4a07)}
+.sjaf{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:auto;padding-top:4px;font-size:13.5px;min-height:24px}
+.sjnx{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.sjnx b{color:var(--ink);font-weight:600}
+.sjlist{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.sjrow{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(140px,1fr) 70px 110px minmax(140px,1.3fr);gap:14px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}
+.sjrow:first-child{border-top:0}a.sjrow:hover{background:var(--soft)}
+.sjhead{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;padding-top:9px;padding-bottom:9px;background:var(--bg)}
+.sjrn{display:flex;align-items:center;gap:10px;min-width:0}.sjrn>span:not(.stile){display:flex;flex-direction:column;min-width:0}.sjrn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sjrn small{color:var(--mut);font-size:12px}
+.sjrn .stile{width:30px;height:30px;flex:none}
+.sjrp{display:flex;align-items:center;gap:8px}.sjrp .bar{flex:1;margin:0}.sjrp small{color:var(--mut);font-size:12.5px;min-width:30px}
+.sjrl{color:var(--mut);font-size:13px}.sjrx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.sjsec .sjlist{margin-top:2px}
+@media(max-width:760px){.sjhead{display:none}.sjrow{grid-template-columns:1fr auto;grid-template-areas:"n d" "p l" "x x";gap:6px 12px}.sjrn{grid-area:n}.sjrd{grid-area:d;justify-self:end}.sjrp{grid-area:p}.sjrl{grid-area:l;justify-self:end}.sjrx{grid-area:x;font-size:13px}.sjrx:empty{display:none}.sjrd .mut{display:none}
+  .sjsort span{display:none}.sjtools{gap:8px}.sjsearch{min-width:100%}}
 .pghb{margin-bottom:6px}
 .bub.md .amh{font-size:15.5px;line-height:1.35;margin:.9em 0 .35em;font-weight:700}.bub.md h3.amh{font-size:17px}.bub.md>.amh:first-child{margin-top:0}
 .bub.md .ecode{margin:.4em 0 .8em;white-space:pre;max-width:100%}.bub.md code{font-size:.92em}
@@ -1442,6 +1471,7 @@ Object.assign(EN,{'Salvar em':'Save to','Notas (início)':'Notes (home)','Buscar
 Object.assign(EN,{'Entender':'Understand','Os conceitos que você já estudou. Os de hoje pedem que você responda de memória antes de reler.':'The concepts you have studied. Today’s ones ask you to answer from memory before rereading.','+ Novo conceito':'+ New concept'});
 Object.assign(EN,{'Abrir em página inteira':'Open as a full page','Página inteira':'Full page','Como posso ajudar?':'How can I help?','Peça para entender um conceito, criar um assunto, ver o que revisar hoje ou mudar o seu roadmap. A conversa continua aqui e na janela do Ctrl+K.':'Ask to understand a concept, create a subject, see what to review today or change your roadmap. The conversation continues here and in the Ctrl+K window.'});
 Object.assign(EN,{'Conceitos':'Concepts','+ Entender um conceito':'+ Understand a concept','Cada conceito que você estudar fica guardado aqui, com a nota da checagem e quando rever.':'Every concept you study is kept here, with your check score and when to review it.','Entender a fundo: ':'Understand in depth: ','A IA esquece o que aprendeu com as suas avaliações das explicações. O que você escreveu nas preferências continua.':'The AI forgets what it learned from your ratings of explanations. What you wrote in the preferences stays.'});
+Object.assign(EN,{'ainda não estudado':'not studied yet','hoje':'today','ontem':'yesterday','há {n} dias':'{n} days ago','há {n} semanas':'{n} weeks ago','há {n} meses':'{n} months ago','Última atividade':'Last activity','{a} de {b} dominados':'{a} of {b} mastered','Roadmap vazio':'Empty roadmap','Em revisão':'In review','Parado':'Stalled','Roadmap completo':'Roadmap complete','Próximo: ':'Next: ','Nada pronto para começar':'Nothing ready to start','revisão':'review','revisões':'reviews','Assunto':'Subject','Progresso':'Progress','Revisar':'Review','Última vez':'Last time','Próximo':'Next','Buscar assunto, objetivo ou pasta':'Search subject, goal or folder','Buscar assuntos':'Search subjects','Ordenar':'Sort','Por pasta':'By folder','Atividade recente':'Recent activity','Precisa de atenção':'Needs attention','Visualização':'View','Cartões':'Cards','Lista':'List','Abrir pasta':'Expand folder','Fechar pasta':'Collapse folder','Nenhum assunto com esse nome.':'No subject with that name.'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -1685,7 +1715,57 @@ function folderSel(){
 }
 function scardHTML(s){const c=counts(s.id);
   return '<a class="card scard" href="#a-'+esc(s.id)+'" draggable="false"><h3 class="sch">'+stile(s.id)+'<span>'+esc(s.name)+'</span><span class="cgrip" draggable="true" data-dsid="'+esc(s.id)+'" title="'+TL('Arrastar para mover')+'" aria-hidden="true"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"6\" r=\"1.7\"/><circle cx=\"15\" cy=\"6\" r=\"1.7\"/><circle cx=\"9\" cy=\"12\" r=\"1.7\"/><circle cx=\"15\" cy=\"12\" r=\"1.7\"/><circle cx=\"9\" cy=\"18\" r=\"1.7\"/><circle cx=\"15\" cy=\"18\" r=\"1.7\"/></svg></span></h3><p class="goal">'+esc(s.goal)+'</p>'+barHTML(c)+legendHTML(c)+(s.import&&s.import.state!=='pronto'?'<span class="duetag" style="color:var(--mid)">'+(importing.has(s.id)?TL('Importando capítulos…'):TL('Importação pausada'))+'</span>':c.due?'<span class="duetag">'+plural(c.due,TL('item para revisar hoje'),TL('itens para revisar hoje'))+'</span>':'')+'</a>'}
-function pgSubjects(){
+/* página Assuntos: busca, ordenação, pastas que fecham e visualização em cartões ou lista */
+const sjLay=()=>'b';
+let sjQ='';let sjSort=(()=>{try{return localStorage.getItem('praxis-sjsort')||'pastas'}catch(e){return 'pastas'}})();let sjView=(()=>{try{return localStorage.getItem('praxis-sjview')||'cards'}catch(e){return 'cards'}})();
+function sjLast(sid){let m='';for(const i of itemsOf(sid))for(const h of i.history||[])if(h.date&&h.date>m)m=h.date;for(const e of exs)if(e.subject===sid&&e.created){const d=String(e.created).slice(0,10);if(d>m)m=d}return m}
+function sjDays(d){if(!d)return null;return Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5)}
+function sjAgo(d){const n=sjDays(d);if(n==null)return TL('ainda não estudado');if(n<=0)return TL('hoje');if(n===1)return TL('ontem');if(n<14)return TL('há {n} dias').replace('{n}',n);if(n<60)return TL('há {n} semanas').replace('{n}',Math.round(n/7));return TL('há {n} meses').replace('{n}',Math.round(n/30))}
+function sjInfo(s){const c=counts(s.id),last=sjLast(s.id),dd=sjDays(last),done=c.n>0&&c.rev===c.n,stale=!done&&c.n>0&&(dd==null?false:dd>14),nx=nextLearn(s.id);return {c,last,dd,done,stale,nx}}
+function sjQ1(s){const f=fld(subFolder(s));return nrm([s.name,s.goal,f?.name].join(' '))}
+function sjCardA(s){const {c,last,done,stale,nx}=sjInfo(s);
+  return '<a class="card scard sja" href="#a-'+esc(s.id)+'" draggable="false" data-sjq="'+esc(sjQ1(s))+'"><div class="sjah">'+stile(s.id)+'<h3>'+esc(s.name)+'</h3><span class="cgrip" draggable="true" data-dsid="'+esc(s.id)+'" title="'+TL('Arrastar para mover')+'" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></span></div>'+
+    '<p class="goal">'+esc(s.goal)+'</p>'+barHTML(c)+'<div class="sjam"><span>'+(c.n?TL('{a} de {b} dominados').replace('{a}',c.rev).replace('{b}',c.n):TL('Roadmap vazio'))+'</span>'+(done?'<span class="sjtag ok">'+TL('Em revisão')+'</span>':stale?'<span class="sjtag stale">'+TL('Parado')+'</span>':'')+'<span class="sjago'+(stale?' stale':'')+'" title="'+TL('Última atividade')+'">'+esc(sjAgo(last))+'</span></div>'+
+    '<div class="sjaf"><span class="sjnx">'+(done?TL('Roadmap completo'):nx?TL('Próximo: ')+'<b>'+esc(nx.name)+'</b>':TL('Nada pronto para começar'))+'</span>'+(c.due?'<span class="sjdue">'+plural(c.due,TL('revisão'),TL('revisões'))+'</span>':'')+'</div></a>'}
+function sjRowB(s){const {c,last,done,stale,nx}=sjInfo(s),f=fld(subFolder(s));
+  return '<a class="sjrow" href="#a-'+esc(s.id)+'" data-sjq="'+esc(sjQ1(s))+'"><span class="sjrn">'+stile(s.id)+'<span><b>'+esc(s.name)+'</b>'+(sjSort!=='pastas'&&f?'<small>'+esc(f.name)+'</small>':'')+'</span></span>'+
+    '<span class="sjrp">'+barHTML(c)+'<small>'+c.rev+'/'+c.n+'</small></span><span class="sjrd">'+(c.due?'<span class="sjdue">'+c.due+'</span>':'<span class="mut">–</span>')+'</span>'+
+    '<span class="sjrl'+(stale?' stale':'')+'">'+esc(sjAgo(last))+'</span><span class="sjrx">'+(done?'<span class="sjtag ok">'+TL('Em revisão')+'</span>':nx?esc(nx.name):'<span class="mut">–</span>')+'</span></a>'}
+function sjListHead(){return '<div class="sjrow sjhead" aria-hidden="true"><span>'+TL('Assunto')+'</span><span>'+TL('Progresso')+'</span><span>'+TL('Revisar')+'</span><span>'+TL('Última vez')+'</span><span>'+TL('Próximo')+'</span></div>'}
+function sjScore(s){const {c,dd,done,stale}=sjInfo(s);return (c.due?1000+c.due:0)+(stale?500+Math.min(dd,400):0)+(!done&&c.learn?100:0)}
+function pgSubjectsNew(){const l=sjLay(),list=l==='b'&&sjView==='lista';
+  const head='<div class="page sjp"><div class="ph"><div><h1>'+TL('Assuntos')+'</h1></div><div class="phb"><button class="sec" data-fnew>'+TL('Nova pasta')+'</button><button data-nav="novo">'+TL('Novo assunto')+'</button></div></div>';
+  const newF=fNew?'<form class="card fnewf" id="fNewF"><label class="glab" for="fNewIn">'+TL('Nova pasta')+'</label><div class="fnrow"><input id="fNewIn" name="n" maxlength="60" required placeholder="'+TL('Ex.: Backend, Matemática, Faculdade')+'" autocomplete="off"><button>'+TL('Criar pasta')+'</button><button type="button" class="ghost" data-fnewx>'+TL('Cancelar')+'</button></div>'+(fMsg?'<p class="msg err small">'+esc(fMsg)+'</p>':'')+'</form>':'';
+  if(!subjects.length&&!folders.length)return head+newF+TL('<div class="card empty"><h2>Nenhum assunto ainda</h2><p class="mut">Crie o primeiro e a IA monta o roadmap.</p><button data-nav="novo">Criar assunto</button></div>')+'</div>';
+  const opt=(v,t)=>'<option value="'+v+'"'+(sjSort===v?' selected':'')+'>'+t+'</option>';
+  const tools='<div class="sjtools"><label class="sjsearch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sjQ" type="search" autocomplete="off" value="'+esc(sjQ)+'" placeholder="'+TL('Buscar assunto, objetivo ou pasta')+'" aria-label="'+TL('Buscar assuntos')+'"></label>'+
+    '<label class="sjsort"><span>'+TL('Ordenar')+'</span><select id="sjSort">'+opt('pastas',TL('Por pasta'))+opt('recente',TL('Atividade recente'))+opt('atencao',TL('Precisa de atenção'))+'</select></label>'+
+    (l==='b'?'<div class="sjview" role="group" aria-label="'+TL('Visualização')+'"><button type="button" data-sjview="cards" aria-pressed="'+(sjView==='cards')+'">'+TL('Cartões')+'</button><button type="button" data-sjview="lista" aria-pressed="'+(sjView==='lista')+'">'+TL('Lista')+'</button></div>':'')+'</div>';
+  const one=list?sjRowB:sjCardA,wrap=arr=>list?'<div class="sjlist">'+sjListHead()+arr.map(one).join('')+'</div>':'<div class="cards">'+arr.map(one).join('')+'</div>';
+  let body='';
+  if(sjSort==='pastas'){
+    const sec=(f,arr)=>{const id=f?f.id:'',col=f&&fColl.has(id);
+      const menu=f&&fEdit!==id?'<details class="menu"><summary aria-label="'+TL('Opções da pasta')+'">···</summary><div class="pop"><button data-fren="'+esc(id)+'">'+TL('Renomear')+'</button><button data-icopick="f:'+esc(id)+'">'+TL('Trocar ícone')+'</button><button data-fadd="'+esc(id)+'">'+TL('Novo assunto aqui')+'</button><hr><button class="danger" data-fdel="'+esc(id)+'">'+TL('Apagar pasta')+'</button></div></details>':'';
+      const title=f?(fEdit===id?'<form class="fren" id="fRen" data-fid="'+esc(id)+'"><input name="n" maxlength="60" required value="'+esc(f.name)+'" aria-label="'+TL('Nome da pasta')+'"><button class="sm">'+TL('Salvar')+'</button><button type="button" class="sm ghost" data-frenx>'+TL('Cancelar')+'</button></form>':'<h2>'+esc(f.name)+'</h2>'):'<h2>'+TL('Sem pasta')+'</h2>';
+      const due=arr.reduce((a,x)=>a+counts(x.id).due,0);
+      return '<section class="fsec sjsec'+(col?' coll':'')+'" data-fdrop="'+esc(id)+'"><div class="fsh"><button type="button" class="sjcol" data-sjcol="'+esc(id||'_none')+'" aria-expanded="'+!col+'" aria-label="'+(col?TL('Abrir pasta'):TL('Fechar pasta'))+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+(f?'<span class="ftbtn" style="color:'+fCol(f)+'">'+fIco(f,20)+'</span>':'')+title+'<span class="mut small fcount">'+plural(arr.length,TL('assunto'),TL('assuntos'))+(due?' · <span class="sjdue sm">'+plural(due,TL('revisão'),TL('revisões'))+'</span>':'')+'</span>'+menu+'</div>'+
+        (col?'':arr.length?wrap(arr):f?'<p class="mut small fempty">'+TL('Pasta vazia. Arraste um assunto para cá ou use “Mover para pasta” no menu ··· do assunto.')+'</p>':'')+'</section>'};
+    const loose=subsIn('');body=fSorted().map(f=>sec(f,subsIn(f.id))).join('')+(folders.length?(loose.length?sec(null,loose):''):wrap(loose));
+  }else{const arr=[...subjects];
+    if(sjSort==='recente')arr.sort((a,b)=>(sjLast(b.id)||'').localeCompare(sjLast(a.id)||'')||a.name.localeCompare(b.name));
+    else arr.sort((a,b)=>sjScore(b)-sjScore(a)||a.name.localeCompare(b.name));
+    body=wrap(arr)}
+  return head+newF+tools+'<div id="sjBody">'+body+'</div><p class="mut sjnone" hidden>'+TL('Nenhum assunto com esse nome.')+'</p></div>'}
+function sjFilter(){const q=nrm(sjQ.trim());let n=0;
+  for(const el of document.querySelectorAll('#sjBody [data-sjq]')){const on=!q||el.dataset.sjq.includes(q);el.hidden=!on;if(on)n++}
+  for(const sec of document.querySelectorAll('#sjBody .sjsec')){if(sec.classList.contains('coll')){sec.hidden=!!q;continue}const has=[...sec.querySelectorAll('[data-sjq]')].some(x=>!x.hidden);sec.hidden=!!q&&!has}
+  const no=document.querySelector('.sjnone');if(no)no.hidden=!q||n>0}
+document.addEventListener('input',e=>{if(e.target.id==='sjQ'){sjQ=e.target.value;sjFilter()}});
+document.addEventListener('change',e=>{if(e.target.id==='sjSort'){sjSort=e.target.value;try{localStorage.setItem('praxis-sjsort',sjSort)}catch(x){}render();sjFilter()}});
+document.addEventListener('click',e=>{const t=e.target;
+  const vb=t.closest?.('[data-sjview]');if(vb){sjView=vb.dataset.sjview;try{localStorage.setItem('praxis-sjview',sjView)}catch(x){}render();sjFilter();return}
+  const cb=t.closest?.('[data-sjcol]');if(cb){e.preventDefault();const id=cb.dataset.sjcol==='_none'?'':cb.dataset.sjcol;if(fColl.has(id))fColl.delete(id);else fColl.add(id);fSaveColl();render();sjFilter();return}});
+function pgSubjects(){return pgSubjectsNew();
   const head='<div class="page"><div class="ph"><div><h1>'+TL('Assuntos')+'</h1>'+(folders.length?'':'<p class="mut" style="margin:4px 0 0">'+TL('Agrupe assuntos em pastas: por área, objetivo ou fase da carreira.')+'</p>')+'</div><div class="phb"><button class="sec" data-fnew>'+TL('Nova pasta')+'</button><button data-nav="novo">'+TL('Novo assunto')+'</button></div></div>';
   const newF=fNew?'<form class="card fnewf" id="fNewF"><label class="glab" for="fNewIn">'+TL('Nova pasta')+'</label><div class="fnrow"><input id="fNewIn" name="n" maxlength="60" required placeholder="'+TL('Ex.: Backend, Matemática, Faculdade')+'" autocomplete="off"><button>'+TL('Criar pasta')+'</button><button type="button" class="ghost" data-fnewx>'+TL('Cancelar')+'</button></div>'+(fMsg?'<p class="msg err small">'+esc(fMsg)+'</p>':'')+'</form>':'';
   if(!subjects.length&&!folders.length)return head+newF+TL('<div class="card empty"><h2>Nenhum assunto ainda</h2><p class="mut">Crie o primeiro e a IA monta o roadmap.</p><button data-nav="novo">Criar assunto</button></div>')+'</div>';
