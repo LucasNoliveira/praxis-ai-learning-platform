@@ -8,6 +8,19 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Links de sites: importar pelo chat (o Claude lê a página e grava como fonte)
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 
+## Avaliar o nome "Assuntos"
+
+- [ ] Decidir se "Assuntos" continua sendo o nome do menu e da página. Hoje o nome funciona: é substantivo como os outros itens do menu, diz o que tem dentro e não disputa papel com outra página. O ponto fraco é a convivência com **Conceitos**: dá para ficar em dúvida se "Idempotência" é um conceito ou um assunto. Na prática, um assunto tem roadmap (objetivo, itens, exercícios, materiais, projetos, laboratórios, livros) e um conceito é uma ideia aprofundada que pode se ligar a um item.
+  - Alternativas consideradas:
+    - **Trilhas:** comum em cursos online no Brasil e passa a ideia de plano com progresso. Contra: sugere um caminho linear feito por outra pessoa, e aqui o roadmap é pessoal, tem pré-requisitos e muda com a IA.
+    - **Roadmaps:** é o que tem dentro. Contra: repete a aba "Roadmap" de dentro de cada assunto e é palavra em inglês.
+    - **Cursos:** conhecido. Contra: promete aulas prontas, e o praxis é prática.
+    - **Matérias / Disciplinas:** encaixam em matemática. Contra: cara de escola e estranho para Docker ou Kubernetes.
+    - **Habilidades:** combina com "praxis" (prática). Contra: um assunto também tem conceitos, não só habilidades.
+    - **Objetivos:** passa a fazer sentido se um dia o objetivo virar o centro (por exemplo, "passar na entrevista de backend" agrupando Docker, SQL e Arquitetura).
+  - Custo: "assunto" aparece cerca de 290 vezes no `index.html`, incluindo prompts da IA, ferramentas do assistente e textos de ajuda. A rota (`#a-<id>`) e a coleção `subjects` podem continuar iguais; muda o texto.
+  - Recomendação de 21/12/2026: manter "Assuntos" por enquanto e rever se o produto passar a se organizar por objetivo.
+
 ## Integração com o Notion: próximos passos
 
 A primeira versão (importar, atualizar do Notion, enviar e atualizar no Notion) está feita. Fica para depois:
