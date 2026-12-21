@@ -6,11 +6,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 - **Notas em páginas, como no Notion.** A página Notas ganhou duas abas: **Páginas** (nova, padrão) e **Lista** (a visualização de antes, sem mudanças).
-  - **Páginas em cartões, sem barra lateral.** O início mostra Favoritos e as páginas de primeiro nível como cartões (a Caixa de entrada é um deles); dentro de uma página, as subpáginas aparecem como cartões acima do texto, com "+ Nova subpágina". Caminho no topo (Notas / A / B) para subir de nível e "Buscar" com Ctrl+P para achar qualquer página pelo nome.
+  - **Páginas em cartões, sem barra lateral.** O início mostra Favoritos e as páginas de primeiro nível como cartões; dentro de uma página, as subpáginas aparecem como cartões acima do texto, com "+ Nova subpágina". Caminho no topo (Notas / A / B) para subir de nível e "Buscar" com Ctrl+P para achar qualquer página pelo nome.
   - **Arrastar para mover:** soltar um cartão no meio de outro coloca dentro dele; na borda esquerda ou direita, reordena; numa parte do caminho, leva para aquele nível ("Notas" = primeiro nível). "Mover para…" no menu da página faz o mesmo sem arrastar.
   - **Fundo branco** na aba Páginas no modo claro, como no Notion.
   - **Página aberta** com título grande e um editor que já mostra o texto formatado. Barra de botões: texto, títulos 1 a 3, negrito, itálico, riscado, código, lista, lista numerada, checklist (clique na caixinha para marcar), citação, bloco de código, divisor, link, imagem e subpágina (cria a página e põe o link no texto). Tab e Shift+Tab mudam o nível na lista. Salva sozinho enquanto você escreve.
-  - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, aparecem nela. Dá para arrastar de lá para qualquer página ou para uma parte do caminho.
+  - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, chegam nela. Não é uma página: aparece como uma faixa acima das páginas ("3 notas na caixa de entrada", com as notas e o botão Organizar) só quando tem algo para organizar, e some quando fica vazia. Dá para arrastar cada nota da faixa para um cartão.
   - No celular, os cartões ficam em duas colunas e a barra de formatação vira uma linha que rola para o lado.
   - Colar texto de outro site mantém títulos, negrito, listas e links, e descarta cores e estilos. Colar ou arrastar uma imagem envia a imagem.
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
