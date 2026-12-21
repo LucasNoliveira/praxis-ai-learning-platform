@@ -1170,6 +1170,7 @@ body.focus .nfab{bottom:96px}
 .npbox textarea{width:100%;min-height:180px;resize:vertical}
 .npbox .eacts{margin-top:10px}
 .nctx{margin:0 0 12px}
+.pghb{margin-bottom:6px}
 .bub.md .amh{font-size:15.5px;line-height:1.35;margin:.9em 0 .35em;font-weight:700}.bub.md h3.amh{font-size:17px}.bub.md>.amh:first-child{margin-top:0}
 .bub.md .ecode{margin:.4em 0 .8em;white-space:pre;max-width:100%}.bub.md code{font-size:.92em}
 .bub.md :not(pre)>code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 4px}
@@ -2676,7 +2677,7 @@ function pgInboxBar(){return '';const ks=[];const sh=ks.slice(0,6);
   return '<section class="pginbar" aria-labelledby="pgInH"><div class="pginbh">'+PGI_IN+'<div><h2 id="pgInH">'+plural(ks.length,TL('nota na caixa de entrada'),TL('notas na caixa de entrada'))+'</h2><p class="small mut">'+TL('Chegaram pelo botão Anotar. Arraste cada uma para uma página, ou abra a caixa para organizar.')+'</p></div><a class="pginbtn" href="#notas/'+PGINBOX+'">'+TL('Organizar')+'</a></div>'+
     '<ul class="pgchips">'+sh.map(n=>'<li data-pgdrag="'+esc(n.id)+'" draggable="true"><a href="#notas/'+esc(n.id)+'">'+pgIcon(n,14)+'<span>'+esc(pgTitle(n))+'</span></a></li>').join('')+(ks.length>sh.length?'<li class="more"><a href="#notas/'+PGINBOX+'">+'+(ks.length-sh.length)+'</a></li>':'')+'</ul></section>'}
 function pgHomeHTML(){const fav=pgFavs(),top=pgKids('').filter(n=>n.kind!=='inbox');
-  const bar='<div class="pgtop"><nav class="pgcrumb" id="pgCrumb" aria-label="'+TL('Caminho da página')+'">'+pgCrumbHTML(null)+'</nav><div class="nbtns">'+pgFindBtn()+ntImportBtn({})+'</div></div>';
+  const bar='';
   return '<div class="pghome">'+bar+pgInboxBar()+(fav.length?'<h2 class="pgh2">'+TL('Favoritos')+'</h2><ul class="pgcg">'+fav.map(pgBigCard).join('')+'</ul>':'')+'<h2 class="pgh2">'+TL('Páginas')+'</h2><ul class="pgcg">'+top.map(pgBigCard).join('')+pgNewCard('',TL('Nova página'))+'</ul></div>'}
 function pgMount(app){
   const r=route();if(r==='notas/lista'||r==='notas/'+PGINBOX){location.replace('#notas');return}
@@ -2686,10 +2687,10 @@ function pgMount(app){
       const f=w.querySelector('[data-pgfav]');if(f){f.classList.toggle('on',!!n.fav);f.setAttribute('aria-pressed',n.fav?'true':'false')}
       const ed=document.getElementById('pgEd');if(ed){for(const a of ed.querySelectorAll('a.pglink')){const p=noteOf(a.dataset.pg),sp=a.querySelector('span');if(sp)sp.textContent=p?pgTitle(p):TL('Página apagada')}
         if(!PG.dirty&&document.activeElement!==ed&&!ed.contains(document.activeElement)&&n.updated&&PG.ver&&n.updated!==PG.ver){ed.innerHTML=pgMdToHtml(n.text||'');PG.ver=n.updated;const ti=document.getElementById('pgTitle');if(ti&&document.activeElement!==ti)ti.value=n.title||''}}}
-    else if(!id){const h=w.querySelector('.pghome');if(h&&!h.contains(document.activeElement))h.outerHTML=pgHomeHTML()}
+    else if(!id){const h=w.querySelector('.pghome');if(h&&!h.contains(document.activeElement))h.outerHTML=pgHomeHTML();const hb=document.querySelector('.pgph .pghb');if(hb&&!hb.contains(document.activeElement))hb.innerHTML=pgFindBtn()+ntImportBtn({})}
     return}
   document.body.classList.add('pgwhite');const same=PG.cur===id;pgFlush();if(!same){PG.del='';PG.moving='';PG.link=null}PG.cur=id;PG.ver=n?.updated||'';
-  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div></div>'+
+  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div>'+(id?'':'<div class="nbtns pghb">'+pgFindBtn()+ntImportBtn({})+'</div>')+'</div>'+
     '<div class="pgwrap lay-cards" data-id="'+esc(id)+'">'+(id?(n?pgPageHTML(n):'<div class="card empty"><h2>'+TL('Página não encontrada')+'</h2><p class="mut">'+TL('Ela pode ter sido apagada.')+'</p><a href="#notas">'+TL('Voltar para as páginas')+'</a></div>'):pgHomeHTML())+'</div></div>';
   pgPost()}
 function pgPost(){
