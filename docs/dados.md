@@ -160,7 +160,7 @@ Anotações do aluno.
 | Campo | Tipo | Notas |
 |---|---|---|
 | title | string? | título da página (aba Páginas); sem ele, a primeira linha do texto vira o título |
-| text | string | markdown, até 60.000 caracteres. Além do markdown comum, usa `- [ ]`/`- [x]` (checklist), `![](img:<asset>)` (imagem no meio do texto) e `[[pg:<id>]]` (link para subpágina), cada um numa linha |
+| text | string | markdown, até 60.000 caracteres. Além do markdown comum, usa `- [ ]`/`- [x]` (checklist), `![](img:<asset>)` (imagem no meio do texto) e `[[pg:<id>]]` (link para subpágina), cada um numa linha; cor no meio do texto como `{{cor|fundo|trecho}}` (cores: gray, brown, orange, yellow, green, blue, purple, pink, red; um dos dois pode ficar vazio) |
 | parent | string? | página de cima: id de outra nota; `""` = primeiro nível; ausente ou `ninbox` = Caixa de entrada (página virtual, sem documento). Pai inexistente também cai na Caixa de entrada |
 | order | number? | posição entre as irmãs na árvore (na Caixa de entrada vale a data de criação, mais nova primeiro) |
 | fav | bool? | aparece em Favoritos |
