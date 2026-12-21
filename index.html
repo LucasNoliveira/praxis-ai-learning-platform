@@ -325,6 +325,9 @@ body.pgdragging .pgroot{display:block}.pgroot.dropi{border-color:var(--acc);colo
 .pgfbox li[aria-selected=true]{background:var(--accs)}
 .pgfnone{padding:12px}
 .pgfindb{flex:none;display:inline-flex;align-items:center;gap:6px}
+body.pgwhite #app{background:light-dark(#fff,transparent)}
+body.pgwhite .pgc.inbox{background:light-dark(#f6f6f4,var(--soft))}
+body.pgwhite .pgtb{box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .pgcrumb a[href="#notas"]{flex:none;max-width:none}.pgcrumb>*{flex-shrink:1;min-width:0}.pgcrumb .pgdd,.pgcrumb .pgsl{flex-shrink:0}
 .pgwrap h2.pgh2{font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;line-height:1.3}
 .pgwrap .pgc b,.pgwrap .pgrl span,.pgwrap .pgl span,.pgwrap .pgsub span,.pgwrap .pgct b{color:var(--ink)}
@@ -2413,7 +2416,7 @@ document.addEventListener('click',e=>{if(!e.target.closest?.('[data-npall]'))ret
 const PGINBOX='ninbox';
 const PG={open:new Set(),cur:'',dirty:false,saveT:0,del:'',moving:'',drag:'',focusTitle:false,treeOpen:false,link:null,ver:''};
 try{PG.open=new Set(JSON.parse(localStorage.getItem('praxis-pgopen')||'[]'))}catch(e){}
-try{PG.lay=localStorage.getItem('praxis-pglayout')||'cards'}catch(e){PG.lay='cards'}if(!['cards','indice','caminho'].includes(PG.lay))PG.lay='cards';
+PG.lay='cards';try{localStorage.removeItem('praxis-pglayout')}catch(e){}
 const pgOpenSave=()=>{try{localStorage.setItem('praxis-pgopen',JSON.stringify([...PG.open]))}catch(e){}};
 const PGI_DOC='<svg class="pgi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>';
 const PGI_FOLD='<svg class="pgi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></svg>';
@@ -2503,27 +2506,14 @@ function pgBlocks(root,out){
 const pgHtmlToMd=root=>pgBlocks(root,[]).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
 
 /* ---- árvore ---- */
-function pgRow(n,lvl,openSet){
-  const ks=pgKids(n.id),inbox=n.kind==='inbox',cnt=inbox?ks.length:0,open=openSet.has(n.id),cur=PG.cur===n.id;
-  return '<li role="treeitem" aria-level="'+(lvl+1)+'"'+(ks.length?' aria-expanded="'+(open?'true':'false')+'"':'')+'>'+
-    '<div class="pgr'+(cur?' cur':'')+'" data-pgdrop="'+esc(n.id)+'"'+(inbox?' data-pgaxis="in"':' data-pgdrag="'+esc(n.id)+'" draggable="true"')+' style="--l:'+lvl+'">'+
-    (ks.length?'<button type="button" class="pgtw'+(open?' open':'')+'" data-pgtw="'+esc(n.id)+'" aria-label="'+(open?TL('Recolher'):TL('Expandir'))+' '+esc(pgTitle(n))+'">'+PGI_CHEV+'</button>':'<span class="pgtw" aria-hidden="true"></span>')+
-    '<a class="pgl" href="#notas/'+esc(n.id)+'">'+(inbox?PGI_IN:ks.length?PGI_FOLD:PGI_DOC)+'<span>'+esc(pgTitle(n))+'</span>'+(cnt?'<em>'+cnt+'</em>':'')+'</a>'+
-    (inbox?'':'<button type="button" class="pga" data-pgadd="'+esc(n.id)+'" aria-label="'+TL('Nova página dentro de')+' '+esc(pgTitle(n))+'" title="'+TL('Nova página dentro desta')+'">+</button>')+'</div>'+
-    (ks.length&&open?'<ul role="group">'+ks.map(k=>pgRow(k,lvl+1,openSet)).join('')+'</ul>':'')+'</li>'}
-const pgIndexHTML=()=>'<ul class="pgtree" id="pgTree" role="tree" aria-label="'+TL('Índice das páginas')+'">'+pgKids('').map(n=>pgRow(n,0,new Set(PG.open))).join('')+'</ul>';
 const pgSnip=n=>(n.title?pgPlain(n.text):pgPlain(String(n.text||'').split('\n').slice(1).join('\n'))).slice(0,100);
 function pgBigCard(n){const inbox=n.kind==='inbox',ks=pgKids(n.id),d=new Date(n.updated||n.created||Date.now()),sn=inbox?'':pgSnip(n);
   return '<li class="pgc'+(inbox?' inbox':'')+'" data-pgdrop="'+esc(n.id)+'" data-pgaxis="'+(inbox?'in':'x')+'"'+(inbox?'':' data-pgdrag="'+esc(n.id)+'" draggable="true"')+'><a href="#notas/'+esc(n.id)+'">'+
     '<span class="pgci">'+(inbox?PGI_IN:ks.length?PGI_FOLD:PGI_DOC)+'</span><b>'+esc(pgTitle(n))+'</b>'+(sn?'<span class="pgcs">'+esc(sn)+'</span>':'')+
     '<span class="pgcm">'+(inbox?(ks.length?plural(ks.length,TL('nota'),TL('notas')):TL('Vazia')):(ks.length?plural(ks.length,TL('subpágina'),TL('subpáginas'))+' · ':'')+esc(d.toLocaleDateString(LOC,{day:'2-digit',month:'short'})))+'</span></a></li>'}
 const pgNewCard=(par,label)=>'<li class="pgc pgcnew"><button type="button" data-pgadd="'+esc(par)+'"><span aria-hidden="true">+</span> '+label+'</button></li>';
-function pgRowLink(n){const ks=n.kind==='inbox'?pgKids(PGINBOX):pgKids(n.id),inbox=n.kind==='inbox';
-  return '<li class="pgrl" data-pgdrop="'+esc(n.id)+'"'+(inbox?' data-pgaxis="in"':' data-pgdrag="'+esc(n.id)+'" draggable="true"')+'><a href="#notas/'+esc(n.id)+'">'+(inbox?PGI_IN:n.fav&&PG.favList?PGI_STAR:ks.length?PGI_FOLD:PGI_DOC)+'<span>'+esc(pgTitle(n))+'</span>'+(ks.length?'<em>'+ks.length+'</em>':'')+'</a></li>'}
 const pgFavs=()=>notes.filter(n=>n.fav).sort((a,b)=>pgTitle(a).localeCompare(pgTitle(b),LOC));
 const pgFindBtn=()=>'<button type="button" class="sm ghost pgfindb" data-pgfind aria-keyshortcuts="Control+P" title="'+TL('Buscar página (Ctrl+P)')+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>'+TL('Buscar')+'</span></button>';
-const PG_LAYS=[['cards','Cartões'],['indice','Índice'],['caminho','Caminho']];
-const pgLayHTML=()=>'<div class="pglay"><span class="small mut" id="pgLayL">'+TL('Layout em teste:')+'</span><div class="seg" role="group" aria-labelledby="pgLayL">'+PG_LAYS.map(([k,l])=>'<button type="button" data-pglay="'+k+'" aria-pressed="'+(PG.lay===k?'true':'false')+'">'+TL(l)+'</button>').join('')+'</div></div>';
 const pgTabsHTML=t=>'<nav class="stabs entabs" aria-label="'+TL('Visualização das notas')+'"><a href="#notas"'+(t==='pg'?' aria-current="page"':'')+'>'+TL('Páginas')+'</a><a href="#notas/lista"'+(t==='lista'?' aria-current="page"':'')+'>'+TL('Lista')+'</a></nav>';
 
 /* ---- página ---- */
@@ -2542,11 +2532,7 @@ function pgMetaTxt(n){const d=new Date(n.updated||n.created||Date.now());return 
 function pgCard(n){const prev=pgPlain(String(n.text||'').split('\n').slice(1).join('\n'))||'';const ctx={concept:n.concept,item:n.item,subject:n.subject,exercise:n.exercise,items:n.items};const d=new Date(n.updated||n.created||Date.now());
   return '<li class="pgcard" data-pgdrop="'+esc(n.id)+'" data-pgdrag="'+esc(n.id)+'" draggable="true"><a href="#notas/'+esc(n.id)+'">'+PGI_DOC+'<span class="pgct"><b>'+esc(pgTitle(n))+'</b>'+(prev&&!n.title?'':'<span class="mut small">'+esc((n.title?pgPlain(n.text):prev).slice(0,110))+'</span>')+'</span><span class="tiny mut">'+esc(d.toLocaleDateString(LOC,{day:'2-digit',month:'short'}))+'</span></a>'+(ctxChips(ctx,false)?'<div class="nmeta">'+ctxChips(ctx,false)+'</div>':'')+'</li>'}
 function pgKidsHTML(n){const inbox=n.kind==='inbox',ks=pgKids(n.id);
-  if(PG.lay==='cards')return '<section class="pgkc" aria-label="'+(inbox?TL('Notas da caixa de entrada'):TL('Páginas dentro desta'))+'"><ul class="pgcg">'+ks.map(pgBigCard).join('')+(inbox?'':pgNewCard(n.id,TL('Nova subpágina')))+'</ul>'+(inbox&&!ks.length?'<p class="mut">'+TL('Nada na caixa de entrada. O que você anotar pelo botão Anotar chega aqui.')+'</p>':'')+'</section>';
-  if(inbox)return ks.length?'<ul class="pgcards">'+ks.map(pgCard).join('')+'</ul>':'<div class="card empty"><p class="mut">'+TL('Nada na caixa de entrada. O que você anotar pelo botão Anotar chega aqui.')+'</p></div>';
-  const linked=new Set([...String(n.text||'').matchAll(/\[\[pg:([^\]]+)\]\]/g)].map(m=>m[1])),rest=ks.filter(k=>!linked.has(k.id));
-  return (rest.length?'<section class="pgsub"><h2>'+TL('Páginas dentro desta')+'</h2><ul>'+rest.map(pgRowLink).join('')+'</ul></section>':'')+
-    '<button type="button" class="sm ghost pgaddsub" data-pgadd="'+esc(n.id)+'">+ '+TL('Nova subpágina')+'</button>'}
+  return '<section class="pgkc" aria-label="'+(inbox?TL('Notas da caixa de entrada'):TL('Páginas dentro desta'))+'"><ul class="pgcg">'+ks.map(pgBigCard).join('')+(inbox?'':pgNewCard(n.id,TL('Nova subpágina')))+'</ul>'+(inbox&&!ks.length?'<p class="mut">'+TL('Nada na caixa de entrada. O que você anotar pelo botão Anotar chega aqui.')+'</p>':'')+'</section>'}
 function pgMoveHTML(n){const bad=new Set([n.id,...pgDesc(n.id).map(x=>x.id)]);const rows=[];
   const walk=(pid,l)=>{for(const k of pgKids(pid)){if(bad.has(k.id))continue;rows.push('<button type="button" class="pgmvt" data-pgmvto="'+esc(k.id)+'" style="--l:'+l+'"'+(pgPar(n)===k.id?' disabled':'')+'>'+(k.kind==='inbox'?PGI_IN:PGI_DOC)+'<span>'+esc(pgTitle(k))+'</span></button>');if(k.kind!=='inbox')walk(k.id,l+1)}};walk('',0);
   return '<section class="card pgmv" aria-labelledby="pgMvH"><div class="ch"><h2 id="pgMvH">'+TL('Mover “')+esc(pgTitle(n))+TL('” para…')+'</h2><button type="button" class="sm ghost" data-pgmvx>'+TL('Cancelar')+'</button></div>'+
@@ -2560,40 +2546,37 @@ function pgPageHTML(n){
       (inbox?'':'<button type="button" class="ghost sm pgfav'+(n.fav?' on':'')+'" data-pgfav="'+esc(n.id)+'" aria-pressed="'+(n.fav?'true':'false')+'" aria-label="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'" title="'+(n.fav?TL('Tirar dos favoritos'):TL('Favoritar'))+'">'+PGI_STAR+'</button>'+
       '<details class="menu pgmenu"><summary aria-label="'+TL('Mais ações da página')+'">···</summary><div class="pop"><button data-pgmove="'+esc(n.id)+'">'+TL('Mover para…')+'</button><button data-nrev="'+esc(n.id)+'"'+(sample?'':' disabled')+'>'+TL('Revisar com IA')+'</button><button data-nent="'+esc(n.id)+'">'+TL('Não entendi o que anotei')+'</button>'+
       '<button class="danger" data-pgdel="'+esc(n.id)+'">'+(PG.del===n.id?TL('Confirmar: apagar')+(nd?' ('+plural(nd+1,TL('página'),TL('páginas'))+')':''):TL('Apagar página'))+'</button></div></details>')+'</div>'+
-    (PG.moving===n.id?pgMoveHTML(n):'')+(PG.lay==='cards'&&!inbox?'<div id="pgKids">'+pgKidsHTML(n)+'</div>':'')+
+    (PG.moving===n.id?pgMoveHTML(n):'')+(inbox?'':'<div id="pgKids">'+pgKidsHTML(n)+'</div>')+
     (inbox?'<h1 class="pgtitle pgtitle-s">'+PGI_IN+TL('Caixa de entrada')+'</h1><p class="mut pginh">'+TL('Tudo o que você anota pelo botão Anotar chega aqui. Para organizar, arraste a nota para cima de outra página, ou abra e use “Mover para…”.')+'</p>':
       (ctxChips(ctx,false)?'<div class="nmeta pgctx">'+ctxChips(ctx,false)+'</div>':'')+
       '<textarea id="pgTitle" class="pgtitle" rows="1" maxlength="200" placeholder="'+esc(TL('Sem título'))+'" aria-label="'+TL('Título da página')+'">'+esc(n.title||'')+'</textarea>'+
       pgToolbar()+'<div id="pgEd" class="pged" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="'+TL('Conteúdo da página')+'" data-ph="'+esc(TL('Escreva aqui. Use os botões acima para títulos, listas, checklist, imagens e subpáginas.'))+'">'+pgMdToHtml(n.text||'')+missing.map(x=>'<p><img src="/_blob/'+esc(x.id)+'" data-aid="'+esc(x.id)+'" alt=""></p>').join('')+'</div>'+
       (n.review&&!n.review.stale?'<div class="nrev"><p class="nrevh">'+(n.review.verdict==='ok'?TL('A IA conferiu: está correta'):TL('A IA sugere ajustar'))+'</p><ul>'+(n.review.points||[]).map(p=>'<li class="np-'+esc(p.tipo)+'"><b>'+esc({certo:TL('Certo'),impreciso:TL('Impreciso'),faltou:TL('Faltou')}[p.tipo]||'')+':</b> '+esc(p.texto)+'</li>').join('')+'</ul></div>':'')+
       (np.busy==='rev:'+n.id?'<p class="small mut" role="status"><span class="spin" aria-hidden="true"></span> '+TL('Conferindo a nota…')+'</p>':''))+
-    (PG.lay==='cards'&&!inbox?'':'<div id="pgKids">'+pgKidsHTML(n)+'</div>')+'<p class="tiny mut pgmeta" id="pgMeta">'+pgMetaTxt(n)+'</p></article>'}
+    (inbox?'<div id="pgKids">'+pgKidsHTML(n)+'</div>':'')+'<p class="tiny mut pgmeta" id="pgMeta">'+pgMetaTxt(n)+'</p></article>'}
 function pgRerender(){const w=document.querySelector('.pgwrap');if(w)w.dataset.id='\u0000';render()}
-function pgDDBtn(pid,label){return '<button type="button" class="pgdd" data-pgdd="'+esc(pid)+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+TL('Páginas dentro de')+' '+esc(label)+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'}
-function pgCrumbHTML(n,path){const cm=PG.lay==='caminho',sep=(pid,l)=>cm?pgDDBtn(pid,l):'<span class="pgsl" aria-hidden="true">/</span>';
-  if(!n)return '<span aria-current="page">'+TL('Notas')+'</span>'+(cm?pgDDBtn('',TL('Notas')):'');
-  return '<a href="#notas" data-pgdrop="" data-pgaxis="in">'+TL('Notas')+'</a>'+sep('',TL('Notas'))+
-    path.map(p=>'<a href="#notas/'+esc(p.id)+'" data-pgdrop="'+esc(p.id)+'" data-pgaxis="in">'+esc(pgTitle(p))+'</a>'+sep(p.id,pgTitle(p))).join('')+
-    '<span aria-current="page">'+esc(pgTitle(n))+'</span>'+(cm?pgDDBtn(n.id,pgTitle(n)):'')}
-function pgHomeHTML(){const fav=pgFavs(),top=pgKids(''),L=PG.lay;
+function pgCrumbHTML(n,path){
+  if(!n)return '<span aria-current="page">'+TL('Notas')+'</span>';
+  return '<a href="#notas" data-pgdrop="" data-pgaxis="in">'+TL('Notas')+'</a><span class="pgsl" aria-hidden="true">/</span>'+
+    path.map(p=>'<a href="#notas/'+esc(p.id)+'" data-pgdrop="'+esc(p.id)+'" data-pgaxis="in">'+esc(pgTitle(p))+'</a><span class="pgsl" aria-hidden="true">/</span>').join('')+
+    '<span aria-current="page">'+esc(pgTitle(n))+'</span>'}
+function pgRerender(){const w=document.querySelector('.pgwrap');if(w)w.dataset.id='\u0000';render()}
+function pgHomeHTML(){const fav=pgFavs(),top=pgKids('');
   const bar='<div class="pgtop"><nav class="pgcrumb" id="pgCrumb" aria-label="'+TL('Caminho da página')+'">'+pgCrumbHTML(null)+'</nav><div class="nbtns">'+pgFindBtn()+ntImportBtn({})+'<button type="button" class="sm" data-pgadd="">+ '+TL('Nova página')+'</button></div></div>';
-  if(L==='cards')return '<div class="pghome">'+bar+(fav.length?'<h2 class="pgh2">'+TL('Favoritos')+'</h2><ul class="pgcg">'+fav.map(pgBigCard).join('')+'</ul>':'')+'<h2 class="pgh2">'+TL('Páginas')+'</h2><ul class="pgcg">'+top.map(pgBigCard).join('')+pgNewCard('',TL('Nova página'))+'</ul></div>';
-  const favs=fav.length?'<h2 class="pgh2">'+TL('Favoritos')+'</h2><ul class="pgflist">'+fav.map(n=>'<li class="pgrl"><a href="#notas/'+esc(n.id)+'">'+PGI_STAR+'<span>'+esc(pgTitle(n))+'</span></a></li>').join('')+'</ul>':'';
-  if(L==='indice')return '<div class="pghome">'+bar+favs+'<h2 class="pgh2">'+TL('Índice')+'</h2><div class="pgidx">'+pgIndexHTML()+'</div><div class="pgroot" data-pgdrop="" data-pgaxis="in">'+TL('Solte aqui para levar ao primeiro nível')+'</div></div>';
-  return '<div class="pghome">'+bar+favs+'<h2 class="pgh2">'+TL('Páginas')+'</h2><ul class="pgflist">'+top.map(pgRowLink).join('')+'</ul><p class="small mut pghint">'+TL('Dica: a seta depois de cada parte do caminho mostra as páginas que estão dentro dela. Ctrl+P busca qualquer página pelo nome.')+'</p></div>'}
+  return '<div class="pghome">'+bar+(fav.length?'<h2 class="pgh2">'+TL('Favoritos')+'</h2><ul class="pgcg">'+fav.map(pgBigCard).join('')+'</ul>':'')+'<h2 class="pgh2">'+TL('Páginas')+'</h2><ul class="pgcg">'+top.map(pgBigCard).join('')+pgNewCard('',TL('Nova página'))+'</ul></div>'}
 function pgMount(app){
-  const r=route();if(r==='notas/lista'){pgFlush();PG.cur='';app.innerHTML=pgNotas();return}
+  const r=route();if(r==='notas/lista'){pgFlush();PG.cur='';document.body.classList.remove('pgwhite');app.innerHTML=pgNotas();return}
   const id=r.startsWith('notas/')?r.slice(6):'',n=id?pgNote(id):null,w=app.querySelector('.pgwrap');
-  if(w&&w.dataset.id===id&&w.dataset.lay===PG.lay&&(!n||w.querySelector('.pgv')?.dataset.id===n.id||!id)){
+  if(w&&w.dataset.id===id&&(!n||w.querySelector('.pgv')?.dataset.id===n.id||!id)){
     if(n){const c=document.getElementById('pgCrumb');if(c&&!c.contains(document.activeElement))c.innerHTML=pgCrumbHTML(n,pgPath(n));const k=document.getElementById('pgKids');if(k&&!k.contains(document.activeElement))k.innerHTML=pgKidsHTML(n);const m=document.getElementById('pgMeta');if(m)m.innerHTML=pgMetaTxt(n);
       const f=w.querySelector('[data-pgfav]');if(f){f.classList.toggle('on',!!n.fav);f.setAttribute('aria-pressed',n.fav?'true':'false')}
       const ed=document.getElementById('pgEd');if(ed){for(const a of ed.querySelectorAll('a.pglink')){const p=noteOf(a.dataset.pg),sp=a.querySelector('span');if(sp)sp.textContent=p?pgTitle(p):TL('Página apagada')}
         if(!PG.dirty&&document.activeElement!==ed&&!ed.contains(document.activeElement)&&n.updated&&PG.ver&&n.updated!==PG.ver){ed.innerHTML=pgMdToHtml(n.text||'');PG.ver=n.updated;const ti=document.getElementById('pgTitle');if(ti&&document.activeElement!==ti)ti.value=n.title||''}}}
     else if(!id){const h=w.querySelector('.pghome');if(h&&!h.contains(document.activeElement))h.outerHTML=pgHomeHTML()}
     return}
-  const same=PG.cur===id;pgFlush();if(!same){PG.del='';PG.moving='';PG.link=null}PG.cur=id;PG.ver=n?.updated||'';pgDDClose();
-  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div>'+pgLayHTML()+'</div>'+pgTabsHTML('pg')+
-    '<div class="pgwrap lay-'+PG.lay+'" data-id="'+esc(id)+'" data-lay="'+PG.lay+'">'+(id?(n?pgPageHTML(n):'<div class="card empty"><h2>'+TL('Página não encontrada')+'</h2><p class="mut">'+TL('Ela pode ter sido apagada.')+'</p><a href="#notas">'+TL('Voltar para as páginas')+'</a></div>'):pgHomeHTML())+'</div></div>';
+  document.body.classList.add('pgwhite');const same=PG.cur===id;pgFlush();if(!same){PG.del='';PG.moving='';PG.link=null}PG.cur=id;PG.ver=n?.updated||'';
+  app.innerHTML='<div class="page pgpage"><div class="ph pgph"><div><h1>'+TL('Notas')+'</h1></div></div>'+pgTabsHTML('pg')+
+    '<div class="pgwrap lay-cards" data-id="'+esc(id)+'">'+(id?(n?pgPageHTML(n):'<div class="card empty"><h2>'+TL('Página não encontrada')+'</h2><p class="mut">'+TL('Ela pode ter sido apagada.')+'</p><a href="#notas">'+TL('Voltar para as páginas')+'</a></div>'):pgHomeHTML())+'</div></div>';
   pgPost()}
 function pgPost(){
   const ti=document.getElementById('pgTitle'),ed=document.getElementById('pgEd');
@@ -2725,10 +2708,7 @@ async function pgDelete(id){const n=noteOf(id);if(!n)return;const all=[n,...pgDe
 
 /* ---- eventos da árvore e da página ---- */
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
-  const tw=t.closest('[data-pgtw]');if(tw){e.preventDefault();const id=tw.dataset.pgtw,open=tw.classList.contains('open');if(open)PG.open.delete(id);else PG.open.add(id);pgOpenSave();const b=document.querySelector('.pgidx');if(b){b.innerHTML=pgIndexHTML();b.querySelector('[data-pgtw="'+CSS.escape(id)+'"]')?.focus()}return}
   const ad=t.closest('[data-pgadd]');if(ad){e.preventDefault();pgFlush();const id=pgCreate(ad.dataset.pgadd);PG.focusTitle=true;PG.treeOpen=false;location.hash='notas/'+id;return}
-  if(t.closest('[data-pgtree]')){PG.treeOpen=!PG.treeOpen;const w=document.querySelector('.pgwrap');w?.classList.toggle('treeopen',PG.treeOpen);t.closest('[data-pgtree]').setAttribute('aria-expanded',PG.treeOpen?'true':'false');if(PG.treeOpen)document.querySelector('#pgTreeBox a')?.focus();return}
-  if(t.closest('#pgTreeBox a.pgl')&&PG.treeOpen){PG.treeOpen=false}
   const fv=t.closest('[data-pgfav]');if(fv){const n=noteOf(fv.dataset.pgfav);if(!n)return;n.fav=!n.fav;db.doc('notes/'+n.id).update({fav:n.fav}).catch(()=>{});pgRerender();return}
   const mv=t.closest('[data-pgmove]');if(mv){t.closest('details.menu')?.removeAttribute('open');PG.moving=mv.dataset.pgmove;pgRerender();setTimeout(()=>document.querySelector('.pgmv .pgmvt:not([disabled])')?.focus(),0);return}
   if(t.closest('[data-pgmvx]')){PG.moving='';pgRerender();return}
@@ -2751,20 +2731,7 @@ document.addEventListener('dragover',e=>{if(!PG.drag)return;const r=e.target.clo
 document.addEventListener('drop',e=>{if(!PG.drag)return;const id=PG.drag,r=e.target.closest?.('[data-pgdrop]');const z=r?.classList.contains('dropb')?'before':r?.classList.contains('dropa')?'after':'in';
   pgDropClear();PG.drag='';document.body.classList.remove('pgdragging');if(!r)return;const tid=r.dataset.pgdrop;if(tid===id)return;e.preventDefault();pgMove(id,tid,tid?z:'in')});
 document.addEventListener('dragend',()=>{if(!PG.drag)return;PG.drag='';pgDropClear();document.body.classList.remove('pgdragging')});
-/* menu do caminho */
-function pgDDClose(){const d=document.getElementById('pgDD');if(d){d.remove();document.querySelector('.pgdd[aria-expanded="true"]')?.setAttribute('aria-expanded','false')}}
-function pgDDOpen(btn){const pid=btn.dataset.pgdd,was=btn.getAttribute('aria-expanded')==='true';pgDDClose();if(was)return;
-  const ks=pgKids(pid),d=document.createElement('div');d.id='pgDD';d.className='pgddm';d.setAttribute('role','menu');
-  d.innerHTML=(ks.length?ks.map(k=>'<a role="menuitem" href="#notas/'+esc(k.id)+'"'+(k.id===PG.cur?' aria-current="page"':'')+'>'+(k.kind==='inbox'?PGI_IN:pgKids(k.id).length?PGI_FOLD:PGI_DOC)+'<span>'+esc(pgTitle(k))+'</span>'+(pgKids(k.id).length?'<em>'+pgKids(k.id).length+'</em>':'')+'</a>').join(''):'<p class="small mut">'+TL('Nenhuma página aqui dentro.')+'</p>')+
-    (pid===PGINBOX?'':'<button type="button" role="menuitem" data-pgadd="'+esc(pid)+'">+ '+TL('Nova página aqui')+'</button>');
-  document.body.appendChild(d);const b=btn.getBoundingClientRect();d.style.top=(b.bottom+window.scrollY+6)+'px';d.style.left=Math.max(8,Math.min(b.left+window.scrollX-8,window.innerWidth-d.offsetWidth-8))+'px';
-  btn.setAttribute('aria-expanded','true');d.querySelector('a,button')?.focus()}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pgdd]');if(b){e.preventDefault();pgDDOpen(b);return}if(!e.target.closest?.('#pgDD'))pgDDClose();else if(e.target.closest('a,button'))setTimeout(pgDDClose,0)},true);
-document.addEventListener('keydown',e=>{const d=document.getElementById('pgDD');if(!d)return;
-  if(e.key==='Escape'){e.preventDefault();const b=document.querySelector('.pgdd[aria-expanded="true"]');pgDDClose();b?.focus();return}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const it=[...d.querySelectorAll('a,button')],i=it.indexOf(document.activeElement);if(!it.length)return;e.preventDefault();it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()}
-  if(e.key==='Tab')pgDDClose()});
-window.addEventListener('hashchange',pgDDClose);window.addEventListener('resize',pgDDClose);
+window.addEventListener('hashchange',()=>{const r=route();if(!(r==='notas'||r.startsWith('notas/'))||r==='notas/lista')document.body.classList.remove('pgwhite')});
 /* buscar página (Ctrl+P) */
 const PGF={q:'',i:0};
 function pgFindList(){const q=nrm(PGF.q.trim());let l=notes.filter(n=>!q||nrm(pgTitle(n)+' '+(n.title?'':String(n.text||'').slice(0,200))).includes(q));
@@ -2786,7 +2753,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){e.preventDefault();document.getElementById('pgFindIn')?.focus()}},true);
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-pgfind]')){e.preventDefault();pgFindOpen();return}
   const m=document.getElementById('pgFind');if(!m)return;const o=e.target.closest('[data-pgfi]');if(o){pgFindClose(+o.dataset.pgfi);return}if(!e.target.closest('.pgfbox'))pgFindClose()});
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pglay]');if(!b)return;PG.lay=b.dataset.pglay;try{localStorage.setItem('praxis-pglayout',PG.lay)}catch(x){}pgRerender()});
 function pgEnt(){
   const id=route().slice(9),lib=id==='conceitos',c=id&&!lib?cpt(id):null;
   if(id&&!lib&&!c)return '<div class="page"><div class="card empty"><h2>'+TL('Conceito não encontrado')+'</h2><button data-enew>'+TL('Entender um conceito')+'</button></div></div>';

@@ -6,13 +6,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 - **Notas em páginas, como no Notion.** A página Notas ganhou duas abas: **Páginas** (nova, padrão) e **Lista** (a visualização de antes, sem mudanças).
-  - **Sem barra lateral, três layouts em teste** (seletor "Layout em teste" no topo de Notas; a escolha fica guardada no navegador). Em todos: caminho no topo (Notas / A / B), Favoritos, Caixa de entrada, "Buscar" com Ctrl+P (procura qualquer página pelo nome) e arrastar para mover — soltar em cima de uma página coloca dentro dela, soltar numa parte do caminho leva para aquele nível.
-    - **Cartões:** o início mostra as páginas de primeiro nível como cartões; dentro de uma página, as subpáginas aparecem como cartões acima do texto. Arrastar um cartão para o meio de outro aninha; para a borda, reordena.
-    - **Índice:** o início é um índice recolhível com recuo; a página abre só com o texto e lista as subpáginas no fim.
-    - **Caminho:** a seta depois de cada parte do caminho abre um menu com as páginas que estão dentro dela; o início é uma lista simples.
-  - **Página aberta** com o caminho no topo (A / B / C), título grande e um editor que já mostra o texto formatado. Barra de botões: texto, títulos 1 a 3, negrito, itálico, riscado, código, lista, lista numerada, checklist (clique na caixinha para marcar), citação, bloco de código, divisor, link, imagem e subpágina (cria a página e põe o link no texto). Tab e Shift+Tab mudam o nível na lista. Salva sozinho enquanto você escreve.
-  - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, aparecem nela. Dá para arrastar de lá para qualquer página.
-  - No celular, a árvore aparece na página inicial de Notas e, com uma página aberta, pelo botão "Páginas"; a barra de formatação vira uma linha que rola para o lado.
+  - **Páginas em cartões, sem barra lateral.** O início mostra Favoritos e as páginas de primeiro nível como cartões (a Caixa de entrada é um deles); dentro de uma página, as subpáginas aparecem como cartões acima do texto, com "+ Nova subpágina". Caminho no topo (Notas / A / B) para subir de nível e "Buscar" com Ctrl+P para achar qualquer página pelo nome.
+  - **Arrastar para mover:** soltar um cartão no meio de outro coloca dentro dele; na borda esquerda ou direita, reordena; numa parte do caminho, leva para aquele nível ("Notas" = primeiro nível). "Mover para…" no menu da página faz o mesmo sem arrastar.
+  - **Fundo branco** na aba Páginas no modo claro, como no Notion.
+  - **Página aberta** com título grande e um editor que já mostra o texto formatado. Barra de botões: texto, títulos 1 a 3, negrito, itálico, riscado, código, lista, lista numerada, checklist (clique na caixinha para marcar), citação, bloco de código, divisor, link, imagem e subpágina (cria a página e põe o link no texto). Tab e Shift+Tab mudam o nível na lista. Salva sozinho enquanto você escreve.
+  - **Caixa de entrada:** o que você anota pelo botão Anotar, e as notas que já existiam, aparecem nela. Dá para arrastar de lá para qualquer página ou para uma parte do caminho.
+  - No celular, os cartões ficam em duas colunas e a barra de formatação vira uma linha que rola para o lado.
   - Colar texto de outro site mantém títulos, negrito, listas e links, e descarta cores e estilos. Colar ou arrastar uma imagem envia a imagem.
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
