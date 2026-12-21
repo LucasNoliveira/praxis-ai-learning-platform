@@ -22,6 +22,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
 ### Alterado
+- **Entender abre nos seus conceitos.** A página mostra primeiro "Para rever hoje" e a lista (busca, assunto e estado); o formulário de dúvida nova fica em "+ Novo conceito", numa página própria (`#entender/novo`), com o cursor já na pergunta. As abas "Novo conceito" e "Meus conceitos" saíram. Quem ainda não tem conceitos cai direto no formulário, e os atalhos de outras telas ("Me explica este item", "Não entendi o que anotei", Assistente) continuam abrindo o formulário preenchido.
 - **Confirmação em janela.** Apagar ou descartar qualquer coisa (página, nota, assunto, item, pasta, livro de referência, exercício, diagrama, laboratório, evento da agenda, feedbacks do Entender), marcar um item como "Já sei" e trocar o texto pelo do Notion abrem uma janela que diz o que vai acontecer, com Cancelar e o botão da ação. Antes, o próprio botão virava "Confirmar: …" por 4 segundos. A janela abre com o foco em Cancelar; Esc ou clicar fora cancelam.
 - **Cor dos ícones** de assuntos, pastas e páginas de notas: o seletor de ícone ganhou a linha "Cor do ícone" (automática ou 9 cores, ajustadas ao tema claro e escuro). A cor vale também para logos de tecnologia e, nos assuntos sem ícone, para o ponto colorido. "Automática" volta à cor de antes.
 - O cartão Agenda, em Hoje, mostra o ícone do Google Agenda.

@@ -1170,6 +1170,8 @@ body.focus .nfab{bottom:96px}
 .npbox textarea{width:100%;min-height:180px;resize:vertical}
 .npbox .eacts{margin-top:10px}
 .nctx{margin:0 0 12px}
+.ehome{align-items:flex-start}.enewb{flex:none;white-space:nowrap}
+@media (max-width:560px){.ehome{flex-wrap:wrap}}
 .npdest{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .npdest>span{font-size:14px;color:var(--mut)}
 .npdb{display:inline-flex;align-items:center;gap:6px;min-height:36px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:500;font-size:14px}
@@ -1412,6 +1414,7 @@ Object.assign(EN,{'Tirar o ícone':'Remove icon','Mudar o ícone da página':'Ch
 Object.assign(EN,{'Cor do ícone':'Icon color','Automática':'Automatic','automática':'automatic','Cor':'Color'});
 Object.assign(EN,{'Cancelar':'Cancel','Confirmar':'Confirm','Marcar “':'Mark “','” como já sabido?':'” as already known?','O item pula a fase de aprendizado e vai direto para a revisão, que começa amanhã.':'The item skips the learning phase and goes straight to review, starting tomorrow.','Já sei':'I know it','Remover o item “':'Remove the item “','O item e o progresso dele saem do roadmap. Não dá para desfazer.':'The item and its progress leave the roadmap. This can’t be undone.','Remover':'Remove','Apagar o assunto “':'Delete the subject “','Some o roadmap':'The roadmap goes away',' com ':' with ',', junto com materiais, projetos e laboratórios. Não dá para desfazer.':', along with materials, projects and labs. This can’t be undone.','Apagar':'Delete','Remover o livro “':'Remove the book “','Os capítulos dele deixam de ser usados nos exercícios. O assunto e os itens continuam.':'Its chapters stop being used in exercises. The subject and its items stay.','Descartar este exercício?':'Discard this exercise?','O que você escreveu até agora se perde, e o exercício vai para Descartados no histórico.':'What you wrote so far is lost, and the exercise goes to Discarded in the history.','Descartar':'Discard','Limpar o diagrama?':'Clear the diagram?','Todas as caixas e setas somem.':'All boxes and arrows go away.','Limpar':'Clear','Apagar “':'Delete “','Também apaga ':'Also deletes ','subpágina':'subpage','subpáginas':'subpages',' dentro dela. ':' inside it. ','Não dá para desfazer.':'This can’t be undone.','Apagar esta nota?':'Delete this note?','Trocar o texto pelo do Notion?':'Replace the text with Notion’s?','O texto desta nota no praxis é substituído pela versão que está no Notion.':'This note’s text in praxis is replaced by the version in Notion.','Substituir':'Replace','Apagar a pasta “':'Delete the folder “','Remover este evento da agenda?':'Remove this event from your calendar?','Ele sai do seu Google Agenda.':'It is removed from your Google Calendar.','Tirar o laboratório da lista?':'Remove the lab from the list?','Apagar os feedbacks?':'Delete the feedback?','O Entender esquece o que aprendeu com as suas avaliações das explicações. O que você escreveu nas preferências continua.':'Understand forgets what it learned from your ratings of explanations. What you wrote in the preferences stays.'});
 Object.assign(EN,{'Salvar em':'Save to','Notas (início)':'Notes (home)','Buscar página…':'Search pages…','Buscar página':'Search pages','Nenhuma página com esse nome.':'No page with that name.'});
+Object.assign(EN,{'Entender':'Understand','Os conceitos que você já estudou. Os de hoje pedem que você responda de memória antes de reler.':'The concepts you have studied. Today’s ones ask you to answer from memory before rereading.','+ Novo conceito':'+ New concept'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -2156,7 +2159,7 @@ async function entManual(f){
 function entOpen(o={}){
   ent={...entNew(),...o};
   if(o.cid){location.hash='entender/'+o.cid;return}
-  if(route()==='entender')render();else location.hash='entender';
+  if(route()==='entender/novo')render();else location.hash='entender/novo';
   if(o.auto)entExplain();
 }
 /* ----- página ----- */
@@ -2253,6 +2256,10 @@ function entForm(){
 }
 function entDueHTML(){const due=cptDue();
   return due.length?'<section class="card elist"><div class="ch"><h2>'+TL('Para rever hoje')+'</h2></div>'+due.map(c=>'<button type="button" class="erec" data-crev="'+esc(c.id)+'"><b>'+esc(c.title)+'</b><span class="mut small">'+TL('responda de memória antes de reler')+'</span></button>').join('')+'</section>':''}
+function entHomeHTML(){
+  return '<div class="page ent"><div class="ph ehome"><div><h1>'+TL('Entender')+'</h1><p class="mut">'+TL('Os conceitos que você já estudou. Os de hoje pedem que você responda de memória antes de reler.')+'</p></div><button type="button" class="enewb" data-enew>'+TL('+ Novo conceito')+'</button></div>'+entDueHTML()+entLibBox()+'</div>'}
+function entNewPageHTML(){
+  return '<div class="page ent">'+(concepts.length?'<div class="crumb"><a href="#entender">'+TL('Entender')+'</a> / '+TL('Novo conceito')+'</div>':'')+'<div class="ph"><div><h1>'+TL('Entender um conceito')+'</h1><p class="mut">'+TL('Traga o que você leu, assistiu ou estudou e travou. A explicação vem em camadas, você confere se entendeu e a IA sugere onde isso entra na sua praxis.')+'</p></div></div>'+entForm()+entStyleHTML()+'</div>'}
 function entTabsHTML(t){const n=concepts.length;
   return '<nav class="stabs entabs" aria-label="'+TL('Seções do Entender')+'"><a href="#entender"'+(t==='novo'?' aria-current="page"':'')+'>'+TL('Novo conceito')+'</a><a href="#entender/conceitos"'+(t==='lib'?' aria-current="page"':'')+'>'+TL('Meus conceitos')+(n?' <span class="cnt">'+n+'</span>':'')+'</a></nav>'}
 function entExpHTML(c){
@@ -2936,7 +2943,10 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-pgfind]')){e.preventDefault();pgFindOpen();return}
   const m=document.getElementById('pgFind');if(!m)return;const o=e.target.closest('[data-pgfi]');if(o){pgFindClose(+o.dataset.pgfi);return}if(!e.target.closest('.pgfbox'))pgFindClose()});
 function pgEnt(){
-  const id=route().slice(9),lib=id==='conceitos',c=id&&!lib?cpt(id):null;
+  let id=route().slice(9);if(id==='conceitos'){setTimeout(()=>location.replace('#entender'),0);id=''}
+  if(id==='novo'||(!id&&!concepts.length)){if(ent.cid)ent=entNew();return entNewPageHTML()}
+  if(!id){if(ent.cid)ent=entNew();return entHomeHTML()}
+  const lib=false,c=cpt(id);
   if(id&&!lib&&!c)return '<div class="page"><div class="card empty"><h2>'+TL('Conceito não encontrado')+'</h2><button data-enew>'+TL('Entender um conceito')+'</button></div></div>';
   if(!c&&ent.cid)ent=entNew();
   if(!c)return '<div class="page ent"><div class="ph"><div><h1>'+TL('Entender um conceito')+'</h1><p class="mut">'+TL('Traga o que você leu, assistiu ou estudou e travou. A explicação vem em camadas, você confere se entendeu e a IA sugere onde isso entra na sua praxis.')+'</p></div></div>'+entTabsHTML(lib?'lib':'novo')+(lib?entDueHTML()+entLibBox():entForm()+(ent.stage==='pre'?'':entDueHTML())+entStyleHTML())+'</div>';
@@ -2987,7 +2997,7 @@ document.addEventListener('click',e=>{
   if(d.eskip!=null){entRoute();return}
   if(d.eapply!=null){entApply(+d.eapply);return}
   if(d.eman!=null){ent.manual=true;render();return}
-  if(d.enew!=null){ent=entNew();if(route()==='entender')render();else location.hash='entender';return}
+  if(d.enew!=null){ent=entNew();if(route()==='entender/novo')render();else location.hash='entender/novo';setTimeout(()=>document.querySelector('#entF [name=q]')?.focus(),40);return}
   if(d.eshow!=null){ent.showExp=true;render();return}
   if(d.crev){ent={...entNew(),cid:d.crev,review:true,showExp:false};location.hash='entender/'+d.crev;if(route()==='entender/'+d.crev)render();return}
   if(d.efill){const sid=d.efill;go('a-'+sid);setTimeout(()=>fillRoadmap(sid),60);return}
@@ -4199,7 +4209,7 @@ function asstToolsAll(){
     T('analyze_progress','Gera uma análise do progresso do aluno num assunto: resumo, pontos fortes, fracos e próximo passo.',{subject_id:S},['subject_id'],i=>TL('Analisando seu progresso'),
       async i=>{const sid=reqSid(i.subject_id);await analyze(sid);const d=(await db.doc('subjects/'+sid).get()).data();return d?.analysis||{erro:TL('sem análise')}}),
     T('open_page','Mostra ao aluno um botão para abrir uma página da plataforma.',{page:{type:'string',enum:['hoje','assuntos','assunto','materiais','projetos','referencias','historico','notas','conceitos']},subject_id:S},['page'],i=>TL('Preparando atalho'),
-      async i=>{const p=String(i.page);const sid=i.subject_id?reqSid(i.subject_id):'';const nav=p==='projetos'&&!sid?'projetos':p==='hoje'?'inicio':p==='historico'?'historico':p==='notas'?'notas':p==='conceitos'?'entender/conceitos':p==='assuntos'||!sid?'assuntos':'a-'+sid;
+      async i=>{const p=String(i.page);const sid=i.subject_id?reqSid(i.subject_id):'';const nav=p==='projetos'&&!sid?'projetos':p==='hoje'?'inicio':p==='historico'?'historico':p==='notas'?'notas':p==='conceitos'?'entender':p==='assuntos'||!sid?'assuntos':'a-'+sid;
         asst.actions.push({label:{hoje:TL('Ir para Hoje'),assuntos:TL('Ver assuntos'),historico:TL('Ver histórico'),notas:TL('Ver notas'),conceitos:TL('Ver meus conceitos'),assunto:TL('Abrir assunto'),materiais:TL('Ver materiais'),projetos:TL('Ver projetos'),referencias:TL('Livros de referência')}[p]||TL('Abrir'),nav,tab:p==='materiais'?'mat':p==='projetos'?'proj':p==='referencias'?'ref':p==='assunto'?'roadmap':''});return {ok:true}}),
     T('request_book','Mostra um botão para o aluno escolher um livro (PDF ou EPUB). purpose: "novo" cria um assunto a partir do livro; "capitulos" adiciona capítulos ao livro de origem; "referencia" usa o livro como material de apoio de um assunto existente.',{purpose:{type:'string',enum:['novo','capitulos','referencia']},subject_id:S},['purpose'],i=>TL('Preparando o envio do livro'),
       async i=>{const p=String(i.purpose);const sid=p==='novo'?'':reqSid(i.subject_id);asst.actions.push({label:p==='novo'?TL('Escolher o livro'):p==='capitulos'?TL('Escolher capítulos'):TL('Escolher livro de referência'),book:p,sid});return {ok:true}}),
