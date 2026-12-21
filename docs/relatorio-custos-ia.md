@@ -19,7 +19,7 @@ Todos os valores são estimativas, feitas a partir dos prompts medidos no códig
 
 A praxis é uma plataforma pessoal de estudo que transforma qualquer objetivo de aprendizado em prática deliberada. O aluno descreve o que quer aprender, e a IA monta um roadmap, gera exercícios abertos, corrige com nota de 0 a 5 e agenda as revisões por repetição espaçada.
 
-- **Público:** quem estuda por conta própria, principalmente tecnologia (Docker, SQL, arquitetura, linguagens), mas qualquer assunto serve.
+- **Público:** quem estuda por conta própria, programação (Docker, SQL, arquitetura, linguagens) e matemática.
 - **Onde roda:** é um único arquivo HTML publicado como artefato no claude.ai. Abre no navegador ou no app do Claude, sem servidor próprio, sem instalação e sem chave de API.
 - **Dados:** ficam no banco do próprio artefato, separados por conta. O código-fonte está no repositório ai-learning-anki.
 - **Idiomas:** interface e conteúdo gerado em português ou inglês.

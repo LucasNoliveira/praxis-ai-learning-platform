@@ -95,7 +95,7 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Proposta.**
   - De vez em quando (ex.: 1 a cada 4 exercícios de um item em revisão), gerar um exercício de explicação: "explique por que…", "o que aconteceria se…", "compare A e B".
   - Depois de um acerto no modo aprendizado, pergunta curta opcional: "Explique com suas palavras por que sua resposta funciona". A IA comenta lacunas na explicação.
-  - Combina bem com assuntos conceituais (arquitetura, sistemas distribuídos, teologia, história).
+  - Combina bem com assuntos conceituais (arquitetura, sistemas distribuídos, demonstrações em matemática).
 - **Onde mexer.** Prompt de `generate` (formato "explicação" com frequência controlada), `renderResult` (campo opcional de autoexplicação), correção.
 - **Pronto quando.** Exercícios de explicação aparecem numa frequência definida; a autoexplicação opcional é corrigida e registrada no histórico.
 

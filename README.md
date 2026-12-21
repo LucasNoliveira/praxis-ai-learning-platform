@@ -6,6 +6,8 @@
 
 ---
 
+praxis is focused on **programming and mathematics**.
+
 From the Greek *praxis*, "practice". You describe what you want to learn, and praxis turns it into a roadmap of concepts that you master by doing: exercises, code, diagrams and real hands-on labs. Each concept comes back for spaced repetition, Anki-style, at growing intervals.
 
 It runs as a **Claude artifact**: a single page (`index.html`) with its own database and access to Claude. There is no server and no API key, and the AI runs on the user's own Claude plan.

@@ -6,7 +6,7 @@ Documento para entregar a uma IA que vai ajudar a evoluir, manter ou usar esta p
 
 ## 1. O que é
 
-Uma **plataforma pessoal de estudo**. Ela junta repetição espaçada (estilo Anki) com uma IA que monta o plano de estudo, gera os exercícios, corrige e acompanha o domínio de cada assunto.
+Uma **plataforma pessoal de estudo de programação e matemática** (o foco é esse; a ideia de servir a qualquer área foi descartada em 21/12/2026, ver `docs/proposta-multidisciplinar.md`). Ela junta repetição espaçada (estilo Anki) com uma IA que monta o plano de estudo, gera os exercícios, corrige e acompanha o domínio de cada assunto.
 
 O fluxo básico:
 
