@@ -19,8 +19,8 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | prefs | string? | preferências de exercício do aluno para o assunto (usadas na geração, na correção e no roadmap) |
 | exatas | boolean? | assunto de exatas (problemas com resposta conferida); vazio = decide pelo nome e objetivo |
 | source | objeto? | livro de origem: `{kind pdf\|epub, unit p\|sec, title, file, pages, fp, sections:[{i,title,p0,p1}], imported:[i]}`; `fp` identifica o arquivo ao adicionar capítulos |
-| toc | array? | partes importadas, sem o texto: `[{id, n, title, p0, p1, unit, book, role?}]`; `role: ref` = livro de referência |
-| import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, newIds[], done, total, added, error}` |
+| toc | array? | partes importadas, sem o texto: `[{id, n, title, p0, p1, unit, book, role?, url?}]`; `role: ref` = referência (livro ou site); `url` só nos sites, e aí `unit` é `s` (seções da página) |
+| import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, kind?, newIds[], done, total, added, error}`; `kind: site` quando a referência é uma página da web |
 
 ### `items/<subjectId>--<slug>`
 | Campo | Tipo | Notas |
@@ -81,13 +81,14 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | qa | array? | dúvidas sobre a correção: `[{q, a}]` (até 12) |
 
 ### `chunks/<subjectId>--c<n>`
-Partes de um livro importado, com até ~80 mil caracteres cada (um ou mais capítulos; capítulo grande vira "parte 1, 2…").
+Partes de um livro ou site importado, com até ~80 mil caracteres cada (um ou mais capítulos; capítulo grande vira "parte 1, 2…").
 
 | Campo | Tipo | Notas |
 |---|---|---|
 | subject, n, title, book | | `book` = título do livro de origem |
 | secs | number[] | índices dos capítulos (`source.sections`) contidos nesta parte |
-| p0, p1, unit | | páginas (`p`) ou seções do EPUB (`sec`) |
+| p0, p1, unit | | páginas (`p`), seções do EPUB (`sec`) ou seções de uma página da web (`s`) |
+| role, url | | `role: ref` nas referências; `url` = endereço da página, nos sites (partes de até ~14 mil caracteres) |
 | text | string | texto extraído |
 | resumo, conceitos | | gerados pela IA na importação |
 

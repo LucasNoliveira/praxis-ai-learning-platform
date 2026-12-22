@@ -1170,6 +1170,10 @@ body.focus .nfab{bottom:96px}
 .npbox textarea{width:100%;min-height:180px;resize:vertical}
 .npbox .eacts{margin-top:10px}
 .nctx{margin:0 0 12px}
+.refb{display:flex;gap:8px;flex-wrap:wrap}
+.sitef{margin:10px 0 14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sitef .fnrow{display:flex;gap:8px;flex-wrap:wrap}.sitef input{flex:1 1 260px;min-width:0}
+.lrow .refn,.refn{display:flex;align-items:center;gap:8px}.refn svg{color:var(--mut);flex:none}.refn a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}.refn a:hover{text-decoration-color:currentColor}
 .sja{position:relative;cursor:pointer}.sja:hover{border-color:var(--ink)}.sja:focus-within{border-color:var(--acc)}
 .sjlink{color:inherit;text-decoration:none}.sjlink::after{content:'';position:absolute;inset:0;border-radius:inherit}.sjlink:focus-visible{outline:none}
 .sja button,.sja .cgrip{position:relative;z-index:1}.sjaf button{flex:none;white-space:nowrap}
@@ -1507,6 +1511,7 @@ Object.assign(EN,{'dominados':'mastered','aprendendo':'learning','a começar':'n
 Object.assign(EN,{'Próximo':'Next',' dominados':' mastered'});
 Object.assign(EN,{'Preferências de exercício…':'Exercise preferences…','A IA está analisando o seu progresso…':'The AI is analyzing your progress…','Pedir algo à IA sobre ':'Ask the AI something about ','Prática':'Practice','Fontes':'Sources','O que falta no roadmap de ':'What is missing from the ',' para o meu objetivo?':' roadmap for my goal?','Deixe os exercícios de ':'Make the ',' mais práticos':' exercises more hands-on','Expandir com IA':'Expand with AI'});
 Object.assign(EN,{'Revisar {n}':'Review {n}'});
+Object.assign(EN,{'Introdução':'Introduction','Cole um link completo, começando com https://':'Paste a full link starting with https://','Para ler sites, conecte o Exa nas configurações do Claude.':'To read websites, connect Exa in Claude’s settings.','Crie o roadmap antes de adicionar referências.':'Create the roadmap before adding references.','Lendo a página…':'Reading the page…','Lendo a página… (parte {n})':'Reading the page… (part {n})','A página veio vazia ou muito curta. Ela pode exigir login ou ser montada só com JavaScript.':'The page came back empty or too short. It may require a login or be rendered only with JavaScript.','Não consegui dividir a página em partes.':'I couldn’t split the page into parts.','Esta página já é uma referência deste assunto.':'This page is already a reference for this subject.','Não consegui ler o site: ':'I couldn’t read the site: ','Link da página':'Page link','Lendo…':'Reading…','Ler e adicionar':'Read and add','A página inteira é lida e dividida pelos títulos dela. A IA resume cada parte e liga aos itens do roadmap, como faz com um livro.':'The whole page is read and split by its headings. The AI summarizes each part and links it to roadmap items, just like a book.','Livros e sites de referência':'Reference books and sites','Adicionar site':'Add site','Adicionar livro':'Add book','site · ':'site · ','livro · ':'book · ','Nenhuma ainda. Um livro ou uma página de documentação dá contexto, boas práticas e exemplos aos exercícios sem mudar o foco do roadmap. A IA também pode sugerir itens que a referência cobre e que fazem sentido para o seu objetivo.':'None yet. A book or a documentation page gives exercises context, good practices and examples without changing the roadmap’s focus. The AI can also suggest items the reference covers that fit your goal.','Última importação: site ligado a ':'Last import: site linked to ','Remover a referência “':'Remove the reference “','As partes dela deixam de ser usadas nos exercícios. O assunto e os itens continuam.':'Its parts stop being used in exercises. The subject and its items stay.','Guardar as partes da página':'Save the page’s parts','Ligar o site aos itens do roadmap':'Link the site to roadmap items','Adicionando site de referência…':'Adding reference site…'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
 const ICON_EN={"database": "Database", "box": "Container", "code": "Code", "braces": "Braces", "terminal": "Terminal", "workflow": "Pipeline", "infinity": "Loop", "branch": "Git", "layers": "Layers", "network": "Network", "server": "Server", "cloud": "Cloud", "shapes": "Shapes", "blocks": "Blocks", "monitor": "Screen", "phone": "Phone", "cpu": "Processor", "drive": "Drive", "zap": "Energy", "shield": "Shield", "key": "Key", "bug": "Bug", "gauge": "Performance", "chart": "Chart", "sigma": "Sigma", "sparkles": "Sparkles", "bulb": "Idea", "flask": "Flask", "atom": "Atom", "leaf": "Leaf", "heart": "Heart", "wrench": "Wrench", "music": "Music", "palette": "Palette", "pen": "Pen", "languages": "Languages", "chat": "Chat", "book": "Book", "cap": "Graduation", "landmark": "Landmark", "scale": "Scale", "cross": "Cross", "globe": "Globe", "compass": "Compass", "briefcase": "Briefcase", "checks": "Checklist", "target": "Target", "rocket": "Rocket"};
 const LDIR='\n\nIMPORTANT: the learner uses this platform in English. Write every text meant for the learner (titles, prompts, feedback, explanations, names of items and modules, labels, suggestions, messages) in English, even though these instructions are in Portuguese. Keep JSON keys exactly as specified.';
@@ -2077,9 +2082,9 @@ function renderNew(app){
 }
 function importCard(s){
   const im=s.import||{},run=importing.has(s.id),pct=im.total?Math.round(100*(im.done||0)/im.total):0,add=im.mode==='add',ref=im.mode==='ref';
-  const steps=[['salvando',TL('Guardar capítulos')],['resumindo',TL('IA lê cada parte')+(im.total?' ('+(im.done||0)+TL(' de ')+im.total+')':'')],['montando',ref?TL('Ligar o livro aos itens do roadmap'):add?TL('Acrescentar itens ao roadmap'):TL('Montar o roadmap')]];
+  const site=im.kind==='site',steps=[['salvando',site?TL('Guardar as partes da página'):TL('Guardar capítulos')],['resumindo',TL('IA lê cada parte')+(im.total?' ('+(im.done||0)+TL(' de ')+im.total+')':'')],['montando',ref?(site?TL('Ligar o site aos itens do roadmap'):TL('Ligar o livro aos itens do roadmap')):add?TL('Acrescentar itens ao roadmap'):TL('Montar o roadmap')]];
   const idx=steps.findIndex(x=>x[0]===im.state);
-  return '<div class="card imp"><h2 style="font-size:22px;margin-bottom:6px">'+(run?(ref?TL('Adicionando livro de referência…'):add?TL('Adicionando capítulos…'):TL('Importando o livro…')):im.error?TL('A importação parou'):TL('Importação pausada'))+'</h2><p class="mut small" style="margin:0 0 14px">'+(run?TL('Pode navegar pela plataforma, mas mantenha esta aba aberta até terminar.'):TL('O que já foi lido está salvo. Continue de onde parou.'))+'</p>'+
+  return '<div class="card imp"><h2 style="font-size:22px;margin-bottom:6px">'+(run?(ref?(site?TL('Adicionando site de referência…'):TL('Adicionando livro de referência…')):add?TL('Adicionando capítulos…'):TL('Importando o livro…')):im.error?TL('A importação parou'):TL('Importação pausada'))+'</h2><p class="mut small" style="margin:0 0 14px">'+(run?TL('Pode navegar pela plataforma, mas mantenha esta aba aberta até terminar.'):TL('O que já foi lido está salvo. Continue de onde parou.'))+'</p>'+
   '<ol class="steps">'+steps.map((x,i)=>'<li class="'+(i<idx?'done':i===idx?'now':'')+'">'+esc(x[1])+'</li>').join('')+'</ol>'+
   '<div class="bar" style="margin:12px 0"><i class="b-rev" style="width:'+(im.state==='montando'?100:pct)+'%"></i></div>'+
   (im.error?'<p class="msg err">'+esc(im.error)+'</p>':'')+(run?'<div class="spin" style="margin:14px 0 0"></div>':'<div style="margin-top:14px"><button data-imp="'+esc(s.id)+'"'+(sample?'':' disabled')+TL('>Continuar importação</button></div>'))+'</div>';
@@ -2113,21 +2118,70 @@ function pgSubject(s){
   const tab=subTabN(subTab[s.id]);
   return TL('<div class="page"><div class="crumb"><a href="#assuntos">Assuntos</a> / ')+fCrumb(s)+esc(s.name)+'</div>'+
   '<div class="ph sph"><div><h1 class="sh1"><button type="button" class="icobtn'+(hasIco(s.icon)?'':' empty')+'" data-icopick="'+esc(s.id)+'" style="color:'+icoCol(s.id)+'" aria-label="'+(hasIco(s.icon)?TL('Trocar o ícone de '):TL('Escolher um ícone para '))+esc(s.name)+'" title="'+(hasIco(s.icon)?TL('Trocar ícone'):TL('Escolher ícone'))+'">'+(hasIco(s.icon)?icoSVG(s.icon,26):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+'</button><span>'+esc(s.name)+'</span></h1><p class="mut" style="margin:8px 0 0;max-width:72ch">'+esc(s.goal)+'</p>'+srcLine+(prefEdit===s.id?prefsLine(s):'')+'</div>'+delMenu+'</div>'+(imping?importCard(s):'')+
-  sProgHTML(c)+sNowHTML(s,due,nx,ex,list.length)+sAskLine(s)+subTabs(s)+(tab!=='roadmap'?(tab==='pratica'?'<h2 class="stsec">'+TL('Projetos')+'</h2>'+pgProjects(s)+'<h2 class="stsec">'+TL('Laboratórios')+'</h2>'+pgLabs(s):tab==='fontes'?'<h2 class="stsec">'+TL('Materiais')+'</h2>'+pgMaterials(s)+'<h2 class="stsec">'+TL('Livros de referência')+'</h2>'+refSection(s,imping):notesSubPage(s))+'</div>':
+  sProgHTML(c)+sNowHTML(s,due,nx,ex,list.length)+sAskLine(s)+subTabs(s)+(tab!=='roadmap'?(tab==='pratica'?pgProjects(s)+'<h2 class="stsec">'+TL('Laboratórios')+'</h2>'+pgLabs(s):tab==='fontes'?'<h2 class="stsec">'+TL('Materiais')+'</h2>'+pgMaterials(s)+refSection(s,imping):notesSubPage(s))+'</div>':
   (list.length?'':emptyRm(s))+(busy==='anl'?'<p class="msg">'+TL('A IA está analisando o seu progresso…')+'</p>':'')+expandCard(s)+
   (a?TL('<details class="card analysis" open><summary style="cursor:pointer;list-style:none"><h3>Análise da IA <span class="mut small" style="font-weight:400">· ')+esc(fmtD(a.date))+'</span></h3></summary><p style="margin:10px 0">'+esc(a.resumo)+'</p>'+(a.fortes?.length?TL('<b class="small">Pontos fortes</b><ul class="small">')+a.fortes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.fracos?.length?TL('<b class="small">A reforçar</b><ul class="small">')+a.fracos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(a.proximo_passo?TL('<p class="small" style="margin:0"><b>Próximo passo:</b> ')+esc(a.proximo_passo)+'</p>':'')+'</details>':'')+
   mods.map(m=>{const d=m.l.filter(i=>i.status==='revisao').length,done=d===m.l.length,k=s.id+'|'+m.n,open=k in modOpen?modOpen[k]:!done,dn=m.l.filter(isDue).length;
     return '<details class="mod" data-modk="'+esc(k)+'"'+(open?' open':'')+'><summary class="modh"><span class="modc" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><h3>'+esc(m.n)+'</h3><span class="mut small">'+(dn?'<span class="sjdue sm">'+plural(dn,TL('revisão'),TL('revisões'))+'</span> ':'')+d+'/'+m.l.length+TL(' dominados')+'</span></summary><div class="items">'+m.l.map(itemHTML).join('')+'</div></details>'}).join('')+
   TL('<form class="addi" id="ai"><input name="n" required placeholder="Adicionar item ao roadmap" aria-label="Nome do item"><input name="m" placeholder="Módulo" list="mods" aria-label="Módulo" style="flex:0 1 200px"><datalist id="mods">')+mods.map(m=>'<option value="'+esc(m.n)+'">').join('')+TL('</datalist><button class="sec">Adicionar</button></form></div>'));
 }
+let siteF={};
+const GLOBE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>',
+  BOOKI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg>';
+/* lê a página inteira pelo Exa, em partes de até ~38 mil caracteres */
+async function siteFetch(u,onPart){
+  let off=0,out='',title='',k=0;
+  while(k<8){k++;onPart?.(k);
+    const r=await mcp.callTool(EXA,'web_fetch_exa',{urls:[u],maxCharacters:38000,...(off?{offset:off}:{})});let t=resultText(r);
+    if(/^\s*[\[{]/.test(t)){try{const j=JSON.parse(t);const p=Array.isArray(j)?j[0]:(j.results?.[0]||j);t=(p.title?'# '+p.title+'\n':'')+String(p.text||p.content||'')}catch(e){}}
+    const hd=t.match(/^\s*#\s+(.+)\n(?:URL:.*\n)?/);if(hd){if(!title)title=hd[1].trim();t=t.slice(hd[0].length)}
+    const nx=t.match(/\[Showing characters \d+ to \d+\.[^\]]*offset=(\d+)[^\]]*\]\s*$/);if(nx)t=t.slice(0,nx.index);
+    out+=t;if(!nx)break;off=+nx[1];if(out.length>300000)break}
+  return {title,text:out.trim(),partial:k>=8}}
+/* divide pelo markdown: títulos #, ## e ### fora de blocos de código */
+function siteSections(text,title){
+  const L=text.split('\n'),secs=[];let cur={title:TL('Introdução'),lines:[]},fence=false;
+  for(const l of L){if(/^\s*(```|~~~)/.test(l))fence=!fence;const m=!fence&&l.match(/^(#{1,3})\s+(.+?)\s*#*\s*$/);
+    if(m){if(cur.lines.join('').trim())secs.push(cur);cur={title:m[2].replace(/[*_`]/g,'').trim(),lines:[l]}}else cur.lines.push(l)}
+  if(cur.lines.join('').trim())secs.push(cur);
+  const seen=new Set();return secs.map((x,i)=>({i,title:x.title.slice(0,140),p0:i+1,p1:i+1,text:x.lines.join('\n').trim()})).filter(x=>{const k=x.text.slice(0,400);if(seen.has(k))return false;seen.add(k);return x.text.length>40})}
+async function siteImport(sid,url){
+  const s=subj(sid),st=siteF[sid]||(siteF[sid]={});if(!s||busy)return;
+  url=String(url||'').trim();st.url=url;st.err='';
+  if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)){st.err=TL('Cole um link completo, começando com https://');render();return}
+  if(!mcp){st.err=TL('Para ler sites, conecte o Exa nas configurações do Claude.');render();return}
+  if(!itemsOf(sid).length){st.err=TL('Crie o roadmap antes de adicionar referências.');render();return}
+  if((s.toc||[]).some(t=>t.role==='ref'&&t.url===url)){st.err=TL('Esta página já é uma referência deste assunto.');render();return}
+  busy='site';st.msg=TL('Lendo a página…');render();
+  try{
+    const pg=await siteFetch(url,k=>{if(k>1){st.msg=TL('Lendo a página… (parte {n})').replace('{n}',k);render()}});
+    if(pg.text.length<200)throw new Error(TL('A página veio vazia ou muito curta. Ela pode exigir login ou ser montada só com JavaScript.'));
+    const secs=siteSections(pg.text,pg.title);if(!secs.length)throw new Error(TL('Não consegui dividir a página em partes.'));
+    let host='';try{host=new URL(url).hostname.replace(/^www\./,'')}catch(e){}
+    const h1=secs.find(x=>/^#\s/.test(x.text))?.title,bt=((h1||pg.title||host).split(' | ')[0]+(host?' — '+host:'')).slice(0,160);
+    if((s.toc||[]).some(t=>t.role==='ref'&&t.book===bt)){const e=new Error(TL('Esta página já é uma referência deste assunto.'));e.plain=1;throw e}
+    const start=Math.max(0,...(s.toc||[]).map(t=>t.n||0))+1,chunks=toChunks(secs,14000).map((c,i)=>({...c,n:start+i}));
+    const toc=chunks.map(c=>({id:sid+'--c'+c.n,n:c.n,title:c.title,p0:c.p0,p1:c.p1,unit:'s',book:bt,role:'ref',url}));
+    await db.doc('subjects/'+sid).update({toc:[...(s.toc||[]),...toc],import:{state:'salvando',mode:'ref',kind:'site',newIds:toc.map(t=>t.id),done:0,total:toc.length,error:''}});
+    for(const c of chunks)await db.doc('chunks/'+sid+'--c'+c.n).set({subject:sid,n:c.n,title:c.title,secs:c.secs,p0:c.p0,p1:c.p1,unit:'s',book:bt,role:'ref',url,text:c.text});
+    await db.doc('subjects/'+sid).update({import:{state:'resumindo',mode:'ref',kind:'site',newIds:toc.map(t=>t.id),done:0,total:toc.length,error:''}});
+    delete siteF[sid];busy=false;subTab[sid]='fontes';render();runImport(sid);
+  }catch(e){busy=false;st.msg='';st.err=(e?.plain?'':TL('Não consegui ler o site: '))+(e?.message||e);render()}}
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest?.('[data-addsite]');if(a){const sid=a.dataset.addsite;siteF[sid]=siteF[sid]?.open?{}:{open:true};render();if(siteF[sid].open)setTimeout(()=>document.getElementById('siteU')?.focus(),0);return}
+  const x=t.closest?.('[data-sitex]');if(x){delete siteF[x.dataset.sitex];render()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='siteF')return;e.preventDefault();siteImport(e.target.dataset.sid,e.target.elements.u.value)});
 function refSection(s,imping){
   const books={};for(const t of s.toc||[])if(t.role==='ref')(books[t.book]=books[t.book]||[]).push(t.id);
   const its=itemsOf(s.id),names=Object.keys(books),im=s.import||{};
-  const last=im.state==='pronto'&&im.mode==='ref'?TL('<p class="mut small" style="margin:10px 0 0">Última importação: livro ligado a ')+plural(im.added||0,'item',TL('itens'))+(im.created?TL(' e ')+plural(im.created,TL('item novo sugerido'),TL('itens novos sugeridos')):'')+'.</p>':'';
-  return TL('<section class="card refs"><div class="ch" style="margin-bottom:6px"><h2>Livros de referência</h2><button class="sm sec" data-addref="')+esc(s.id)+'"'+(imping||busy||!its.length?' disabled':'')+TL('>Adicionar livro</button></div>')+
-  (names.length?names.map(b=>{const ids=books[b];const n=its.filter(i=>(i.refs||[]).some(x=>ids.includes(x))).length;const sug=its.filter(i=>i.origin==='ref'&&(i.sources||[]).some(x=>ids.includes(x))).length;
-    return '<div class="lrow"><div><b>'+esc(b)+'</b><span class="mut small">'+plural(ids.length,'parte','partes')+TL(' · apoia ')+plural(n,'item',TL('itens'))+(sug?' · '+plural(sug,TL('item sugerido'),TL('itens sugeridos')):'')+'</span></div><button class="sm ghost danger" data-delref="'+esc(b)+'">'+TL('Remover')+'</button></div>'}).join(''):
-  '<p class="mut small" style="margin:0">'+(its.length?TL('Nenhum ainda. Um livro de referência dá contexto, boas práticas e exemplos aos exercícios sem mudar o foco do roadmap. A IA também pode sugerir itens que o livro cobre e que fazem sentido para o seu objetivo.'):TL('Crie o roadmap antes de adicionar livros de referência.'))+'</p>')+last+'</section>';
+  const last=im.state==='pronto'&&im.mode==='ref'?'<p class="mut small" style="margin:10px 0 0">'+(im.kind==='site'?TL('Última importação: site ligado a '):TL('Última importação: livro ligado a '))+plural(im.added||0,'item',TL('itens'))+(im.created?TL(' e ')+plural(im.created,TL('item novo sugerido'),TL('itens novos sugeridos')):'')+'.</p>':'';
+  const st=siteF[s.id]||{},urls={};for(const t of s.toc||[])if(t.role==='ref'&&t.url)urls[t.book]=t.url;
+  const form=st.open?'<form id="siteF" class="sitef" data-sid="'+esc(s.id)+'"><label class="glab" for="siteU">'+TL('Link da página')+'</label><div class="fnrow"><input id="siteU" name="u" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="'+esc(st.url||'')+'" placeholder="https://docs.docker.com/build/building/multi-stage/"'+(busy==='site'?' disabled':'')+'><button'+(busy?' disabled':'')+'>'+(busy==='site'?TL('Lendo…'):TL('Ler e adicionar'))+'</button><button type="button" class="ghost" data-sitex="'+esc(s.id)+'"'+(busy==='site'?' disabled':'')+'>'+TL('Cancelar')+'</button></div>'+
+    '<p class="mut small" style="margin:8px 0 0">'+(st.msg?esc(st.msg):TL('A página inteira é lida e dividida pelos títulos dela. A IA resume cada parte e liga aos itens do roadmap, como faz com um livro.'))+'</p>'+(st.err?'<p class="msg err small">'+esc(st.err)+'</p>':'')+'</form>':'';
+  return '<section class="card refs"><div class="ch" style="margin-bottom:6px"><h2>'+TL('Livros e sites de referência')+'</h2><div class="refb"><button class="sm sec" data-addref="'+esc(s.id)+'"'+(imping||busy||!its.length?' disabled':'')+'>'+TL('Adicionar livro')+'</button><button class="sm sec" data-addsite="'+esc(s.id)+'" aria-expanded="'+!!st.open+'"'+(imping||busy||!its.length?' disabled':'')+'>'+TL('Adicionar site')+'</button></div></div>'+form+
+  (names.length?names.map(b=>{const ids=books[b],u=urls[b];const n=its.filter(i=>(i.refs||[]).some(x=>ids.includes(x))).length;const sug=its.filter(i=>i.origin==='ref'&&(i.sources||[]).some(x=>ids.includes(x))).length;
+    return '<div class="lrow"><div><b class="refn">'+(u?GLOBE:BOOKI)+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(b)+'</a>':esc(b))+'</b><span class="mut small">'+(u?TL('site · '):TL('livro · '))+plural(ids.length,'parte','partes')+TL(' · apoia ')+plural(n,'item',TL('itens'))+(sug?' · '+plural(sug,TL('item sugerido'),TL('itens sugeridos')):'')+'</span></div><button class="sm ghost danger" data-delref="'+esc(b)+'">'+TL('Remover')+'</button></div>'}).join(''):
+  '<p class="mut small" style="margin:0">'+(its.length?TL('Nenhuma ainda. Um livro ou uma página de documentação dá contexto, boas práticas e exemplos aos exercícios sem mudar o foco do roadmap. A IA também pode sugerir itens que a referência cobre e que fazem sentido para o seu objetivo.'):TL('Crie o roadmap antes de adicionar referências.'))+'</p>')+last+'</section>';
 }
 
 /* ---------- heatmap de estudos ---------- */
@@ -3930,10 +3984,10 @@ async function startImport(f){
 }
 async function runImport(sid){
   if(importing.has(sid)||!sample||!db)return;importing.add(sid);soft();
-  let wq=Promise.resolve();const setImp=v=>(wq=wq.then(()=>db.doc('subjects/'+sid).update({import:{error:'',...v}})).catch(()=>{}));
+  let wq=Promise.resolve(),keep={};const setImp=v=>(wq=wq.then(()=>db.doc('subjects/'+sid).update({import:{error:'',...keep,...v}})).catch(()=>{}));
   try{
     const sd=(await db.doc('subjects/'+sid).get()).data();if(!sd?.import)return;
-    const im=sd.import,add=im.mode==='add';
+    const im=sd.import,add=im.mode==='add';keep={mode:im.mode,...(im.kind?{kind:im.kind}:{}),...(im.newIds?{newIds:im.newIds}:{})};
     const all=(await db.collection('chunks').where('subject','==',sid).get()).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.n-b.n);
     const cs=im.newIds?.length?all.filter(c=>im.newIds.includes(c.id)):all;
     if(!cs.length)throw new Error(TL('Os capítulos não foram salvos. Apague o assunto (ou tente adicionar de novo).'));
@@ -3942,7 +3996,7 @@ async function runImport(sid){
       let done=cs.filter(c=>c.resumo!=null).length;setImp({state,done,total:cs.length});
       const queue=cs.filter(c=>c.resumo==null);let fail=null;
       const worker=async()=>{while(queue.length&&!fail){const c=queue.shift();try{
-        const r=await sample.json('Você está estudando o livro “'+(c.book||sd.source?.title||sd.name)+'”. Leia o trecho abaixo ('+c.title+(c.unit==='p'?', p. '+c.p0+'–'+c.p1:'')+') e responda APENAS com JSON: {"resumo":"até 900 caracteres sobre o que o trecho ensina","conceitos":[{"nome":string,"descricao":"uma frase"}]}. Liste até 12 conceitos ou habilidades praticáveis. Se o trecho não tiver conteúdo técnico (prefácio, agradecimentos, índice remissivo, sobre o autor), devolva "conceitos": [].\n\nTRECHO:\n'+c.text,{modelTier:'default'});
+        const r=await sample.json('Você está estudando '+(c.unit==='s'?'a página de documentação “':'o livro “')+(c.book||sd.source?.title||sd.name)+'”. Leia o trecho abaixo ('+c.title+(c.unit==='p'?', p. '+c.p0+'–'+c.p1:'')+') e responda APENAS com JSON: {"resumo":"até 900 caracteres sobre o que o trecho ensina","conceitos":[{"nome":string,"descricao":"uma frase"}]}. Liste até 12 conceitos ou habilidades praticáveis. Se o trecho não tiver conteúdo técnico (prefácio, agradecimentos, índice remissivo, sobre o autor), devolva "conceitos": [].\n\nTRECHO:\n'+c.text,{modelTier:'default'});
         c.resumo=String(r?.resumo||'').slice(0,1500);c.conceitos=(Array.isArray(r?.conceitos)?r.conceitos:[]).slice(0,14).map(x=>({nome:String(x?.nome||''),descricao:String(x?.descricao||'')})).filter(x=>x.nome);
         await db.doc('chunks/'+c.id).update({resumo:c.resumo,conceitos:c.conceitos});done++;setImp({state,done,total:cs.length});
       }catch(e){fail=e}}};
@@ -3953,7 +4007,7 @@ async function runImport(sid){
       const its=itemsOf(sid);if(!its.length)throw new Error(TL('O assunto ainda não tem itens no roadmap para ligar ao livro.'));
       const useful=cs.filter(c=>c.conceitos?.length);if(!useful.length)throw new Error(TL('A IA não encontrou conteúdo técnico nos capítulos escolhidos.'));
       const key=i=>i.id.slice(sid.length+2),byKey={};for(const c of cs)byKey['c'+c.n]=c.id;
-      const r=await sample.json('O aluno estuda “'+sd.name+'”. Objetivo: '+(sd.goal||'')+'\nEle adicionou o livro “'+(useful[0].book||'')+'” como MATERIAL DE APOIO: o foco continua sendo o roadmap dele, e o livro serve para trazer contexto, boas práticas e exemplos realistas aos exercícios.\n\nItens do roadmap (id: nome · descrição):\n'+its.map(i=>key(i)+': '+i.name+' · '+(i.description||'')).join('\n')+'\n\nCapítulos do livro (id, título, resumo, conceitos):\n'+useful.map(c=>'[c'+c.n+'] '+c.title+'\nResumo: '+c.resumo+'\nConceitos: '+c.conceitos.map(x=>x.nome).join('; ')).join('\n\n')+
+      const r=await sample.json('O aluno estuda “'+sd.name+'”. Objetivo: '+(sd.goal||'')+'\nEle adicionou '+(useful[0].unit==='s'?'a página “':'o livro “')+(useful[0].book||'')+'” como MATERIAL DE APOIO: o foco continua sendo o roadmap dele, e o livro serve para trazer contexto, boas práticas e exemplos realistas aos exercícios.\n\nItens do roadmap (id: nome · descrição):\n'+its.map(i=>key(i)+': '+i.name+' · '+(i.description||'')).join('\n')+'\n\n'+(useful[0].unit==='s'?'Partes da página':'Capítulos do livro')+' (id, título, resumo, conceitos):\n'+useful.map(c=>'[c'+c.n+'] '+c.title+'\nResumo: '+c.resumo+'\nConceitos: '+c.conceitos.map(x=>x.nome).join('; ')).join('\n\n')+
         '\n\n1) Para cada item, indique os capítulos (no máximo 2) que têm contexto, práticas ou exemplos úteis para exercícios sobre ele. Deixe de fora itens sem nenhum capítulo realmente relevante; não force ligações.\n2) Se o livro trouxer conceitos ou práticas que fazem sentido para o OBJETIVO do aluno e que o roadmap ainda não cobre, sugira de 0 a 8 itens novos (um conceito ou habilidade por item). Só sugira o que for claramente útil para esse objetivo; não transforme o roadmap num resumo do livro. Use um módulo existente quando couber. Pré-requisitos podem citar ids de itens existentes.\nResponda APENAS com JSON: {"vinculos":{"<id do item>":["c3"]},"novos":[{"id":"slug-curto","nome":string,"descricao":"uma frase sobre o que dominar","modulo":string,"prereqs":["ids"],"fontes":["c3"],"motivo":"por que vale para o objetivo"}]}',{modelTier:'default'});
       let linked=0;
       for(const i of its){const ids=(r?.vinculos?.[key(i)]||[]).map(x=>byKey[String(x).replace(/[^c0-9]/g,'')]).filter(Boolean).slice(0,2);if(!ids.length)continue;
@@ -3962,7 +4016,7 @@ async function runImport(sid){
       for(const n of (Array.isArray(r?.novos)?r.novos:[]).slice(0,8)){if(!n?.nome)continue;let k=slug(n.id||n.nome);while(map[k])k+='-2';map[k]=sid+'--'+k;
         const src=(n.fontes||[]).map(x=>byKey[String(x).replace(/[^c0-9]/g,'')]).filter(Boolean).slice(0,2);
         await db.doc('items/'+map[k]).set({subject:sid,module:String(n.modulo||TL('Do livro de referência')),name:String(n.nome),description:String(n.descricao||''),why:String(n.motivo||''),origin:'ref',kind:'base',prereqs:(n.prereqs||[]).map(p=>map[slug(p)]).filter(id=>id&&id!==map[k]),sources:src,order:order++,status:'novo',mastery:0,interval:0,ease:2.5,lapses:0,history:[]});created++}
-      setImp({state:'pronto',mode:'ref',done:cs.length,total:cs.length,added:linked,created});
+      setImp({state:'pronto',mode:'ref',...(im.kind?{kind:im.kind}:{}),done:cs.length,total:cs.length,added:linked,created});
     }
     if(state==='montando'&&im.mode!=='ref'){
       const useful=cs.filter(c=>c.conceitos?.length);if(!useful.length)throw new Error(TL('A IA não encontrou conteúdo técnico nos capítulos escolhidos.'));
@@ -5504,7 +5558,7 @@ document.addEventListener('click',async ev=>{
   if(d.rst){const r=resources.find(x=>x.id===d.rst);if(r&&r.status!==d.v){r.status=d.v;render();db.doc('resources/'+r.id).update({status:d.v}).catch(()=>{})}return}
   if(d.addref){if(busy)return;addTo=d.addref;addPurpose='ref';newMode='book';book=null;genErr='';newKey='';go('novo');return}
   if(d.delref!==undefined){const sid=route().slice(2),sj=subj(sid),bk=d.delref;if(!sj)return;
-    if(await askConfirm({title:TL('Remover o livro “')+bk+'”?',body:TL('Os capítulos dele deixam de ser usados nos exercícios. O assunto e os itens continuam.'),ok:TL('Remover')})){const ids=(sj.toc||[]).filter(t=>t.role==='ref'&&t.book===bk).map(t=>t.id);
+    if(await askConfirm({title:TL('Remover a referência “')+bk+'”?',body:TL('As partes dela deixam de ser usadas nos exercícios. O assunto e os itens continuam.'),ok:TL('Remover')})){const ids=(sj.toc||[]).filter(t=>t.role==='ref'&&t.book===bk).map(t=>t.id);
       await db.doc('subjects/'+sid).update({toc:(sj.toc||[]).filter(t=>!ids.includes(t.id))});
       for(const i of itemsOf(sid))if((i.refs||[]).some(x=>ids.includes(x)))await db.doc('items/'+i.id).update({refs:i.refs.filter(x=>!ids.includes(x))});
       for(const id of ids)await db.doc('chunks/'+id).delete();render()}return}
