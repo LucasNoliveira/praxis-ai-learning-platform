@@ -250,6 +250,6 @@ Resumo destas regras para o Claude seguir quando o pedido vem pelo chat.
 **Agendamento** (nota final `g`):
 - `g < 3`: intervalo = 1, facilidade −0.2 (mínimo 1.3), lapses +1
 - `g = 3`: intervalo = ⌈intervalo × 1.2⌉
-- `g ≥ 4`: intervalo = max(intervalo + 1, ⌈max(intervalo, 1) × facilidade⌉)
+- `g ≥ 4`: intervalo = max(intervalo + 1, ⌈base × facilidade⌉), em que base = max(intervalo, 1) + dias de atraso (dias desde `due`), limitada a 2 × max(intervalo, 1). Lembrar com atraso é evidência de memória mais forte, então o intervalo cresce mais. O resultado guarda os dias de atraso em `changes[id].late`.
 - `g = 5`: também facilidade +0.1 (máximo 3.2)
 - próxima revisão = hoje + intervalo
