@@ -53,7 +53,8 @@ Melhorias tiradas da comparação da praxis com as técnicas de estudo com mais 
 Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), com variações curtas até acertar uma vez, e a evolução do domínio no resultado do modo aprendizado ("Domínio 40% → 65%"). Ver o CHANGELOG.
 
 ### 1. Revisão intercalada (*interleaving*)
-- [ ] **Problema hoje.** A revisão pega os 3 primeiros itens vencidos do mesmo assunto (`dueOf(sid).slice(0,3)` em `generate`), quase sempre do mesmo módulo. O aprendizado avança um item por vez. E o exercício mostra nas etiquetas quais itens está cobrando, o que entrega a resposta para "qual técnica usar aqui?".
+- [x] **Feito** (ver o CHANGELOG): módulos diferentes na mesma revisão, pedido de "qual abordagem?" no prompt, etiquetas escondidas até a correção e a Revisão misturada em Hoje, que alterna os assuntos entre um exercício e outro. Ficou de fora juntar **assuntos diferentes no mesmo exercício** (ex.: SQL + Docker): só faz sentido quando os assuntos se tocam; reavaliar depois de usar a sessão misturada.
+- **Problema que havia.** A revisão pega os 3 primeiros itens vencidos do mesmo assunto (`dueOf(sid).slice(0,3)` em `generate`), quase sempre do mesmo módulo. O aprendizado avança um item por vez. E o exercício mostra nas etiquetas quais itens está cobrando, o que entrega a resposta para "qual técnica usar aqui?".
 - **Evidência.** Problemas misturados exigem *discriminar* qual conceito se aplica, e isso melhora muito o desempenho em provas tardias, apesar de parecer mais difícil durante a prática (Rohrer e Taylor, 2007; Kornell e Bjork, 2008; Brunmair e Richter, 2019, meta-análise).
 - **Proposta.**
   - Ao montar uma revisão, escolher itens vencidos de **módulos diferentes** quando houver, e às vezes de **assuntos diferentes** que se tocam (ex.: SQL + Docker num cenário de deploy de banco).
