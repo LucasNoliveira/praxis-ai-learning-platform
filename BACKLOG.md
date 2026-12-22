@@ -6,6 +6,16 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 - [ ] Página do item com o histórico completo de notas e observações
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 
+## Quando o praxis sair do artefato
+
+Coisas que o artefato do Claude não permite e que ficam possíveis com o praxis hospedado num site próprio (ver o item da chave de API acima).
+
+- [ ] **Imagens reais nos materiais e nas referências.** Hoje a página não carrega imagens de outros sites nem faz requisições a eles (política de segurança do artefato), então vídeos e sites aparecem com o logo da tecnologia ou com um ícone do tipo.
+  - **Vídeos do YouTube:** thumbnail pelo id do vídeo (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`), tirando o id de `youtube.com/watch?v=`, `youtu.be/` e `youtube.com/shorts/`.
+  - **Sites:** favicon do domínio (por exemplo, `https://www.google.com/s2/favicons?domain=<domínio>&sz=64`, ou o `<link rel="icon">` da página lido pelo backend), e a imagem de prévia da página (`og:image`) quando existir, para a visualização Capas.
+  - Sempre com o ícone de hoje como reserva, se a imagem não carregar.
+  - Melhor ainda: o backend baixa a imagem uma vez e guarda uma cópia pequena, como já é feito com as capas de PDF e EPUB, para não depender do site de origem.
+
 ## Avaliar o nome "Assuntos"
 
 - [ ] Decidir se "Assuntos" continua sendo o nome do menu e da página. Hoje o nome funciona: é substantivo como os outros itens do menu, diz o que tem dentro e não disputa papel com outra página. O ponto fraco é a convivência com **Conceitos**: dá para ficar em dúvida se "Idempotência" é um conceito ou um assunto. Na prática, um assunto tem roadmap (objetivo, itens, exercícios, materiais, projetos, laboratórios, livros) e um conceito é uma ideia aprofundada que pode se ligar a um item.
