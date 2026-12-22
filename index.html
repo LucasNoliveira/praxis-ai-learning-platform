@@ -731,6 +731,11 @@ body.focus #app{margin-left:0}
 .hring{position:relative;width:104px;height:104px;flex:none}.hring svg{display:block}.hring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
 .hring b{font:700 26px "Space Grotesk",sans-serif}.hring span{font-size:12px;color:#a9c4be}
 .hero .htx{flex:1 1 260px}
+.fq{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.card.hyper{margin-bottom:16px;border-color:var(--red);background:light-dark(#fdecea,#2a1412)}.card.hyper b{color:var(--red)}
+.calib{margin:16px 0;padding:14px 18px}.calib summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;list-style:none}.calib summary::-webkit-details-marker{display:none}.calib summary::after{content:'▾';margin-left:auto;color:var(--mut);transition:transform .15s}.calib[open] summary::after{transform:rotate(180deg)}.calib[open] summary{margin-bottom:10px}
+.cbars{display:grid;gap:8px;margin:10px 0 14px}.cbar{display:grid;grid-template-columns:90px 1fr 44px 96px;align-items:center;gap:10px;font-size:13px}.ctrack{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.ctrack i{display:block;height:100%;background:var(--acc)}.cbar b{text-align:right}.cbar em{font-style:normal;color:var(--mut);font-size:12px}
+.ctab{width:100%;border-collapse:collapse;font-size:13px}.ctab th,.ctab td{text-align:left;padding:6px 8px;border-top:1px solid var(--line)}.ctab thead th{color:var(--mut);font-weight:600;border-top:0}
+@media(max-width:600px){.cbar{grid-template-columns:72px 1fr 40px}.cbar em{display:none}.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}.hbtns button{flex:1 1 auto}.hero .hbtns button.sec{background:transparent;color:#5eead4;border-color:#5eead4}.hero .hbtns button.sec:hover{background:rgba(94,234,212,.12)}.tag.hid{border-style:dashed;opacity:.85}
 .hpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hpills span{background:#24504a;border-radius:99px;padding:4px 10px;font-size:13px}
 .hero button,.hero .hbtn{background:#5eead4;border-color:#5eead4;color:#0b2724;min-height:48px;padding:0 22px;font-size:15px}
@@ -1530,6 +1535,7 @@ Object.assign(EN,{'Parte {n}':'Part {n}','Slide {n}':'Slide {n}','Não consegui 
 Object.assign(EN,{'Essa fonte já está na lista.':'This source is already on the list.','Escolha ou arraste um ou mais arquivos':'Choose or drop one or more files','Trocar fonte':'Change source','Tirar da lista':'Remove from list','Fonte nova para este assunto: as partes escolhidas entram como material complementar.':'New source for this subject: the chosen parts come in as complementary material.','Todos':'All','Nenhum':'None','Anotações para a IA':'Notes for the AI','Opcional. Ex.: “use esta documentação só para exemplos de produção; ignore a parte de Windows”.':'Optional. E.g. “use this documentation only for production examples; skip the Windows part”.','Deixe em branco para a IA decidir sozinha.':'Leave blank to let the AI decide.','Objetivo ou anotações':'Goal or notes','Opcional. O que você quer conseguir com essas fontes, o que priorizar ou pular. A IA usa isso para montar o roadmap.':'Optional. What you want to achieve with these sources, what to prioritize or skip. The AI uses it to build the roadmap.','Ex.: quero usar Docker no trabalho; foque em produção e pule a parte de Windows.':'E.g. I want to use Docker at work; focus on production and skip the Windows part.','Fonte':'Source','Fontes':'Sources','+ Adicionar outra fonte':'+ Add another source','Adicionar ao assunto':'Add to subject','parte selecionada':'part selected','partes selecionadas':'parts selected','Selecione pelo menos uma parte.':'Select at least one part.','Não consegui salvar as fontes: ':'I couldn’t save the sources: ','Dominar o conteúdo de ':'Master the content of '});
 Object.assign(EN,{'Editar nome e objetivo…':'Edit name and goal…','Nome':'Name','Objetivo':'Goal','O que você quer conseguir fazer quando dominar o assunto. A IA usa isso nos exercícios e quando você pede itens.':'What you want to be able to do once you master the subject. The AI uses it in exercises and when you ask for items.','Dê um nome ao assunto.':'Give the subject a name.','Já existe um assunto com esse nome.':'A subject with that name already exists.','Não consegui salvar: ':'I couldn’t save: '});
 Object.assign(EN,{'Opções do conceito':'Concept options','Apagar conceito':'Delete concept','1 conceito que nasceu deste continua, sem o vínculo.':'1 concept that grew out of this one stays, without the link.','{n} conceitos que nasceram deste continuam, sem o vínculo.':'{n} concepts that grew out of this one stay, without the link.','Os itens do roadmap ligados a ele continuam.':'The roadmap items linked to it stay.','Não consegui apagar: ':'I couldn’t delete: '});
+Object.assign(EN,{'Quão seguro você está?':'How sure are you?','Quão seguro você está da resposta':'How sure you are of your answer','Chutei':'Guessed','Inseguro':'Unsure','Razoável':'Fairly sure','Certeza':'Certain','Marque quão seguro você está da resposta: chutei, inseguro, razoável ou certeza.':'Mark how sure you are of your answer: guessed, unsure, fairly sure or certain.','marcou que chutou −1':'marked as a guess −1',' · segurança: ':' · confidence: ','Você tinha certeza e errou':'You were certain, and it was wrong','Esses são os erros que mais ensinam quando corrigidos: leia a correção com calma e compare com o que você pensou. O item ganha peso extra nos pontos fracos.':'These are the mistakes that teach the most once corrected: read the feedback carefully and compare it with what you thought. The item gets extra weight among your weak spots.','Você acertou, mas sem confiança':'You got it right, but without confidence','Leia a correção para entender por que funciona: na próxima, a segurança vem junto.':'Read the feedback to see why it works: next time, the confidence comes with it.','Quando você marca “certeza”, acerta ':'When you mark “certain”, you get it right ','Você ainda não marcou “certeza” em nenhum exercício':'You haven\'t marked “certain” on any exercise yet','superestima':'overestimates','Calibração':'Calibration',' · você tende a superestimar o que sabe':' · you tend to overestimate what you know','Acerto real para cada nível de segurança que você marcou antes da correção. Bem calibrado, a barra sobe de “chutei” para “certeza”.':'Actual accuracy for each confidence level you marked before grading. When well calibrated, the bar rises from “guessed” to “certain”.','Assunto':'Subject','Acerto com razoável ou certeza':'Right when fairly sure or certain','Acerto com chutei ou inseguro':'Right when guessed or unsure','exercício':'exercise','exercícios':'exercises'});
 Object.assign(EN,{'Revisão misturada':'Mixed review','Alterna os assuntos entre um exercício e outro':'Switches subjects from one exercise to the next','Revisão misturada: agora ':'Mixed review: now ','Descobrir qual conceito usar faz parte do exercício':'Working out which concept applies is part of the exercise',' · aparecem na correção':' · shown after grading'});
 Object.assign(EN,{' Você lembrou mesmo com ':' You still remembered it ',' de atraso, então o intervalo cresceu mais.':' late, so the interval grew more.'});
 const TL=x=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,x)?EN[x]:x;
@@ -1573,7 +1579,7 @@ const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').re
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 
 let db=null,sample=null,SQL=null,subjects=[],items=[],exs=[],loaded=false;
-let perceived=null,busy=false,genMsg='',genErr='',lastId=null,fxKey='',backTo='#inicio',histF='',histDay='';
+let perceived=null,conf=null,busy=false,genMsg='',genErr='',lastId=null,fxKey='',backTo='#inicio',histF='',histDay='';
 const arm=new Set();let clock=null,tick=null;
 
 /* ---------- SQL no navegador ---------- */
@@ -1597,6 +1603,7 @@ function finalGrade(q,ex){
   if(q>=4&&ex.perceived==='dificil'){g--;why.push(TL('achou difícil −1'))}
   if(q>=4&&ex.secs>2*exp&&g>=4){g--;why.push(TL('mais que o dobro do tempo esperado −1'))}
   if(q===4&&ex.perceived==='facil'&&ex.secs<=exp){g=5;why.push(TL('fácil e no tempo +1'))}
+  if(q>=4&&ex.conf===1&&g>=4){g--;why.push(TL('marcou que chutou −1'))}
   if(q>=4&&(ex.hints||[]).length&&g>=4){g--;why.push(TL('usou dica −1'))}
   if(q>=4&&(ex.aiEdits||[]).length&&g>=4){g--;why.push(TL('IA escreveu na resposta −1'))}
   if(q>=3)g=Math.max(3,g);
@@ -1628,6 +1635,7 @@ const relTry=i=>(i?.relearn?.attempts||0)+2;
 const modeLbl=(e,low)=>{const t=e.mode==='learn'?TL('Aprendizado'):e.mode==='relearn'?TL('Reaprendendo · tentativa ')+(e.attempt||2)+TL(' de ')+REL_MAX:TL('Revisão');return low?t.toLowerCase():t};
 const dueOf=sid=>itemsOf(sid).filter(isDue).sort((a,b)=>a.due<b.due?-1:1);
 // revisão intercalada: até n itens vencidos, um de cada módulo antes de repetir módulo (os mais atrasados primeiro)
+const CONF=['Chutei','Inseguro','Razoável','Certeza'];
 const pickRev=(sid,n=3)=>{const d=dueOf(sid),out=[],seen=new Set();for(const i of d){const m=i.module||'Geral';if(out.length<n&&!seen.has(m)){out.push(i);seen.add(m)}}for(const i of d)if(out.length<n&&!out.includes(i))out.push(i);return out.map(i=>i.id)};
 let mixRev=false;
 const ready=i=>(i.prereqs||[]).every(p=>{const x=itm(p);return !x||x.status==='revisao'});
@@ -3766,9 +3774,23 @@ function histToolbar(){
     '<div class="hchips" role="group" aria-label="'+TL('Tipo')+'">'+chip('',TL('Todos'),histM,'data-hm2')+chip('learn',TL('Aprendizado'),histM,'data-hm2')+chip('review',TL('Revisão'),histM,'data-hm2')+chip('relearn',TL('Reaprendizado'),histM,'data-hm2')+'</div>'+
     (histDay?'<span class="hchip on hday">'+esc(histDayLbl(histDay))+'<button type="button" data-hdayx aria-label="'+TL('Remover filtro de dia')+'">×</button></span>':'')+'</div>';
 }
+function calibHTML(){
+  const g=exs.filter(e=>e.status==='graded'&&e.conf>=1&&e.conf<=4);if(!g.length)return '';
+  const ok=e=>!!e.correta,st=l=>{const n=l.length,k=l.filter(ok).length;return {n,k,p:n?Math.round(100*k/n):null}};
+  const lv=CONF.map((c,k)=>({c,...st(g.filter(e=>e.conf===k+1))}));
+  const cert=lv[3],over=cert.n>=3&&cert.p<70;
+  const head=cert.n?TL('Quando você marca “certeza”, acerta ')+cert.p+'% ('+cert.k+TL(' de ')+cert.n+')':TL('Você ainda não marcou “certeza” em nenhum exercício');
+  const bars='<div class="cbars">'+lv.map(x=>'<div class="cbar"><span>'+esc(TL(x.c))+'</span><div class="ctrack"><i style="width:'+(x.p??0)+'%"></i></div><b>'+(x.n?x.p+'%':'–')+'</b><em>'+plural(x.n,TL('exercício'),TL('exercícios'))+'</em></div>').join('')+'</div>';
+  const bySub=subjects.map(s=>({s,l:g.filter(e=>e.subject===s.id)})).filter(x=>x.l.length);
+  const rows=bySub.map(({s,l})=>{const c=st(l.filter(e=>e.conf>=3)),w=st(l.filter(e=>e.conf<=2)),hi=c.n>=3&&c.p<70;
+    return '<tr><th scope="row">'+esc(s.name)+'</th><td>'+(c.n?c.p+'% <span class="mut">('+c.n+')</span>':'–')+'</td><td>'+(w.n?w.p+'% <span class="mut">('+w.n+')</span>':'–')+'</td><td>'+(hi?'<span class="pill due">'+TL('superestima')+'</span>':'')+'</td></tr>'}).join('');
+  return '<details class="card calib"><summary><b>'+TL('Calibração')+'</b><span class="mut small">'+head+(over?TL(' · você tende a superestimar o que sabe'):'')+'</span></summary>'+
+    '<p class="mut small">'+TL('Acerto real para cada nível de segurança que você marcou antes da correção. Bem calibrado, a barra sobe de “chutei” para “certeza”.')+'</p>'+bars+
+    (rows?'<table class="ctab"><thead><tr><th>'+TL('Assunto')+'</th><th>'+TL('Acerto com razoável ou certeza')+'</th><th>'+TL('Acerto com chutei ou inseguro')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>':'')+'</details>';
+}
 function pgHist(){
   if(!histBase().length&&!histF)return '<div class="page"><div class="ph"><h1>'+TL('Histórico')+'</h1></div>'+heatHTML('',{sel:1})+TL('<div class="card empty"><h2>Nada por aqui ainda</h2><p class="mut">Os exercícios corrigidos aparecem aqui, com sua resposta e o feedback.</p></div>')+'</div>';
-  return '<div class="page hist"><div class="ph"><h1>'+TL('Histórico')+'</h1></div>'+heatHTML(histF,{sel:1})+histToolbar()+'<div id="hlist">'+histListHTML()+'</div></div>';
+  return '<div class="page hist"><div class="ph"><h1>'+TL('Histórico')+'</h1></div>'+heatHTML(histF,{sel:1})+calibHTML()+histToolbar()+'<div id="hlist">'+histListHTML()+'</div></div>';
 }
 function histRefresh(){const l=document.querySelector('#hlist');if(l)l.innerHTML=histListHTML()}
 document.addEventListener('input',e=>{if(e.target.id==='hq'){histQ=e.target.value;histN=30;histOpen='';histRefresh()}});
@@ -3805,17 +3827,23 @@ function renderEx(app){
   const body='<div class="fxb'+(pend&&!grading?'':' solo')+'"><div class="lcol"><div class="card prob"><div class="tags"><span class="tag mode">'+modeLbl(ex)+'</span>'+(pend&&(ex.mode||'review')==='review'?'<span class="tag hid" title="'+TL('Descobrir qual conceito usar faz parte do exercício')+'">'+plural(exItems(ex).length,TL('item'),TL('itens'))+TL(' · aparecem na correção')+'</span>':exItems(ex).map(id=>'<span class="tag">'+esc(itm(id)?.name||id)+'</span>').join(''))+'</div><h2>'+esc(ex.titulo||TL('Exercício'))+'</h2>'+(ex.instructions?TL('<p class="itag">Pedido: ')+esc(ex.instructions)+'</p>':'')+'<p class="prompt">'+exStmt(ex.enunciado)+'</p>'+(ex.fonte?TL('<p class="src">Baseado em: ')+esc(ex.fonte)+'</p>':'')+(hasSQL?TL('<div id="tbls"><p class="mut small">Carregando tabelas…</p></div>'):'')+'</div>'+exNotes(ex)+
     '<div class="ans">'+answerHTML(ex,pend&&!grading)+'<div id="out"></div>'+
     (!pend||grading?'<div class="card empty" style="padding:24px">'+(grading?TL('<div class="spin"></div><h2 style="font-size:20px">Corrigindo…</h2><p class="mut small" style="margin:0">A IA está avaliando cada item.</p>'):TL('<h2 style="font-size:20px">Resposta enviada</h2><p class="mut small">A correção não terminou.</p><button data-grade')+(sample?'':' disabled')+TL('>Corrigir agora</button>')+(sample?'':TL('<p class="mut small">Ou peça no chat: “corrige meu exercício pendente”.</p>')))+'</div>':'')+'</div></div>'+(pend&&!grading?TL('<aside class="xside" aria-label="IA do exercício"><div id="xchat" class="card xchat">')+xchatHTML(ex)+'</div></aside>':'')+'</div>';
-  const foot=pend&&!grading?TL('<span class="small mut">Como foi?</span><span class="seg" role="group" aria-label="Como foi">')+[['facil',TL('Fácil')],['ok',TL('Ok')],['dificil',TL('Difícil')]].map(([v,l])=>'<button data-p="'+v+'" aria-pressed="'+(perceived===v)+'">'+l+'</button>').join('')+TL('</span><button data-send>Enviar para correção</button>'):'';
+  const foot=pend&&!grading?'<span class="fq"><span class="small mut">'+TL('Quão seguro você está?')+'</span><span class="seg" role="group" aria-label="'+TL('Quão seguro você está da resposta')+'">'+CONF.map((l,k)=>'<button data-cf="'+(k+1)+'" aria-pressed="'+(conf===k+1)+'">'+TL(l)+'</button>').join('')+'</span></span><span class="fq">'+TL('<span class="small mut">Como foi?</span><span class="seg" role="group" aria-label="Como foi">')+[['facil',TL('Fácil')],['ok',TL('Ok')],['dificil',TL('Difícil')]].map(([v,l])=>'<button data-p="'+v+'" aria-pressed="'+(perceived===v)+'">'+l+'</button>').join('')+TL('</span><button data-send>Enviar para correção</button>').replace('</span><button','</span></span><button'):'';
   app.innerHTML=shell(head,body,foot);
   initAnswer(ex,pend&&!grading);
   if(hasSQL)getSQL().then(()=>{const t=$('#tbls');if(!t)return;try{t.innerHTML=TL('<p class="small"><b>Tabelas</b></p>')+tables(ex.schema_sql).map(x=>'<div class="tname">'+esc(x.n)+'</div>'+tblHTML(x.r,15)).join('')}catch(e){t.innerHTML=TL('<p class="msg err">Erro no schema: ')+esc(e.message)+'</p>'}},e=>{const t=$('#tbls');if(t)t.innerHTML='<p class="msg err">'+esc(e.message)+'</p>'});
   const upd=()=>{const el=$('#tm');if(el)el.textContent=fmtT(pend?elapsed():ex.secs)};upd();if(pend)tick=setInterval(upd,1000);
 }
+function confCard(e,ids,fg){
+  if(!e.conf)return '';const bad=!e.correta||ids.some(id=>(+fg[id])<=2),good=e.correta&&ids.every(id=>(+fg[id])>=4);
+  if(e.conf===4&&bad)return '<div class="card hyper"><b>'+TL('Você tinha certeza e errou')+'</b><p class="mut small" style="margin:4px 0 0">'+TL('Esses são os erros que mais ensinam quando corrigidos: leia a correção com calma e compare com o que você pensou. O item ganha peso extra nos pontos fracos.')+'</p></div>';
+  if(e.conf<=2&&good)return '<div class="card hint2"><b>'+TL('Você acertou, mas sem confiança')+'</b><p class="mut small" style="margin:4px 0 0">'+TL('Leia a correção para entender por que funciona: na próxima, a segurança vem junto.')+'</p></div>';
+  return '';
+}
 function renderResult(app,e){
   const fg=e.finalGrades||{},ag=e.notas||{},ch=e.changes||{},s=subj(e.subject),ids=exItems(e);
   const avg=ids.length?ids.reduce((a,id)=>a+(+fg[id]||0),0)/ids.length:0;const nx=nextFor(e.subject,e.mode);
   app.innerHTML=shell(exitHTML(TL('Voltar'))+TL('<div class="fxt"><b>Resultado</b><span>')+esc(s?.name||'')+' · '+modeLbl(e)+'</span></div>',
-  '<div class="res"><div class="verdict"><span class="vmark" style="background:'+gradeColor(Math.round(avg))+'">'+avg.toFixed(1).replace('.',DEC)+'</span><div><h1 style="font-size:clamp(26px,3.4vw,34px)">'+(e.correta?TL('Correto'):TL('Ainda não'))+'</h1><p class="mut" style="margin:4px 0 0">'+esc(e.titulo)+' · '+fmtT(e.secs)+TL(' · você achou ')+esc({facil:TL('fácil'),ok:'ok',dificil:TL('difícil')}[e.perceived]||'–')+'</p></div></div>'+
+  '<div class="res"><div class="verdict"><span class="vmark" style="background:'+gradeColor(Math.round(avg))+'">'+avg.toFixed(1).replace('.',DEC)+'</span><div><h1 style="font-size:clamp(26px,3.4vw,34px)">'+(e.correta?TL('Correto'):TL('Ainda não'))+'</h1><p class="mut" style="margin:4px 0 0">'+esc(e.titulo)+' · '+fmtT(e.secs)+TL(' · você achou ')+esc({facil:TL('fácil'),ok:'ok',dificil:TL('difícil')}[e.perceived]||'–')+(e.conf?TL(' · segurança: ')+esc(TL(CONF[e.conf-1]).toLowerCase()):'')+'</p></div></div>'+confCard(e,ids,fg)+
   '<div class="card grades">'+ids.map(id=>{const c=ch[id]||{};const R=c.relearn,info=R?(R.state==='ok'?TL('Fixado na tentativa ')+R.attempt+TL('. Volta amanhã para confirmar que ficou.'):R.state==='parou'?REL_MAX+TL(' tentativas sem acertar. Volta amanhã, ou volte a aprender o conceito.'):R.attempt===1?TL('Próxima revisão amanhã. Antes disso, vamos fixar hoje.'):TL('Ainda não. Uma nova variação volta no fim da fila de hoje (tentativa ')+(R.attempt+1)+TL(' de ')+REL_MAX+').'):c.promoted?TL('Dominado! Entra em revisão amanhã.'):c.mastery!=null?(c.prev!=null&&c.prev!==c.mastery?TL('Domínio ')+c.prev+'% → '+c.mastery+'%. ':TL('Domínio estimado ')+c.mastery+'%. ')+TL('Continua aprendendo.'):TL('Próxima revisão em ')+plural(c.interval??0,TL('dia'),TL('dias'))+' ('+fmtD(c.due)+').'+(c.late?TL(' Você lembrou mesmo com ')+plural(c.late,TL('dia'),TL('dias'))+TL(' de atraso, então o intervalo cresceu mais.'):'');
     return '<div class="gr"><div><b>'+esc(itm(id)?.name||id)+'</b><div class="mut small">'+esc(info)+(c.why?.length?TL(' Nota da IA ')+esc(ag[id])+TL(', ajustada: ')+esc(c.why.join(', '))+'.':'')+'</div></div><span class="score" style="color:'+gradeColor(+fg[id])+'">'+esc(fg[id]??'–')+'</span></div>'}).join('')+'</div>'+
   relCard(e,ids,fg,ch)+checkCard(e)+(()=>{const low=ids.filter(id=>(+fg[id])<=3&&itm(id));return low.length?TL('<div class="card hint2"><b>Quer reforçar ')+esc(itm(low[0]).name)+TL('?</b><p class="mut small" style="margin:4px 0 10px">Veja artigos, vídeos e livros recomendados sobre este item.</p><button class="sm sec" data-mitem="')+esc(low[0])+TL('" data-goto="1">Ver materiais</button></div>'):''})()+
@@ -4903,9 +4931,9 @@ const gAvg=a=>{a=a.filter(gHas);return a.length?a.reduce((x,y)=>x+(+y.grade),0)/
 function skillMap(sids){
   return sids.map(sid=>{
     const s=subj(sid),l=itemsOf(sid);
-    const st=l.map(i=>{const h=(i.history||[]).filter(gHas).slice(-4),a=gAvg(h);let w=0;
-      if(i.status==='revisao')w=(i.lapses||0)*1.2+(a!=null&&a<3.5?(3.5-a)*2:0)+((i.ease||2.5)<2.1?1:0);
-      else if(i.status==='aprendendo'&&h.length)w=a!=null&&a<3.5?(3.5-a)*2+1:0.5;
+    const st=l.map(i=>{const h=(i.history||[]).filter(gHas).slice(-4),a=gAvg(h);let w=h.filter(x=>x.conf===4&&+x.grade<=2).length*1.5;
+      if(i.status==='revisao')w+=(i.lapses||0)*1.2+(a!=null&&a<3.5?(3.5-a)*2:0)+((i.ease||2.5)<2.1?1:0);
+      else if(i.status==='aprendendo'&&h.length)w+=a!=null&&a<3.5?(3.5-a)*2+1:0.5;
       return {i,a,w,strong:i.status==='revisao'&&h.length>=2&&a>=4&&(i.lapses||0)<=1}});
     const n=l.length,rev=l.filter(i=>i.status==='revisao').length,lrn=l.filter(i=>i.status==='aprendendo');
     const ga=gAvg(l.flatMap(i=>(i.history||[]).filter(gHas).slice(-4)));
@@ -5488,7 +5516,7 @@ async function generate(sid,mode,ids,extra){extra=String(extra||'').trim();
   else if(mode==='relearn'){const i=its[0],prev=exs.find(e=>e.id===i.relearn?.from);
     prompt+='MODO REAPRENDIZADO. O aluno errou este item há pouco, numa revisão, e já leu a correção:\n'+desc(i)+
       (prev?'\nExercício em que ele errou: '+(prev.titulo||'')+': '+String(prev.enunciado||'').slice(0,700)+'\nCorreção que ele recebeu: '+String(prev.feedback||'').slice(0,700):'')+
-      '\nEsta é a tentativa '+relTry(i)+' de '+REL_MAX+'. Gere uma VARIAÇÃO CURTA (3 a 5 minutos; minutos_esperados no máximo 5) que exija exatamente o ponto fraco apontado, num cenário DIFERENTE do anterior (outro domínio, outros nomes, outros dados), para ele recuperar o conceito e não repetir a resposta que acabou de ler. Não dê dicas no enunciado.'}
+      (prev?.conf===4?'\nATENÇÃO: o aluno respondeu com CERTEZA e errou. Há uma crença errada firme: a variação deve confrontá-la diretamente (um caso em que a ideia dele leva a um resultado visivelmente errado).':'')+'\nEsta é a tentativa '+relTry(i)+' de '+REL_MAX+'. Gere uma VARIAÇÃO CURTA (3 a 5 minutos; minutos_esperados no máximo 5) que exija exatamente o ponto fraco apontado, num cenário DIFERENTE do anterior (outro domínio, outros nomes, outros dados), para ele recuperar o conceito e não repetir a resposta que acabou de ler. Não dê dicas no enunciado.'}
   else prompt+='MODO REVISÃO (repetição espaçada). Gere UM exercício que exija TODOS estes itens, sem dizer no enunciado quais técnicas ou conceitos usar:\n'+its.map(desc).join('\n')+'\nIntervalos maiores = itens mais consolidados = exercício mais exigente.'+(its.length>1?'\nRevisão INTERCALADA: os itens são de partes diferentes do assunto. Monte um cenário em que o aluno precise DECIDIR qual abordagem usar em cada parte antes de aplicá-la (não apresente as partes na ordem desta lista nem com nomes que entreguem o conceito, inclusive no título) e peça que ele diga em uma frase por que escolheu cada abordagem.':' Não entregue o conceito no título.');
   prompt+=(extra?'\nPEDIDO DO ALUNO PARA ESTE EXERCÍCIO (siga): '+extra:'');
   {const nb=notesBlock(its.map(i=>i.id));if(nb)prompt+=nb+'\nUse as anotações para entender o que o aluno acha importante e onde ele pode ter uma ideia errada: quando fizer sentido, crie o exercício de modo que uma ideia errada da anotação apareça na resposta. Não cite as anotações no enunciado.'}
@@ -5508,7 +5536,7 @@ async function generate(sid,mode,ids,extra){extra=String(extra||'').trim();
       ex=r;
     }
     if(!ex)throw new Error(err);
-    perceived=null;clock=null;
+    perceived=null;conf=null;clock=null;
     await db.doc('exercises/e'+Date.now()).set({subject:sid,mode,items:ids,titulo:String(ex.titulo||TL('Exercício')),enunciado:String(ex.enunciado),schema_sql:String(ex.schema_sql||''),resposta_referencia:String(ex.resposta_referencia||''),formato:['texto','codigo','diagrama','problema'].includes(ex.formato)?ex.formato:'',...(ex.resposta_final?.expr?{resposta_final:{expr:String(ex.resposta_final.expr).slice(0,300),tipo:['numero','expressao','lista'].includes(ex.resposta_final.tipo)?ex.resposta_final.tipo:'numero',variavel:String(ex.resposta_final.variavel||'').slice(0,10),tolerancia:+ex.resposta_final.tolerancia||0,unidade:String(ex.resposta_final.unidade||'').slice(0,30)},calculo:String(ex.calculo||'').slice(0,500)}:{}),linguagem:String(ex.linguagem||'').toLowerCase().slice(0,20),criterios:(ex.criterios||[]).map(String),instructions:extra,material:mat.slice(0,20000),fonte:[...new Set(fonte)].join('; '),minutos_esperados:+ex.minutos_esperados||10,status:'pending',source:'pagina',elapsed:0,...(mode==='relearn'?{relearnOf:ids[0],attempt:relTry(itm(ids[0])),minutos_esperados:Math.min(5,+ex.minutos_esperados||5)}:{}),created:new Date().toISOString()});
     for(const i of its)if(mode==='learn'&&i.status==='novo')await db.doc('items/'+i.id).update({status:'aprendendo'});
     genMsg='';busy=false;
@@ -5536,7 +5564,7 @@ async function grade(ex){
     const notas={},finalGrades={},changes={};
     for(const id of ids){
       const it=itm(id),o=r.itens?.[id]||{};let q=Math.round(+o.nota);if(!(q>=0&&q<=5))q=0;notas[id]=q;if(!it)continue;
-      const note=String(o.observacao||'').slice(0,300);const hrec={date:today(),grade:q,mode:ex.mode||'review',secs:Math.round(ex.secs||0),perceived:ex.perceived,exercise:ex.id};
+      const note=String(o.observacao||'').slice(0,300);const hrec={date:today(),grade:q,mode:ex.mode||'review',secs:Math.round(ex.secs||0),perceived:ex.perceived,...(ex.conf?{conf:ex.conf}:{}),exercise:ex.id};
       if(learn){
         finalGrades[id]=q;const lv=Math.max(0,Math.min(100,Math.round(+o.nivel||0)));const prom=!!o.dominado&&q>=4&&!ex.revealed&&!(ex.aiEdits||[]).length;
         changes[id]=prom?{promoted:true,due:addDays(today(),1),interval:1}:{mastery:lv,prev:+it.mastery||0};
@@ -5696,7 +5724,8 @@ document.addEventListener('click',async ev=>{
   if(d.know){const id=d.know;if(!await askConfirm({title:TL('Marcar “')+(itm(id)?.name||'')+TL('” como já sabido?'),body:TL('O item pula a fase de aprendizado e vai direto para a revisão, que começa amanhã.'),ok:TL('Já sei'),danger:false}))return;await db.doc('items/'+id).update({status:'revisao',mastery:100,interval:1,ease:2.5,due:addDays(today(),1)});return}
   if(d.deli){const id=d.deli;if(!await askConfirm({title:TL('Remover o item “')+(itm(id)?.name||'')+'”?',body:TL('O item e o progresso dele saem do roadmap. Não dá para desfazer.'),ok:TL('Remover')}))return;await db.doc('items/'+id).delete();return}
   if(d.dels){const sid=d.dels,n=itemsOf(sid).length;if(await askConfirm({title:TL('Apagar o assunto “')+(subj(sid)?.name||'')+'”?',body:TL('Some o roadmap')+(n?TL(' com ')+plural(n,'item',TL('itens')):'')+TL(', junto com materiais, projetos e laboratórios. Não dá para desfazer.'),ok:TL('Apagar')})){go('assuntos');for(const i of itemsOf(sid))await db.doc('items/'+i.id).delete();try{for(const c of (await db.collection('chunks').where('subject','==',sid).get()).docs)await db.doc('chunks/'+c.id).delete()}catch(e){}for(const r of resOf(sid))await db.doc('resources/'+r.id).delete();for(const p of projOf(sid))await db.doc('projects/'+p.id).delete();for(const l of labsOf(sid))await db.doc('labs/'+l.id).delete();await db.doc('subjects/'+sid).delete()}return}
-  if(d.p){perceived=d.p;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
+  if(d.p){perceived=d.p;el.closest('.seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
+  if(d.cf){conf=+d.cf;el.closest('.seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===el));return}
   if(d.next!==undefined){const e=exs.find(x=>x.id===lastId);const n=e&&nextFor(e.subject,e.mode);lastId=null;fxKey='';n?n.fn():go('inicio');return}
   if(!ex)return;
   if(d.drop!==undefined){if(await askConfirm({title:TL('Descartar este exercício?'),body:TL('O que você escreveu até agora se perde, e o exercício vai para Descartados no histórico.'),ok:TL('Descartar')})){clock=null;await db.doc('exercises/'+ex.id).update({status:'discarded'});try{localStorage.removeItem('est-'+ex.id);localStorage.removeItem('estp-'+ex.id)}catch(e){}location.hash=backTo.slice(1)||'inicio'}return}
@@ -5704,10 +5733,11 @@ document.addEventListener('click',async ev=>{
   if(d.send!==undefined){
     const o=$('#out'),fin=ex.resposta_final?.expr?String(ans.parts.final||'').trim():'',sol=(ansCompose().trim()+(fin?'\n\n'+TL('Resposta final: ')+fin:'')).trim();
     if(!sol){o.innerHTML=TL('<p class="msg err">Escreva sua resposta antes de enviar.</p>');return}
-    if(!perceived){o.innerHTML=TL('<p class="msg err">Marque como foi: fácil, ok ou difícil.</p>');$('.seg')?.scrollIntoView({block:'nearest'});return}
+    if(!conf){o.innerHTML='<p class="msg err">'+TL('Marque quão seguro você está da resposta: chutei, inseguro, razoável ou certeza.')+'</p>';$('[data-cf]')?.scrollIntoView({block:'nearest'});return}
+    if(!perceived){o.innerHTML=TL('<p class="msg err">Marque como foi: fácil, ok ou difícil.</p>');$('[data-p]')?.scrollIntoView({block:'nearest'});return}
     el.disabled=true;const secs=Math.round(elapsed());if(clock)clock.t0=null;clearInterval(tick);
-    try{await db.doc('exercises/'+ex.id).update({status:'submitted',solution:sol,answer:ansSnapshot(),perceived,secs,elapsed:secs,submittedAt:new Date().toISOString(),...(ex.resposta_final?.expr?{final:fin}:{})})}catch(e){el.disabled=false;o.innerHTML=TL('<p class="msg err">Não consegui salvar: ')+esc(e.message||e.code)+'</p>';return}
-    const fresh={...ex,status:'submitted',solution:sol,perceived,secs,...(ex.resposta_final?.expr?{final:fin}:{})};perceived=null;if(sample)grade(fresh);return}
+    try{await db.doc('exercises/'+ex.id).update({status:'submitted',solution:sol,answer:ansSnapshot(),perceived,conf,secs,elapsed:secs,submittedAt:new Date().toISOString(),...(ex.resposta_final?.expr?{final:fin}:{})})}catch(e){el.disabled=false;o.innerHTML=TL('<p class="msg err">Não consegui salvar: ')+esc(e.message||e.code)+'</p>';return}
+    const fresh={...ex,status:'submitted',solution:sol,perceived,conf,secs,...(ex.resposta_final?.expr?{final:fin}:{})};perceived=null;conf=null;if(sample)grade(fresh);return}
   if(d.grade!==undefined)grade(ex);
 });
 document.addEventListener('change',e=>{const pm=e.target.dataset?.pms;if(pm){const p=projects.find(x=>x.id===pm);if(p){const ms=(p.milestones||[]).map((m,i)=>i===+e.target.dataset.i?{...m,done:e.target.checked}:m);p.milestones=ms;db.doc('projects/'+p.id).update({milestones:ms}).catch(()=>{});const bar=e.target.closest('.proj')?.querySelector('.bar i');if(bar)bar.style.width=(100*ms.filter(m=>m.done).length/ms.length)+'%'}return}if(e.target.id==='hf'){histF=e.target.value;histN=30;histOpen='';render()}if(e.target.id==='gpPri'||e.target.id==='gpLim')gpSaveProfile();if(e.target.id==='bfile'){pickFiles(e.target.files);try{e.target.value=''}catch(x){}}if(e.target.name==='sec')updEst()});

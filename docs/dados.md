@@ -39,7 +39,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | lapses | number | vezes que errou na revisão |
 | due | YYYY-MM-DD | próxima revisão |
 | lastReview, lastGrade, lastNote | | lastNote = ponto fraco apontado pela IA |
-| history | array (máx. 40) | `{date, grade, ai?, mode, secs, perceived, exercise}` |
+| history | array (máx. 40) | `{date, grade, ai?, mode, secs, perceived, conf?, exercise}`; `conf` é a segurança marcada antes da correção |
 | sources | string[]? | ids de `chunks` de onde o item vem (livros) |
 | refs | string[]? | ids de `chunks` de livros de referência que apoiam o item (até 4) |
 | relearn | objeto? | fixar no mesmo dia: `{date, attempts, state, from}`; state `pendente` \| `ok` \| `parou` \| `adiado`; `attempts` = variações já feitas; `from` = exercício em que errou |
@@ -65,7 +65,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |
-| solution, perceived, secs | | perceived `facil` \| `ok` \| `dificil` |
+| solution, perceived, conf, secs | | perceived `facil` \| `ok` \| `dificil`; conf 1 = chutei, 2 = inseguro, 3 = razoável, 4 = certeza (marcada antes de enviar; exercícios antigos não têm) |
 | notas, finalGrades, changes | objetos por item | |
 | correta, feedback, resposta_sugerida, gradedAt | | |
 | material | string? | trechos de livro usados (até 20 mil caracteres), marcados como FONTE ou APOIO; enviados também na correção |

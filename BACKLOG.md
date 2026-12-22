@@ -76,7 +76,8 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Pronto quando.** Itens novos começam com exemplo resolvido; a transição para sem apoio acontece pelo domínio; o histórico registra o formato usado.
 
 ### 3. Confiança antes da correção (calibração e hipercorreção)
-- [ ] **Problema hoje.** O "Como foi?" (fácil, ok, difícil) só ajusta a nota. Não existe medida de quanto o aluno *acha* que acertou.
+- [x] **Feito** (ver o CHANGELOG): pergunta de segurança obrigatória, aviso de certeza com erro, peso extra no `skillMap` e no prompt de fixar, painel de Calibração no Histórico. Extra: acerto marcado como "chutei" perde 1 ponto na nota final.
+- **Problema que havia.** O "Como foi?" (fácil, ok, difícil) só ajusta a nota. Não existe medida de quanto o aluno *acha* que acertou.
 - **Evidência.** Erros cometidos com alta confiança, quando corrigidos, são retidos melhor (efeito de hipercorreção: Butterfield e Metcalfe, 2001). Metacognição mal calibrada ("acho que sei e não sei") é um dos maiores riscos no estudo autônomo (Dunlosky e Rawson, 2012).
 - **Proposta.**
   - Antes de enviar, perguntar "Quão seguro você está?" (escala de 4: chutei, inseguro, razoável, certeza).
