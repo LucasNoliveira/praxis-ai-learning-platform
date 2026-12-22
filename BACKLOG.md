@@ -106,7 +106,8 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Pronto quando.** Itens novos começam com pré-teste opcional; ele não entra em nota, domínio, `skillMap` nem agendamento.
 
 ### 6. Autoexplicação e perguntas de "por quê"
-- [ ] **Problema hoje.** Os exercícios focam em produzir a solução. Raramente pedem para explicar por que ela funciona ou o que mudaria em outro cenário.
+- [x] **Feito** (ver o CHANGELOG): exercício de explicação na 4ª, 8ª, 12ª… revisão do item; autoexplicação opcional depois de acertar no aprendizado, comentada pela IA e registrada no exercício.
+- **Problema que havia.** Os exercícios focam em produzir a solução. Raramente pedem para explicar por que ela funciona ou o que mudaria em outro cenário.
 - **Evidência.** Autoexplicação (Chi et al., 1989, 1994) e interrogação elaborativa ("por que isso é verdade?") têm evidência moderada (Dunlosky et al., 2013) e ajudam a transferir o conhecimento para situações novas.
 - **Proposta.**
   - De vez em quando (ex.: 1 a cada 4 exercícios de um item em revisão), gerar um exercício de explicação: "explique por que…", "o que aconteceria se…", "compare A e B".

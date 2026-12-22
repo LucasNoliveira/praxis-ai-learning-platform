@@ -82,6 +82,8 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | revealed | boolean? | o aluno viu a solução de referência |
 | aiEdits | string[]? | edições feitas pela IA na resposta, a pedido do aluno |
 | qa | array? | dúvidas sobre a correção: `[{q, a}]` (até 12) |
+| tipo | string? | `explicacao` = exercício de revisão que pede para explicar, prever ou comparar (a cada 4 revisões do item) |
+| selfExp | objeto? | autoexplicação opcional depois de acertar no aprendizado: `{text, comentario, completa, lacunas[], date}` |
 | apoio, exemplo, fills | | modo aprendizado: `apoio` `exemplo` \| `completar` \| `nenhum`; `exemplo: {titulo, problema, passos:[{texto, oculto}]}` (o texto de um passo oculto é a resposta esperada); `fills: string[]` = o que o aluno escreveu nos passos ocultos, por índice |
 
 ### `chunks/<subjectId>--c<n>`
