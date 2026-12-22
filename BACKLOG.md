@@ -89,11 +89,12 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Pronto quando.** A confiança é registrada em todo exercício; o resultado sinaliza erro com certeza; existe um gráfico de calibração por assunto.
 
 ### 4. Agendador: considerar o atraso e, depois, migrar para FSRS
-- [ ] **Problema hoje.** `schedule(t,g)` calcula o próximo intervalo sobre o intervalo **planejado** (`t.interval`), não sobre o tempo que **realmente passou** desde a última revisão. Acertar um item com 10 dias de atraso é evidência forte de memória, e o sistema ignora isso. O SM-2 também não tem meta de retenção.
+- [x] **Feito** (ver o CHANGELOG): etapa 1 (atraso) e etapa 2 (FSRS-5 com parâmetros padrão, meta de lembrança de 80% a 95%, chance de lembrar no roadmap, conversão sob demanda dos itens antigos). Fica para depois: ajustar os parâmetros ao histórico do próprio aluno (otimizador do FSRS), quando houver revisões suficientes.
+- **Problema que havia.** `schedule(t,g)` calcula o próximo intervalo sobre o intervalo **planejado** (`t.interval`), não sobre o tempo que **realmente passou** desde a última revisão. Acertar um item com 10 dias de atraso é evidência forte de memória, e o sistema ignora isso. O SM-2 também não tem meta de retenção.
 - **Evidência.** O FSRS (Free Spaced Repetition Scheduler, de Jarrett Ye), adotado pelo Anki como agendador moderno, modela estabilidade e probabilidade de lembrar, leva o atraso em conta e permite escolher a retenção desejada (ex.: 90%). Em comparações com dados reais de revisões, prevê o esquecimento melhor que o SM-2.
 - **Proposta em duas etapas.**
   - [x] **Etapa 1 (feita):** em `schedule`, usar `dias desde lastReview` quando for maior que o intervalo planejado e a nota for 4 ou mais, com um bônus limitado (ex.: no máximo o dobro). Registrar `lastReview` com data real.
-  - **Etapa 2:** implementar o FSRS (estabilidade, dificuldade e retrievability por item), com meta de retenção configurável (padrão 90%) e conversão dos itens atuais (intervalo e facilidade → estabilidade inicial). Mostrar "chance de lembrar hoje" no item.
+  - [x] **Etapa 2 (feita):** implementar o FSRS (estabilidade, dificuldade e retrievability por item), com meta de retenção configurável (padrão 90%) e conversão dos itens atuais (intervalo e facilidade → estabilidade inicial). Mostrar "chance de lembrar hoje" no item.
 - **Onde mexer.** `schedule`, campos novos em `items` (`stability`, `difficulty`), migração registrada em `docs/migracoes.md` com backup antes.
 - **Pronto quando.** Etapa 1: revisões atrasadas e certas ganham intervalo maior, com teste. Etapa 2: agendamento FSRS com meta de retenção, dados antigos convertidos sem perda.
 

@@ -34,8 +34,9 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | order | number | ordem no roadmap |
 | status | `novo` \| `aprendendo` \| `revisao` | |
 | mastery | 0–100 | domínio estimado na fase de aprendizado |
-| interval | dias | revisão |
-| ease | 1.3–3.2 | revisão, começa em 2.5 |
+| interval | dias | revisão: dias até a próxima revisão |
+| stability, difficulty | number? | FSRS: estabilidade em dias (tempo até a chance de lembrar cair a 90%) e dificuldade de 1 a 10. Ausentes (ou `null`) em itens antigos e em itens que voltaram a aprender: o agendador deriva de `interval` e `ease` |
+| ease | 1.3–3.2 | legado do SM-2; só é lido para converter itens antigos ao FSRS |
 | lapses | number | vezes que errou na revisão |
 | due | YYYY-MM-DD | próxima revisão |
 | lastReview, lastGrade, lastNote | | lastNote = ponto fraco apontado pela IA |
@@ -199,6 +200,7 @@ Perfil global do aluno para os projetos integradores.
 | limits | string | limitações e contexto (tempo, máquina, custo) |
 | diag | objeto | `{text, date}`: última leitura da IA sobre o mapa de habilidades |
 | lang | `pt` \| `en` | idioma da interface e da IA (também em `localStorage` na chave `praxis-lang`) |
+| retention | 0.8–0.95? | meta de lembrança do agendador (padrão 0.9) |
 
 ### `settings/explain`
 Preferências de explicação do Entender.
@@ -247,14 +249,18 @@ Resumo destas regras para o Claude seguir quando o pedido vem pelo chat.
 - `q ≥ 4` e achou difícil: −1
 - `q ≥ 4`, levou mais que o dobro do tempo esperado e a nota ainda está ≥ 4: −1
 - `q = 4`, achou fácil e terminou dentro do tempo: vira 5
+- `q ≥ 4`, marcou que chutou e a nota ainda está ≥ 4: −1
 - `q ≥ 4`, usou dica e a nota ainda está ≥ 4: −1
 - `q ≥ 4`, a IA escreveu na resposta e a nota ainda está ≥ 4: −1
 - viu a solução: nota final no máximo 2
 - se `q ≥ 3`, a nota final nunca fica abaixo de 3
 
-**Agendamento** (nota final `g`):
-- `g < 3`: intervalo = 1, facilidade −0.2 (mínimo 1.3), lapses +1
-- `g = 3`: intervalo = ⌈intervalo × 1.2⌉
-- `g ≥ 4`: intervalo = max(intervalo + 1, ⌈base × facilidade⌉), em que base = max(intervalo, 1) + dias de atraso (dias desde `due`), limitada a 2 × max(intervalo, 1). Lembrar com atraso é evidência de memória mais forte, então o intervalo cresce mais. O resultado guarda os dias de atraso em `changes[id].late`.
-- `g = 5`: também facilidade +0.1 (máximo 3.2)
-- próxima revisão = hoje + intervalo
+**Agendamento: FSRS-5** (parâmetros padrão do py-fsrs; código em `schedule`, `fsState`, `fsR`, `fsIv`):
+- A nota final vira a avaliação do FSRS: `g ≤ 2` = Again, `3` = Hard, `4` = Good, `5` = Easy.
+- Estado do item: estabilidade `S` e dificuldade `D`. Item antigo sem eles: `S = max(intervalo, 1)` e `D = 5,28 − (facilidade − 2,5) × 3,92`, limitado a 1–10.
+- Chance de lembrar: `R = (1 + F·t/S)^−0,5`, com `F = 19/81` e `t` = dias desde `lastReview` (sem ele, desde `due − intervalo`).
+- Acerto: `S' = S · (1 + e^w8 · (11 − D) · S^−w9 · (e^(w10·(1−R)) − 1) · penalidade Hard · bônus Easy)`; erro: `S' = min(w11 · D^−w12 · ((S+1)^w13 − 1) · e^(w14·(1−R)), S / e^(w17·w18))`.
+- Dificuldade: `D' = w7 · D0(Easy) + (1 − w7) · (D + (10 − D) · (−w6 · (G − 3)) / 9)`.
+- Próximo intervalo: `S'/F · (meta^(1/−0,5) − 1)`, arredondado, entre 1 e 3650 dias; com erro, 1 dia. Meta = `settings/profile.retention` (padrão 0,9).
+- Item que entra em revisão (dominado ou "Já sei"): `S = 3,17`, `D = 5,28` (um primeiro "Good") e revisão amanhã. Item que volta a aprender: `S` e `D` apagados.
+- `changes[id].late` = dias de atraso numa revisão com nota 4+ (só para o aviso no resultado).

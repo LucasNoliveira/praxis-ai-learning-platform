@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Agendador FSRS.** A repetição espaçada trocou o SM-2 (intervalo × facilidade) pelo FSRS-5, o agendador moderno do Anki, com os parâmetros padrão. Para cada item ele estima a **estabilidade** da memória e a **chance de lembrar hoje**, e marca a próxima revisão para quando essa chance cair até a sua meta. Lembrar depois de muito tempo faz a estabilidade crescer mais (o ajuste de atraso de antes agora é parte do modelo); errar derruba a estabilidade e o item volta amanhã, como antes.
+  - **Meta de lembrança** no card "Próximos 7 dias" de Hoje: 80%, 85%, 90% (padrão) ou 95%. Mais alta = intervalos mais curtos e mais revisões; vale a partir da próxima revisão de cada item.
+  - No roadmap, cada item em revisão mostra a **chance de lembrar** hoje.
+  - Itens antigos não precisam de conversão: na primeira revisão, intervalo e facilidade viram estabilidade e dificuldade (ver `docs/migracoes.md`).
 - **Autoexplicação e exercícios de "por quê".** Ao acertar um exercício de aprendizado (todas as notas 4 ou 5), o resultado traz o card opcional **Explique com suas palavras**: você diz por que sua resposta funciona e a IA comenta o que está bom e o que falta; a principal lacuna vira o ponto fraco do item (guia o próximo exercício) e a explicação aparece no Histórico. Na revisão, a cada 4 revisões de um item, uma é um **exercício de explicação** (etiqueta "Explicação"): por que algo funciona, o que aconteceria se uma condição mudasse, ou comparar duas abordagens.
 - **Exemplos resolvidos que vão sumindo.** No modo aprendizado, o apoio segue o domínio do item:
   - **abaixo de 25%** (como logo depois do pré-teste): um **exemplo resolvido** com cada passo e o porquê, e o exercício é um problema gêmeo (mesma estrutura, outro contexto);
