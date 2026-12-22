@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Exemplos resolvidos que vão sumindo.** No modo aprendizado, o apoio segue o domínio do item:
+  - **abaixo de 25%** (como logo depois do pré-teste): um **exemplo resolvido** com cada passo e o porquê, e o exercício é um problema gêmeo (mesma estrutura, outro contexto);
+  - **de 25% a 50%**: **complete o exemplo**, com 1 ou 2 passos-chave em branco para preencher (é preciso preencher para enviar) e uma variação curta para resolver; a correção avalia os passos preenchidos;
+  - **acima de 50%**: sem apoio, como antes.
+  "Não quero exemplos neste item" desliga o apoio naquele item (o mesmo botão volta a ligar). Com exemplo, a IA não marca o item como dominado naquele exercício; o domínio sobe normalmente. O histórico do item registra o apoio usado.
 - **Pré-teste antes de estudar.** Ao clicar em Estudar num item novo, antes do primeiro exercício vêm 2 perguntas rápidas de resposta curta, sem nota e sem mexer no domínio: tentar responder antes de estudar, mesmo errando, prepara a atenção para a explicação. "Ver respostas" mostra seu palpite ao lado da resposta esperada e do porquê; "Começar a aprender" gera o primeiro exercício, que parte do que os palpites mostraram. "Pular pré-teste" vai direto ao exercício. Cada item tem pré-teste uma vez; ele não entra no Histórico nem nas médias. Se a IA não devolver as perguntas, o exercício é gerado direto.
 - **Segurança antes da correção.** No rodapé do exercício, antes de enviar, "Quão seguro você está?" (Chutei, Inseguro, Razoável, Certeza), obrigatório como o "Como foi?". Fica no exercício e no histórico do item. No resultado:
   - **Certeza e erro** (algum item com nota 2 ou menos, ou resposta incorreta) mostra o aviso "Você tinha certeza e errou": são os erros que mais se fixam quando corrigidos (efeito de hipercorreção).

@@ -65,7 +65,8 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Pronto quando.** Revisões com 2+ itens vêm de módulos diferentes sempre que possível; o enunciado não revela os itens; existe o botão de sessão mista; os testes de regressão cobrem a escolha dos itens.
 
 ### 2. Exemplos resolvidos que vão sumindo (*worked examples* + *fading*)
-- [ ] **Problema hoje.** O modo aprendizado começa direto com exercício, mesmo com domínio 0%. Para quem é novato no tema, isso gera carga cognitiva alta e tentativa e erro.
+- [x] **Feito** (ver o CHANGELOG): exemplo completo abaixo de 25% de domínio, exemplo para completar de 25% a 50%, sem apoio acima; desligável por item; registrado no histórico.
+- **Problema que havia.** O modo aprendizado começa direto com exercício, mesmo com domínio 0%. Para quem é novato no tema, isso gera carga cognitiva alta e tentativa e erro.
 - **Evidência.** Efeito do exemplo resolvido (Sweller e Cooper, 1985); exemplos que vão sumindo passo a passo (Renkl e Atkinson, 2003). Para quem já domina, o exemplo atrapalha: efeito de reversão pela expertise (Kalyuga et al., 2003).
 - **Proposta.** Usar o `mastery` do item para decidir o formato no modo aprendizado:
   - **0 a 25%:** exemplo resolvido completo e comentado, seguido de um problema gêmeo para o aluno resolver.

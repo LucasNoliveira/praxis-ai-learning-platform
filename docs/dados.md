@@ -39,13 +39,14 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | lapses | number | vezes que errou na revisão |
 | due | YYYY-MM-DD | próxima revisão |
 | lastReview, lastGrade, lastNote | | lastNote = ponto fraco apontado pela IA |
-| history | array (máx. 40) | `{date, grade, ai?, mode, secs, perceived, conf?, exercise}`; `conf` é a segurança marcada antes da correção |
+| history | array (máx. 40) | `{date, grade, ai?, mode, secs, perceived, conf?, apoio?, exercise}`; `apoio` = `exemplo` \| `completar` quando o exercício teve exemplo resolvido; `conf` é a segurança marcada antes da correção |
 | sources | string[]? | ids de `chunks` de onde o item vem (livros) |
 | refs | string[]? | ids de `chunks` de livros de referência que apoiam o item (até 4) |
 | relearn | objeto? | fixar no mesmo dia: `{date, attempts, state, from}`; state `pendente` \| `ok` \| `parou` \| `adiado`; `attempts` = variações já feitas; `from` = exercício em que errou |
 | origin, why | string? | `origin: ref` = item sugerido por um livro de referência; `origin: ia` = item acrescentado pelo "Expandir com IA"; `why` = motivo |
 | added | YYYY-MM-DD? | quando o item foi acrescentado pelo "Expandir com IA" |
 | concepts | string[]? | ids de `concepts` ligados ao item (explicações salvas); `origin: entender` = item criado a partir de uma explicação |
+| noExample | boolean? | o aluno pediu exercícios de aprendizado sem exemplo resolvido neste item |
 
 ### `exercises/e<timestamp ms>`
 | Campo | Tipo | Notas |
@@ -81,6 +82,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | revealed | boolean? | o aluno viu a solução de referência |
 | aiEdits | string[]? | edições feitas pela IA na resposta, a pedido do aluno |
 | qa | array? | dúvidas sobre a correção: `[{q, a}]` (até 12) |
+| apoio, exemplo, fills | | modo aprendizado: `apoio` `exemplo` \| `completar` \| `nenhum`; `exemplo: {titulo, problema, passos:[{texto, oculto}]}` (o texto de um passo oculto é a resposta esperada); `fills: string[]` = o que o aluno escreveu nos passos ocultos, por índice |
 
 ### `chunks/<subjectId>--c<n>`
 Partes de um livro ou site importado, com até ~80 mil caracteres cada (um ou mais capítulos; capítulo grande vira "parte 1, 2…").
@@ -237,7 +239,7 @@ Resumo destas regras para o Claude seguir quando o pedido vem pelo chat.
 
 ## Algoritmo
 
-**Aprendizado.** A dificuldade segue o domínio: abaixo de 30% o exercício é introdutório, de 30% a 70% intermediário, e acima de 70% desafiador. O item vira `revisao` (intervalo 1, facilidade 2.5, revisão amanhã) quando a IA marca `dominado` com nota ≥ 4.
+**Aprendizado.** Item novo começa com um pré-teste sem nota. A dificuldade segue o domínio: abaixo de 30% o exercício é introdutório, de 30% a 70% intermediário, e acima de 70% desafiador. O apoio também: abaixo de 25% vem um exemplo resolvido e um problema gêmeo; de 25% a 50%, um exemplo com 1 ou 2 passos em branco; acima, sem apoio (ou sempre sem, com `noExample`). Exercício com exemplo nunca promove o item. O item vira `revisao` (intervalo 1, facilidade 2.5, revisão amanhã) quando a IA marca `dominado` com nota ≥ 4.
 
 **Nota final da revisão** (a partir da nota da IA, `q`):
 - `q ≥ 4` e achou difícil: −1
