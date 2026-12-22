@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Explicação dentro do Estudar.** Antes do primeiro exercício de um item, o praxis mostra uma explicação curta do item (a ideia, exemplo resolvido, diagrama e armadilhas), que parte do pré-teste: "Sobre o seu pré-teste" diz o que você já intuiu e qual ideia errada a explicação corrige. Ela fica salva em Conceitos, já ligada ao item. Fluxo: pré-teste → **Ver a explicação** (ou **Já sei, ir ao exercício**) → **Ir para o exercício**. Se o item já tem explicação, Estudar vai direto ao exercício.
+  - **Exercícios e correção leem a explicação:** o gerador usa a mesma terminologia, cobra o que foi ensinado e não repete o exemplo; a correção diz qual parte da explicação reler quando o erro era algo que ela cobria.
+  - **As dúvidas viram exercício:** as perguntas feitas à IA na página do conceito (últimas 4) e o resumo da sessão guiada vão para o gerador, que treina justamente esses pontos.
+  - **Faixa "Estudando [item]"** no topo do conceito enquanto o item não teve o primeiro exercício, com **Ir para o exercício →** e **Voltar ao roadmap** (abre o assunto com o item destacado e o módulo aberto).
+  - **Explicação à vista:** link "Explicação: …" embaixo do item no roadmap e card recolhido "Explicação do item" nos exercícios de aprendizado.
 - **Capas nas fontes e nos materiais, com duas visualizações.** Na aba Fontes, Referências e Materiais ganharam imagem e um seletor **Lista | Capas** (a escolha vale para as duas seções e fica lembrada). Lista mantém o layout de antes com uma miniatura ao lado; Capas mostra uma grade de cartões com a imagem grande.
   - **Referências:** a capa vem do próprio arquivo ao adicionar a fonte (primeira página do PDF, capa do EPUB, miniatura que o Word ou o PowerPoint guardam), salva como JPEG pequeno. Sites mostram o logo da tecnologia quando o domínio é conhecido (docs.docker.com → Docker) ou a inicial do domínio. Fontes antigas ficam com um ícone do tipo. O menu ··· de cada referência tem **Trocar capa…** (escolher uma imagem), **Remover capa** e **Remover fonte** (o antigo botão Remover).
   - **Materiais:** logo da tecnologia pelo domínio ou ícone do tipo (documentação, artigo, vídeo, livro, curso, prática).

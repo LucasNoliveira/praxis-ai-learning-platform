@@ -156,6 +156,7 @@ Explicações da sessão "Entender um conceito".
 | grade | 0–5? | última nota da checagem |
 | thread | array (máx. 12) | `{q, a}`: aprofundamentos (mais simples, técnico, outro exemplo, por quê, perguntas) |
 | links | array | `{item, subject}`: onde o conceito foi guardado |
+| fromItem | boolean? | explicação criada pelo Estudar de um item (já nasce ligada a ele; `pretest` guarda os palpites do pré-teste do item) |
 | notion | objeto? | `{id, url, title, synced, dir: out}`: página criada no Notion por "Enviar para o Notion" |
 | guided | objeto? | só em conceitos criados na sessão guiada: `{v, tipo, porque, porque_resposta, passos[{md, pausa, pausa_resposta}], contraste, equivocos[{parece, por_que_parece, na_real}], perguntas[{tipo, pergunta, resposta_modelo, criterios[]}]}`; tipo `comparacao` \| `processo` \| `mecanismo` \| `definicao`; perguntas são 3 (explicar, aplicar, borda). `exp` e `check` continuam preenchidos (usados na revisão em Hoje); conceitos antigos ganham `guided` quando abertos pela primeira vez |
 | session | objeto? | progresso da sessão guiada: `{step, why: {answer, at}, conf (1–5), answers[{answer, grade, feedback, faltou[], lacuna, at}], summary, apply: {text, due, status?, snooze?}}`; apply.status `used` \| `dropped`; snooze conta os adiamentos; a nota de cada resposta também vai para `grade` |
