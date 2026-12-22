@@ -4,7 +4,6 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
 
 - [ ] Botão de exportar/importar backup dos dados direto pela página
 - [ ] Página do item com o histórico completo de notas e observações
-- [ ] Editar nome, descrição, módulo e pré-requisitos de um item
 - [ ] Suporte a chave de API do Claude, além do artefato: hospedar a página fora do claude.ai, com banco próprio e um backend pequeno que guarda a chave (a página do artefato não pode chamar a API direto)
 
 ## Avaliar o nome "Assuntos"
@@ -19,32 +18,6 @@ Ideias e pedidos ainda não feitos. Quando o repositório estiver no GitHub, cad
     - **Objetivos:** passa a fazer sentido se um dia o objetivo virar o centro (por exemplo, "passar na entrevista de backend" agrupando Docker, SQL e Arquitetura).
   - Custo: "assunto" aparece cerca de 290 vezes no `index.html`, incluindo prompts da IA, ferramentas do assistente e textos de ajuda. A rota (`#a-<id>`) e a coleção `subjects` podem continuar iguais; muda o texto.
   - Recomendação de 21/12/2026: manter "Assuntos" por enquanto e rever se o produto passar a se organizar por objetivo.
-
-## Integração com o Notion: próximos passos
-
-A primeira versão (importar, atualizar do Notion, enviar e atualizar no Notion) está feita. Fica para depois:
-- [ ] Sincronizar em lote a partir de uma base "Notas de estudo" com propriedade "Assunto", consultando só páginas editadas desde a última vez.
-- [ ] Sugestão de vínculo pela IA quando o nome não bate com nenhum assunto ou item.
-- [ ] Imagens: enviar as imagens das notas para o Notion (hoje vão como menção) e trazer as imagens das páginas.
-
-## Entender um conceito: próximos passos
-
-Ideias levantadas depois da primeira versão da tela Entender. Ficaram de fora da segunda leva (pré-teste, lacunas, fontes, biblioteca e voz).
-
-### 1. Modo "eu explico primeiro" (Feynman ao contrário)
-O aluno explica o conceito sem ver nada, e a IA aponta os furos, as imprecisões e o que ficou de fora, sem dar a explicação completa logo de cara. Bom para revisar algo que ele acha que já sabe. Reaproveita a correção da checagem; muda só a ordem e o prompt.
-
-### 2. Comparar conceitos ("X vs Y")
-Pedidos como REST vs GraphQL, processo vs thread ou SQL vs NoSQL viram uma tabela de diferenças (quando usar, custos, armadilhas) mais um exemplo concreto em que a escolha muda o resultado. Muitas dúvidas reais são comparações, e uma explicação de um conceito só não responde.
-
-### 3. Pré-requisitos visíveis
-A explicação diz de que outros conceitos ela depende e marca quais o aluno já domina (itens em revisão ou com domínio alto). Os que faltam viram links para explicar. Exige pedir uma lista de pré-requisitos no JSON e casar com os itens existentes.
-
-### 4. "Sua versão" como resumo salvo
-A resposta do aluno na checagem, já corrigida (com a correção aplicada pela IA, mas na voz dele), vira o resumo do conceito. Na revisão, ele relê o próprio texto, o que ativa melhor a memória do que reler a explicação da IA (efeito de geração).
-
-### 5. Sequência curta de perguntas
-Em vez de uma pergunta de checagem, 2 ou 3 progressivas: entender, aplicar num caso novo e um caso de borda. A nota final combina as três. Aumenta um pouco o custo por sessão (uma correção por pergunta).
 
 ## Ciência da aprendizagem
 
