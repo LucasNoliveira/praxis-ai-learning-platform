@@ -15,12 +15,13 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | level | string | iniciante, básico, intermediário, avançado |
 | created | YYYY-MM-DD | |
 | analysis | objeto? | `{date, resumo, fortes[], fracos[], proximo_passo}` |
-| focus | string? | foco opcional informado ao importar um livro |
+| focus | string? | "Objetivo ou anotações" opcional informado ao criar o assunto a partir de fontes |
 | prefs | string? | preferências de exercício do aluno para o assunto (usadas na geração, na correção e no roadmap) |
 | exatas | boolean? | assunto de exatas (problemas com resposta conferida); vazio = decide pelo nome e objetivo |
-| source | objeto? | livro de origem: `{kind pdf\|epub, unit p\|sec, title, file, pages, fp, sections:[{i,title,p0,p1}], imported:[i]}`; `fp` identifica o arquivo ao adicionar capítulos |
+| source | objeto? | primeira fonte de origem: `{kind pdf\|epub\|site\|docx\|pptx\|html\|md\|texto…, unit p\|sec\|s, title, file, url?, pages, fp, sections:[{i,title,p0,p1}], imported:[i]}`; `fp` identifica a fonte ao adicionar mais partes dela depois |
+| sources | array? | as outras fontes de origem, no mesmo formato de `source` (assunto criado ou completado com várias fontes) |
 | toc | array? | partes importadas, sem o texto: `[{id, n, title, p0, p1, unit, book, src?, role?, url?}]`; `role: ref` = referência (livro ou site); `src` = tipo da fonte (`pdf`, `epub`, `site`, `docx`, `pptx`, `html`, `md`, `texto`…); `url` só nos sites; fora PDF e EPUB, `unit` é `s` (partes pelos títulos) |
-| import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, kind?, newIds[], done, total, added, error}`; `kind: site` quando a referência é uma página da web |
+| import | objeto? | `{state salvando\|resumindo\|montando\|pronto, mode new\|add\|ref, kind?, notes?, newIds[], done, total, added, error}`; `kind: site` quando todas as fontes importadas são páginas da web; `notes` = anotações do aluno para a IA naquela importação |
 
 ### `items/<subjectId>--<slug>`
 | Campo | Tipo | Notas |
