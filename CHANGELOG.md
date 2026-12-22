@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Capas nas fontes e nos materiais, com duas visualizações.** Na aba Fontes, Referências e Materiais ganharam imagem e um seletor **Lista | Capas** (a escolha vale para as duas seções e fica lembrada). Lista mantém o layout de antes com uma miniatura ao lado; Capas mostra uma grade de cartões com a imagem grande.
+  - **Referências:** a capa vem do próprio arquivo ao adicionar a fonte (primeira página do PDF, capa do EPUB, miniatura que o Word ou o PowerPoint guardam), salva como JPEG pequeno. Sites mostram o logo da tecnologia quando o domínio é conhecido (docs.docker.com → Docker) ou a inicial do domínio. Fontes antigas ficam com um ícone do tipo. O menu ··· de cada referência tem **Trocar capa…** (escolher uma imagem), **Remover capa** e **Remover fonte** (o antigo botão Remover).
+  - **Materiais:** logo da tecnologia pelo domínio ou ícone do tipo (documentação, artigo, vídeo, livro, curso, prática).
 - **Agendador FSRS.** A repetição espaçada trocou o SM-2 (intervalo × facilidade) pelo FSRS-5, o agendador moderno do Anki, com os parâmetros padrão. Para cada item ele estima a **estabilidade** da memória e a **chance de lembrar hoje**, e marca a próxima revisão para quando essa chance cair até a sua meta. Lembrar depois de muito tempo faz a estabilidade crescer mais (o ajuste de atraso de antes agora é parte do modelo); errar derruba a estabilidade e o item volta amanhã, como antes.
   - **Meta de lembrança** no card "Próximos 7 dias" de Hoje: 80%, 85%, 90% (padrão) ou 95%. Mais alta = intervalos mais curtos e mais revisões; vale a partir da próxima revisão de cada item.
   - No roadmap, cada item em revisão mostra a **chance de lembrar** hoje.
