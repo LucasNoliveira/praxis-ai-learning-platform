@@ -1878,7 +1878,7 @@ function pgSubjectsNew(){const l=sjLay(),list=l==='b'&&sjView==='lista';
   const one=list?sjRowB:sjCardA,wrap=arr=>list?'<div class="sjlist">'+sjListHead()+arr.map(one).join('')+'</div>':'<div class="cards">'+arr.map(one).join('')+'</div>';
   let body='';
   if(sjSort==='pastas'){
-    const sec=(f,arr)=>{const id=f?f.id:'',col=f&&fColl.has(id);
+    const sec=(f,arr)=>{const id=f?f.id:'',col=fColl.has(id);
       const menu=f&&fEdit!==id?'<details class="menu"><summary aria-label="'+TL('Opções da pasta')+'">···</summary><div class="pop"><button data-fren="'+esc(id)+'">'+TL('Renomear')+'</button><button data-icopick="f:'+esc(id)+'">'+TL('Trocar ícone')+'</button><button data-fadd="'+esc(id)+'">'+TL('Novo assunto aqui')+'</button><hr><button class="danger" data-fdel="'+esc(id)+'">'+TL('Apagar pasta')+'</button></div></details>':'';
       const title=f?(fEdit===id?'<form class="fren" id="fRen" data-fid="'+esc(id)+'"><input name="n" maxlength="60" required value="'+esc(f.name)+'" aria-label="'+TL('Nome da pasta')+'"><button class="sm">'+TL('Salvar')+'</button><button type="button" class="sm ghost" data-frenx>'+TL('Cancelar')+'</button></form>':'<h2>'+esc(f.name)+'</h2>'):'<h2>'+TL('Sem pasta')+'</h2>';
       const due=arr.reduce((a,x)=>a+counts(x.id).due,0);
