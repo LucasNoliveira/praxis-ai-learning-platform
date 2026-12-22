@@ -97,7 +97,8 @@ Já feito: **fixar no mesmo dia** (*successive relearning*, Rawson e Dunlosky), 
 - **Pronto quando.** Etapa 1: revisões atrasadas e certas ganham intervalo maior, com teste. Etapa 2: agendamento FSRS com meta de retenção, dados antigos convertidos sem perda.
 
 ### 5. Pré-teste antes de estudar (*pretesting*)
-- [ ] **Problema hoje.** O primeiro contato com um item novo já é o exercício do modo aprendizado.
+- [x] **Feito** (ver o CHANGELOG): 2 perguntas de resposta curta antes do primeiro exercício de um item novo, sem nota, com a resposta esperada depois e os palpites usados no primeiro exercício. Opção de pular.
+- **Problema que havia.** O primeiro contato com um item novo já é o exercício do modo aprendizado.
 - **Evidência.** Tentar responder antes de estudar melhora o aprendizado posterior, mesmo errando quase tudo (Kornell, Hays e Bjork, 2009; Richland, Kornell e Kao, 2009). O erro prepara a atenção para a explicação.
 - **Proposta.** Ao começar um item novo, 1 ou 2 perguntas rápidas (múltipla escolha ou resposta curta, 1 minuto), **sem nota e sem afetar o domínio**, seguidas da explicação e do primeiro exercício. Opção de pular.
 - **Onde mexer.** `generate` no modo `learn` quando `status==='novo'` (novo modo `pretest` ou bloco no mesmo exercício), `renderEx`, histórico com `mode: 'pretest'` fora das médias.

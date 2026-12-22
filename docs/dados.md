@@ -50,7 +50,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 ### `exercises/e<timestamp ms>`
 | Campo | Tipo | Notas |
 |---|---|---|
-| subject, mode | string | mode `learn` \| `review` \| `relearn` (variação curta para fixar no mesmo dia; tem `relearnOf` = id do item e `attempt` = número da tentativa, 2 ou 3) |
+| subject, mode | string | mode `learn` \| `review` \| `relearn` (variação curta para fixar no mesmo dia; tem `relearnOf` = id do item e `attempt` = número da tentativa, 2 ou 3) \| `pretest` (pré-teste sem nota antes de estudar um item novo) |
 | items | string[] | |
 | titulo, enunciado | string | |
 | photos | string[]? | ids de assets das fotos da resolução feita à mão (até 4); exibidas em `/_blob/<id>` e enviadas à correção |
@@ -61,7 +61,8 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | schema_sql | string | só em exercícios de SQL (SQLite); senão vazio |
 | resposta_referencia, criterios[] | | |
 | minutos_esperados | number | |
-| status | `pending` \| `submitted` \| `graded` \| `discarded` | só um aberto por vez |
+| status | `pending` \| `submitted` \| `graded` \| `discarded` \| `pretest_done` | só um aberto por vez; `pretest_done` = pré-teste respondido ou pulado (fica fora do Histórico e das médias) |
+| perguntas, respostas, skipped | | só no pré-teste: `perguntas: [{q, r, why}]` (pergunta, resposta esperada, porquê), `respostas: string[]` (palpites do aluno), `skipped: true` se pulou |
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |

@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- **Pré-teste antes de estudar.** Ao clicar em Estudar num item novo, antes do primeiro exercício vêm 2 perguntas rápidas de resposta curta, sem nota e sem mexer no domínio: tentar responder antes de estudar, mesmo errando, prepara a atenção para a explicação. "Ver respostas" mostra seu palpite ao lado da resposta esperada e do porquê; "Começar a aprender" gera o primeiro exercício, que parte do que os palpites mostraram. "Pular pré-teste" vai direto ao exercício. Cada item tem pré-teste uma vez; ele não entra no Histórico nem nas médias. Se a IA não devolver as perguntas, o exercício é gerado direto.
 - **Segurança antes da correção.** No rodapé do exercício, antes de enviar, "Quão seguro você está?" (Chutei, Inseguro, Razoável, Certeza), obrigatório como o "Como foi?". Fica no exercício e no histórico do item. No resultado:
   - **Certeza e erro** (algum item com nota 2 ou menos, ou resposta incorreta) mostra o aviso "Você tinha certeza e errou": são os erros que mais se fixam quando corrigidos (efeito de hipercorreção).
   - Acerto marcado como Chutei ou Inseguro mostra "Você acertou, mas sem confiança".
