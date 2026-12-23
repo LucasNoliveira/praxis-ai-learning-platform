@@ -67,6 +67,9 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | status | `pending` \| `submitted` \| `graded` \| `discarded` \| `pretest_done` | só um aberto por vez; `pretest_done` = pré-teste respondido ou pulado (fica fora do Histórico e das médias) |
 | perguntas, respostas, skipped | | só no pré-teste: `perguntas: [{q, r, why}]` (pergunta, resposta esperada, porquê), `respostas: string[]` (palpites do aluno), `skipped: true` se pulou |
 | ptEval | array? | só no pré-teste: correção da IA de cada palpite, `[{st, c}]` com `st` = `certo` \| `parcial` \| `errado` \| `branco` (sem IA) \| `''` (não avaliado) e `c` = comentário curto. Sem nota e sem efeito no domínio; vai para o prompt da explicação do item |
+| partes | array? | exercício em partes (aprendizado com domínio abaixo de 70): `[{p, r, h}]` = pedido de uma parte, resposta esperada e dica sugerida. Com partes, `enunciado` traz só o contexto comum |
+| partState | array? | progresso das partes: `[{a, tries, st, fb, done}]` = resposta, tentativas de conferência, `ok` \| `parcial` \| `errado` \| `revelado`, último comentário da IA e se a parte foi concluída. Rascunho também em `localStorage` (`estpt-<id>`) |
+| partMode | `'partes'`? | gravado no envio quando o exercício foi respondido em partes; a correção e a tela de resultado usam |
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |
