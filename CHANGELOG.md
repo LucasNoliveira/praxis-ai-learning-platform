@@ -90,6 +90,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - O assistente pode abrir Notas e Meus conceitos.
 - A bolinha de "Exercício em andamento" agora pulsa, para chamar atenção de que há um exercício aberto. Quem pediu menos movimento no sistema vê a bolinha parada.
 
+### Corrigido
+- **Exercício de SQL não era gerado** ("SQL não executou: near …: syntax error") quando a IA escrevia uma explicação junto da query de referência ou do schema. O praxis agora executa só a parte SQL (blocos ```sql, ou as instruções SQL sem o texto em volta), tanto ao conferir o exercício gerado quanto na comparação automática da correção, e o prompt pede a referência só com a query.
+
 ## [1.2.0] - 2026-12-18
 
 ### Adicionado
