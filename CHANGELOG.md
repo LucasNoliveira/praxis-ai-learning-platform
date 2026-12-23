@@ -94,6 +94,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - A bolinha de "Exercício em andamento" agora pulsa, para chamar atenção de que há um exercício aberto. Quem pediu menos movimento no sistema vê a bolinha parada.
 
 ### Corrigido
+- **"A IA está avaliando cada item"** ficava desalinhado à esquerda no card "Corrigindo…"; agora fica centralizado.
 - **Comparação automática de SQL dava "ERRO" em query certa**, porque a resposta ia com as marcações de bloco de código (```sql) que o próprio praxis coloca; a correção chegava a pedir para "enviar SQL puro". Agora a comparação usa só a query.
 - **Botão "Executar query" sobreposto ao seletor de linguagem** na aba Código: o painel de Calibração usava o mesmo nome de estilo da barra de código.
 - **Exercício de SQL não era gerado** ("SQL não executou: near …: syntax error") quando a IA escrevia uma explicação junto da query de referência ou do schema. O praxis agora executa só a parte SQL (blocos ```sql, ou as instruções SQL sem o texto em volta), tanto ao conferir o exercício gerado quanto na comparação automática da correção, e o prompt pede a referência só com a query.
