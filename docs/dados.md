@@ -70,6 +70,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | partes | array? | exercício em partes (aprendizado com domínio abaixo de 70): `[{p, r, h}]` = pedido de uma parte, resposta esperada e dica sugerida. Com partes, `enunciado` traz só o contexto comum |
 | partState | array? | progresso das partes: `[{a, tries, st, fb, done}]` = resposta, tentativas de conferência, `ok` \| `parcial` \| `errado` \| `revelado`, último comentário da IA e se a parte foi concluída. Rascunho também em `localStorage` (`estpt-<id>`) |
 | partMode | `'partes'`? | gravado no envio quando o exercício foi respondido em partes; a correção e a tela de resultado usam |
+| prova | boolean? | exercício de prova de domínio ("Já sei: fazer a prova do item"): com nota 4+ sem dica, sem solução revelada e sem a IA escrever, o item é promovido para revisão |
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |
