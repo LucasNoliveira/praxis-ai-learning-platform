@@ -66,6 +66,7 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | minutos_esperados | number | |
 | status | `pending` \| `submitted` \| `graded` \| `discarded` \| `pretest_done` | só um aberto por vez; `pretest_done` = pré-teste respondido ou pulado (fica fora do Histórico e das médias) |
 | perguntas, respostas, skipped | | só no pré-teste: `perguntas: [{q, r, why}]` (pergunta, resposta esperada, porquê), `respostas: string[]` (palpites do aluno), `skipped: true` se pulou |
+| ptEval | array? | só no pré-teste: correção da IA de cada palpite, `[{st, c}]` com `st` = `certo` \| `parcial` \| `errado` \| `branco` (sem IA) \| `''` (não avaliado) e `c` = comentário curto. Sem nota e sem efeito no domínio; vai para o prompt da explicação do item |
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |
