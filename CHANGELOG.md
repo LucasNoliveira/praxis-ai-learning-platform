@@ -54,6 +54,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
 ### Alterado
+- **Apagar e mover assunto sem abrir o assunto.** Cada cartão da tela Assuntos tem um menu ··· (aparece ao passar o mouse; no celular fica sempre visível) com **Mover para pasta** e **Apagar assunto…**. Clicar com o botão direito num assunto do menu lateral, num cartão ou numa linha da lista abre o mesmo menu. A confirmação diz o que vai junto (ex.: "10 itens do roadmap e 1 projeto").
 - **Exercício em partes.** No aprendizado, o exercício vem dividido em partes respondidas uma de cada vez, com retorno imediato: 3 ou 4 partes com domínio abaixo de 25%, 3 até 50%, 2 até 70%; acima disso, nas revisões, nos exercícios de completar, em queries SQL e diagramas, ele segue inteiro. O enunciado traz só o contexto (cenário, código) e as partes aparecem numa lista com barra de progresso: a atual com campo de resposta e **Conferir** (Enter), as próximas apagadas, as feitas compactas com ✓ Certo, ≈ Em parte ou ○ Resposta vista.
   - **Errou:** a IA comenta o que você escreveu e dá uma dica sem a resposta; dá para conferir de novo, **Ver a resposta e seguir** ou, se estava em parte, **Seguir assim**. Duas tentativas erradas mostram a resposta e passam para a próxima parte, para o erro não contaminar as seguintes.
   - **Correção:** recebe cada parte com o resultado da conferência; parte com a resposta vista não conta como acerto e acerto depois de dica vale menos.
