@@ -54,6 +54,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   - Apagar uma página apaga também as páginas dentro dela, depois de confirmar com a contagem.
 
 ### Alterado
+- **Exercício cobra só o item e o que você já domina.** O gerador recebe três listas: o item do exercício, o que você já domina (pode usar) e o que você ainda não estudou (não pode ser exigido, nem nas partes, nem nos passos em branco do exemplo, nem na resposta de referência), além de não exigir recursos que vão além do item. Para ficar mais difícil, o exercício aprofunda o próprio item; se o cenário precisar de algo que você não estudou, isso vem pronto no enunciado. A IA do exercício segue os mesmos limites ao reescrever o exercício ou dar dicas.
 - **Apagar e mover assunto sem abrir o assunto.** Cada cartão da tela Assuntos tem um menu ··· no canto superior direito do cartão (aparece ao passar o mouse; no celular fica sempre visível) com **Mover para pasta** e **Apagar assunto…**. Clicar com o botão direito num assunto do menu lateral, num cartão ou numa linha da lista abre o mesmo menu. A confirmação diz o que vai junto (ex.: "10 itens do roadmap e 1 projeto").
 - **Exercício em partes.** No aprendizado, o exercício vem dividido em partes respondidas uma de cada vez, com retorno imediato: 3 ou 4 partes com domínio abaixo de 25%, 3 até 50%, 2 até 70%; acima disso, nas revisões, nos exercícios de completar, em queries SQL e diagramas, ele segue inteiro. O enunciado traz só o contexto (cenário, código) e as partes aparecem numa lista com barra de progresso: a atual com campo de resposta e **Conferir** (Enter), as próximas apagadas, as feitas compactas com ✓ Certo, ≈ Em parte ou ○ Resposta vista.
   - **Errou:** a IA comenta o que você escreveu e dá uma dica sem a resposta; dá para conferir de novo, **Ver a resposta e seguir** ou, se estava em parte, **Seguir assim**. Duas tentativas erradas mostram a resposta e passam para a próxima parte, para o erro não contaminar as seguintes.
@@ -91,6 +92,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - A bolinha de "Exercício em andamento" agora pulsa, para chamar atenção de que há um exercício aberto. Quem pediu menos movimento no sistema vê a bolinha parada.
 
 ### Corrigido
+- **Comparação automática de SQL dava "ERRO" em query certa**, porque a resposta ia com as marcações de bloco de código (```sql) que o próprio praxis coloca; a correção chegava a pedir para "enviar SQL puro". Agora a comparação usa só a query.
+- **Botão "Executar query" sobreposto ao seletor de linguagem** na aba Código: o painel de Calibração usava o mesmo nome de estilo da barra de código.
 - **Exercício de SQL não era gerado** ("SQL não executou: near …: syntax error") quando a IA escrevia uma explicação junto da query de referência ou do schema. O praxis agora executa só a parte SQL (blocos ```sql, ou as instruções SQL sem o texto em volta), tanto ao conferir o exercício gerado quanto na comparação automática da correção, e o prompt pede a referência só com a query.
 
 ## [1.2.0] - 2026-12-18
