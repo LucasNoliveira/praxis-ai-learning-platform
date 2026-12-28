@@ -71,6 +71,10 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | partState | array? | progresso das partes: `[{a, tries, st, fb, done}]` = resposta, tentativas de conferência, `ok` \| `parcial` \| `errado` \| `revelado`, último comentário da IA e se a parte foi concluída. Rascunho também em `localStorage` (`estpt-<id>`) |
 | partMode | `'partes'`? | gravado no envio quando o exercício foi respondido em partes; a correção e a tela de resultado usam |
 | prova | boolean? | exercício de prova de domínio ("Já sei: fazer a prova do item"): com nota 4+ sem dica, sem solução revelada e sem a IA escrever, o item é promovido para revisão |
+| itemSnap | object? | gravado na correção: `{itemId: estado do item antes da correção}` (sem o id), para refazer o efeito da nota se ela for contestada |
+| dispute | object? | contestação: `{arg, resposta, mudou, before, at}` = argumento do aluno, resposta da IA, se a nota mudou, notas finais antes e quando |
+| aiNotas / aiFinal | object? | notas da IA originais (`aiNotas`) e notas finais da IA depois da reavaliação (`aiFinal`), guardadas quando a nota é contestada |
+| selfGraded, selfAt | boolean?, string? | a nota final foi definida pelo aluno; no histórico do item, a entrada fica com `self: true` e `ai` = nota da IA |
 | source | `pagina` \| `chat` | |
 | elapsed | segundos | tempo ativo acumulado |
 | draft | string | rascunho salvo ao sair |
