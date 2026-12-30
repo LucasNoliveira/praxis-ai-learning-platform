@@ -72,7 +72,8 @@ Banco de documentos do artefato. Regras de acesso: leitura para nível `admin` o
 | partMode | `'partes'`? | gravado no envio quando o exercício foi respondido em partes; a correção e a tela de resultado usam |
 | prova | boolean? | exercício de prova de domínio ("Já sei: fazer a prova do item"): com nota 4+ sem dica, sem solução revelada e sem a IA escrever, o item é promovido para revisão |
 | itemSnap | object? | gravado na correção: `{itemId: estado do item antes da correção}` (sem o id), para refazer o efeito da nota se ela for contestada |
-| dispute | object? | contestação: `{arg, resposta, mudou, before, at}` = argumento do aluno, resposta da IA, se a nota mudou, notas finais antes e quando |
+| breakdown | object? | conta da nota por item: `{itemId: {p: [{c, w, g, t, y}], d, l, sum, tot, nota}}` = critério, peso, ganho, tipo (`conceito` \| `forma`), porquê; desconto e lista de deslizes; soma, total e nota arredondada. Só existe quando a IA devolveu uma conta que fecha em 5 pontos; atualizado na reavaliação |
+| dispute | object? | contestação: `{lines, arg, resposta, mudou, before, at}` (`lines` = linhas da conta contestadas) = argumento do aluno, resposta da IA, se a nota mudou, notas finais antes e quando |
 | aiNotas / aiFinal | object? | notas da IA originais (`aiNotas`) e notas finais da IA depois da reavaliação (`aiFinal`), guardadas quando a nota é contestada |
 | selfGraded, selfAt | boolean?, string? | a nota final foi definida pelo aluno; no histórico do item, a entrada fica com `self: true` e `ai` = nota da IA |
 | source | `pagina` \| `chat` | |
